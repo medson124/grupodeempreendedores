@@ -330,5 +330,6 @@ GIRO_VEZES = (3.5, 4.0)
 GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)
 GIRO_MARGENS = (15, 35)  # dono: simular o lucro do mês com 15% e 35% de margem por venda
 
-# Reels do Instagram com a história do Samuel (06/12/2026, dono). Só o código do link.
-REELS_HISTORIA = "DfU6RIdISLQ"
+# Vídeo com a história do Samuel ao lado do "Quem é o Samuel". Vazio = sem vídeo.
+# 06/12/2026: o dono vai gravar um vídeo narrando a história (pandemia, fábrica, volume).
+REELS_HISTORIA = ""

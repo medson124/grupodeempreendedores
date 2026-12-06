@@ -160,6 +160,11 @@ def home(h: dict) -> str:
             f'<li class="caminho"><div><h2>{e(c["titulo"])}</h2><p>{e(c["texto"])}</p></div>'
             f'{botao(c["botao"], getattr(C, c["destino"]), classe="contorno")}</li>' for c in extras)
         extras_html = f'<section class="faixa"><h2>Outros caminhos</h2><ul class="caminhos">{itens}</ul></section>'
+    reels_html = ""
+    if C.REELS_HISTORIA:
+        reels_html = (f'<a class="reels" href="https://www.instagram.com/reel/{C.REELS_HISTORIA}/" data-ig="{C.REELS_HISTORIA}" '
+                      f'target="_blank" rel="noopener" aria-label="Assistir: como tudo começou"><span class="play" aria-hidden="true"></span>'
+                      f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história</span></a>')
     numeros = "".join(f"<li><strong>{e(n)}</strong>{e(t)}</li>" for n, t in C.NUMEROS)
     corpo = f"""
 {topo(C.SUPORTE_CLIENTE, "Suporte", externo=True)}
@@ -184,10 +189,7 @@ def home(h: dict) -> str:
   <div>
     <p class="selo">Quem é o Samuel</p>
     <h2>Ensinar não era suficiente</h2>
-    <a class="reels" href="https://www.instagram.com/reel/{C.REELS_HISTORIA}/" data-ig="{C.REELS_HISTORIA}" target="_blank" rel="noopener" aria-label="Assistir: como tudo começou">
-      <span class="play" aria-hidden="true"></span>
-      <span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história no Instagram</span>
-    </a>
+    {reels_html}
   </div>
   <div>
     <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava tudo direto da fábrica. Em quatro anos, viu essa loja virar uma grande empresa. Na pandemia, perdeu tudo. Foi recomeçando do zero que ele descobriu o caminho que hoje abre para você.</p>
