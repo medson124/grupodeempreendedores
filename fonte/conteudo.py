@@ -27,7 +27,7 @@ IMAGENS = {
 # --- Links fixos ------------------------------------------------------------
 SUPORTE_CLIENTE = "https://wa.me/5511913464543?text=sou%20cliente%20e%20preciso%20de%20suporte!%0A"
 SUPORTE_DUVIDAS = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Estou%20na%20p%C3%A1gina%20de%20pagamento"
-                   "%20da%20Atravessador%20Pro%20e%20fiquei%20com%20uma%20d%C3%BAvida%20antes%20de%20finalizar."
+                   "%20da%20Plataforma%20Pr%C3%B3%20e%20fiquei%20com%20uma%20d%C3%BAvida%20antes%20de%20finalizar."
                    "%20Podem%20me%20ajudar?")
 REDES = [
     ("Facebook", "https://www.facebook.com/share/1E9rhEFawp/?mibextid=wwXIfr"),
@@ -115,8 +115,8 @@ OFERTAS = {
         "full_ml": True,
     },
     "30off": {
-        "marca": "ATRAVESSADOR PRO",
-        "capa": "capa-atravessador",
+        "marca": "PLATAFORMA PRÓ",
+        "capa": "capa-plataforma",
         "basico": "997,00", "mensal": "97,00",
         "intermediario": "2.997,00",
         "premium": "6.997,00",
