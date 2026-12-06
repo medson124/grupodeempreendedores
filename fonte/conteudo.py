@@ -52,7 +52,7 @@ CAMINHOS = [
      "texto": "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a atuação direta do Samuel.",
      "botao": "Conhecer a Comunidade Pro", "destino": "COMUNIDADE"},
     {"titulo": "Network e eventos",
-     "texto": "Em 2027 começam os grupos de network e os eventos presenciais. Entre no grupo de informações para ser avisado primeiro.",
+     "texto": "Grupos de network e eventos entre empresários. Entre no grupo de informações e fique sabendo das próximas datas.",
      "botao": "Entrar no grupo", "destino": "GRUPO"},
 ]
 
