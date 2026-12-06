@@ -247,6 +247,13 @@ def plataforma(p: dict) -> str:
   <img class="plat-capa" src="{img(o['capa'])}" alt="Galpão da {e(nome)}" width="1200" height="640">
 </section>
 
+<section class="oferta">
+  <div class="faixa oferta-dentro">
+    <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> todos os meses com vendas online</p>
+    {botao("Quero começar", "#planos", levar_origem=False)}
+  </div>
+</section>
+
 <section class="faixa">
   <h2>Como funciona</h2>
   <ol class="passos">{passos_html}</ol>
@@ -258,13 +265,6 @@ def plataforma(p: dict) -> str:
     <p>Os maiores do Brasil e mais {len(C.MARKETPLACES) - C.MARKETPLACES_NA_FAIXA}. Quantos você usa depende do plano.</p>
   </div>
   {chips}
-</section>
-
-<section class="oferta">
-  <div class="faixa oferta-dentro">
-    <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> todos os meses com vendas online</p>
-    {botao("Quero começar", "#planos", levar_origem=False)}
-  </div>
 </section>
 
 <section class="faixa faixa-clara" id="apresentacao">
