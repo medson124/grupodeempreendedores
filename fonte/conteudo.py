@@ -215,6 +215,10 @@ DUVIDAS = [
      "máscara, tônico); acessórios de cabelo (toucas, escovas, faixas); perucas, lace e mega hair; "
      "perfumaria e body splash; unhas; bijuterias e acessórios; infantil e brinquedos; casa e "
      "utilidades; embalagens e etiquetas; e moda e vestuário."),
+    ("Vou concorrer com os outros participantes vendendo o mesmo produto?",
+     "Não. Cada grupo de usuários recebe acesso a um conjunto de mil produtos, e a cada grupo novo "
+     "os produtos são diferentes. Assim você não disputa a venda com quem entrou junto com você "
+     "oferecendo o mesmo produto. Além disso, cada plano libera produtos diferentes."),
     ("Preciso de CNPJ?",
      "Para começar, não. Mercado Livre e Shopee aceitam CPF. O TikTok Shop exige CNPJ e a SHEIN "
      "pede histórico de vendas, então esses entram depois."),
