@@ -198,15 +198,18 @@ def plataforma(p: dict) -> str:
         ("caminhao", "A gente embala e envia", "Nossa equipe embala e envia direto para o seu cliente, com nota fiscal."),
         ("carteira", "Você recebe com a sua margem", "Assim que o cliente recebe o produto, o valor cai na sua loja com a sua margem de lucro."),
     ]
-    def tile(nome: str, selo: str = "", classe: str = "") -> str:
+    def item(nome: str, selo: str = "") -> str:
         logo = C.LOGOS.get(nome)
-        marca = (f'<img src="{asset("assets/img/logos/" + logo)}" alt="" loading="lazy">' if logo
-                 else f'<span class="mk-inicial" aria-hidden="true">{e(nome[0])}</span>')
-        s_ = f'<small>{e(selo)}</small>' if selo else ""
-        return f'<li class="{classe}"><span class="mk-logo">{marca}</span><span class="mk-nome">{e(nome)}</span>{s_}</li>'
-    chips = ("".join(tile(m) for m in C.MARKETPLACES)
-             + "".join(tile(m, "no Premium") for m in C.MARKETPLACES_SO_PREMIUM)
-             + "".join(tile(m, "em breve", "breve") for m in C.MARKETPLACES_EM_BREVE))
+        marca = (f'<img src="{asset("assets/img/logos/" + logo)}" alt="{e(nome)}" loading="lazy">' if logo
+                 else e(nome))
+        s_ = f' <small>{e(selo)}</small>' if selo else ""
+        return f"<li>{marca}{s_}</li>"
+    itens = ("".join(item(m) for m in C.MARKETPLACES)
+             + "".join(item(m, "no Premium") for m in C.MARKETPLACES_SO_PREMIUM)
+             + "".join(item(m, "em breve") for m in C.MARKETPLACES_EM_BREVE))
+    # A lista vai duas vezes para a faixa girar sem emenda; a segunda é escondida dos leitores de tela.
+    chips = (f'<div class="esteira"><ul class="esteira-trilho">{itens}</ul>'
+             f'<ul class="esteira-trilho" aria-hidden="true">{itens}</ul></div>')
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
@@ -234,12 +237,12 @@ def plataforma(p: dict) -> str:
   <ol class="passos">{passos_html}</ol>
 </section>
 
-<section class="faixa marketplaces">
-  <div class="mk-cabeca">
+<section class="marketplaces">
+  <div class="faixa mk-cabeca">
     <h2>Marketplaces no sistema</h2>
     <p>{len(C.MARKETPLACES)} marketplaces ligados à plataforma. Quantos você usa depende do plano.</p>
   </div>
-  <ul class="mk-grade">{chips}</ul>
+  {chips}
 </section>
 
 <section class="faixa faixa-clara" id="apresentacao">
