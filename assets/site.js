@@ -38,6 +38,20 @@
     a.setAttribute("href", destino.toString());
   }
 
+  /* Faixa de marketplaces: "+ 10 marketplaces" troca para os outros, e volta. */
+  var trocas = document.querySelectorAll("[data-mk]");
+  for (var t = 0; t < trocas.length; t++) {
+    trocas[t].addEventListener("click", function () {
+      var mostrar = this.getAttribute("data-mk");
+      var p = document.querySelector(".mk-principais"), o = document.querySelector(".mk-outros");
+      if (!p || !o) return;
+      p.hidden = mostrar !== "principais";
+      o.hidden = mostrar !== "outros";
+      var alvo = (mostrar === "outros" ? o : p).querySelector("button");
+      if (alvo) alvo.focus({ preventScroll: true });
+    });
+  }
+
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {

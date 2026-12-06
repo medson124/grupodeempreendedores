@@ -64,6 +64,15 @@ LOGOS: dict[str, str] = {
     "SHEIN": W + "c/c5/Shein_Logo_2017.svg",
     "Amazon": W + "a/a9/Amazon_logo.svg",
     "Magalu": W + "b/be/Magalu_%282019%29.svg",
+    "Americanas": W + "7/74/Lojas_Americanas_%282021%29.svg",
+    "Casas Bahia": W + "9/97/Casas_Bahia_logo_2020.svg",
+    "AliExpress": W + "4/41/AliExpress_2024.svg",
+    "Leroy Merlin": W + "a/a4/Leroy_Merlin_-_logo_%28France%2C_1995-%29.svg",
+    "KaBuM!": W + "a/ad/KaBuM%21_Logo.png",
+    "Dafiti": W + "5/5d/Nova_logo_dafiti.jpg",
+    "MadeiraMadeira": W + "1/1b/MadeiraMadeira_Logo.png",
+    "Centauro": W + "e/e6/Centauro_logo_%282017%29.svg",
+    # Carrefour e C&A: sem logo no acervo; aparecem pelo nome.
 }  # dono, 06/12/2026: pedido manual é do plano Premium
 
 # --- Caminhos da home -------------------------------------------------------

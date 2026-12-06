@@ -214,11 +214,17 @@ def plataforma(p: dict) -> str:
         s_ = f' <small>{e(selo)}</small>' if selo else ""
         return f"<li>{e(nome)}{s_}</li>"
     principais = C.MARKETPLACES[:C.MARKETPLACES_NA_FAIXA]
-    resto = len(C.MARKETPLACES) - len(principais)
-    itens = "".join(item(m) for m in principais) + (f'<li class="mais">+ {resto} marketplaces</li>' if resto else "")
-    # A lista vai duas vezes para a faixa girar sem emenda; a segunda é escondida dos leitores de tela.
-    chips = (f'<div class="esteira"><ul class="esteira-trilho">{itens}</ul>'
-             f'<ul class="esteira-trilho" aria-hidden="true">{itens}</ul></div>')
+    outros = C.MARKETPLACES[C.MARKETPLACES_NA_FAIXA:]
+
+    def esteira(nomes: list[str], botao_html: str, classe: str, escondida: bool) -> str:
+        itens = "".join(item(m) for m in nomes) + f'<li class="mais">{botao_html}</li>'
+        h = " hidden" if escondida else ""
+        # A lista vai duas vezes para a faixa girar sem emenda; a cópia é escondida dos leitores de tela.
+        return (f'<div class="esteira {classe}"{h}><ul class="esteira-trilho">{itens}</ul>'
+                f'<ul class="esteira-trilho" aria-hidden="true">{itens}</ul></div>')
+
+    chips = (esteira(principais, f'<button type="button" data-mk="outros">+ {len(outros)} marketplaces</button>', "mk-principais", False)
+             + esteira(outros, '<button type="button" data-mk="principais">Ver os principais</button>', "mk-outros", True))
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
