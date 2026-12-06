@@ -153,7 +153,7 @@ def home(h: dict) -> str:
 <section class="faixa home-hero">
   <div class="home-texto">
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
-    <p class="lead">Um ecossistema para quem quer empreender de verdade: a plataforma que coloca lojistas para vender com produtos de fábrica, a comunidade de empresários e, a partir de 2027, grupos de network e eventos.</p>
+    <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
     {botao("Escolher por onde começar", "#caminhos", levar_origem=False)}
   </div>
   <figure class="home-foto">
