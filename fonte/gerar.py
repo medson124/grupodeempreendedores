@@ -307,6 +307,7 @@ def plataforma(p: dict) -> str:
     <p class="selo">{e(nome)}</p>
     <h1>Preço de fábrica. O trabalho é nosso. A vida é sua.</h1>
     <p class="lead">Venda os produtos mais baratos do Brasil, com <strong>preço de fábrica mesmo vendendo 1 unidade</strong>. Anúncios, estoque, embalagem, nota fiscal e envio: o nosso time faz tudo, enquanto você vive a sua vida.</p>
+    <p class="ferramenta">Não é curso. Não é mentoria. <strong>É uma ferramenta que trabalha por você.</strong></p>
     <div class="botoes">
       {botao("Ver planos e preços", "#planos", levar_origem=False)}
       {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
@@ -405,8 +406,8 @@ def plataforma(p: dict) -> str:
     </ul>
   </div>
   <div class="nota">
-    <h3>Isto não é curso</h3>
-    <p>Aqui você encontra produtos com preço de fábrica e oportunidades reais de negócio. O nosso papel é encurtar o caminho entre quem quer empreender e quem realmente fabrica.</p>
+    <h3>Não é curso nem mentoria. É uma ferramenta.</h3>
+    <p>Você não compra aulas para depois fazer tudo sozinho. Você ganha acesso a um sistema ligado às fábricas e ao nosso galpão, que sobe os anúncios, guarda o estoque, emite a nota e envia os pedidos. As videoaulas são curtas e só ensinam a usar a ferramenta.</p>
   </div>
 </section>
 

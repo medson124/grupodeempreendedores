@@ -298,3 +298,5 @@ p { margin: 0 0 14px; color: var(--suave); }
   .grupo-compra, .vida { grid-template-columns: minmax(0, 1fr); }
   .objecoes { grid-template-columns: minmax(0, 1fr); }
 }
+.ferramenta { display: inline-block; margin: 0 0 20px; padding: 10px 16px; border: 1px solid var(--ciano); border-radius: 8px; color: var(--texto); font-size: 16px; }
+.ferramenta strong { color: var(--ciano); }

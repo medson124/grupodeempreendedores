@@ -239,9 +239,10 @@ DUVIDAS = [
     ("Como eu recebo o dinheiro das vendas?",
      "O cliente paga no marketplace e o marketplace libera o valor na sua conta depois que o produto "
      "é entregue. Você paga só o custo de fábrica do produto, e a diferença é a sua margem de lucro."),
-    ("Isso é curso?",
-     "Não. É uma plataforma de conexão direta com as fábricas, com estoque, envio e anúncios "
-     "automáticos. Você recebe aulas curtas de como conectar a loja, mas o trabalho pesado é nosso."),
+    ("Isso é curso ou mentoria?",
+     "Não. É uma ferramenta: um sistema ligado às fábricas e ao nosso galpão, com estoque, envio, "
+     "nota fiscal e anúncios automáticos. Você não paga para aprender a fazer tudo sozinho; paga para "
+     "usar uma estrutura que faz o trabalho por você. As videoaulas são curtas e só ensinam a usar o sistema."),
     ("Quanto eu vou ganhar?",
      "Não existe ganho garantido, e quem promete isso não está sendo sincero. O resultado depende do "
      "plano, dos produtos, do preço e da sua dedicação. O que oferecemos é uma estrutura pronta, que "
