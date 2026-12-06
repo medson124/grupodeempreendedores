@@ -16,7 +16,6 @@ IMAGENS = {
     "galpao": "whatsapp-image-2025-04-15-at-17.12.52-Yyv9Zg0jB3iopLp9.jpeg",
     "capa-plataforma": "imagem-do-chatgpt-30-de-set.-de-2026-04_43_29-UwMaL3qD2NcnXIlP.png",
     "capa-atravessador": "logo-marca-top-bWfP9l1tjpyOW7gw.jpg",
-    "samuel-aguia": "foto-samuel-e-aguia-aq2o3nvx1etqyowg-AR0MkpOLZ7SGgRXj.webp",
     "dropshipping": "img_02_dropshipping-na-pratica-dWxBREZpXVHbOQeG.png",
     "para-voce-1": "neon-resultados-1-mp4prvv5q1twdgln-ybn9qg2ynohwx22v-AoPq5apNW9sOLkep.webp",
     "para-voce-2": "foto-site-2-agb489kjamfjrxrx-AR0MrOoRG7SkGp9W.png",
