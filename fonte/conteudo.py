@@ -159,11 +159,15 @@ REDIRECIONAR = {
 }
 
 
+AGENDAR_CHAMADA = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Quero%20agendar%20uma%20chamada%20de%20v%C3%ADdeo"
+                   "%20para%20conhecer%20a%20plataforma%20ao%20vivo.")
+
 # --- Dúvidas frequentes ---------------------------------------------------------
 # Tiradas da pesquisa com ~130 leads (set/2026), do roteiro de dúvidas da IA do CRM
 # (out/2026) e das regras que o dono passou. Respostas sem promessa de ganho.
 # Para pôr um vídeo do YouTube numa dúvida, acrescente o código do vídeo como 3º item:
 #   ("Pergunta?", "Resposta.", "lhZfj2pfwfc")
+# E um botão como 4º item (o 3º pode ficar vazio): ("Pergunta?", "Resposta.", "", ("Texto", "https://..."))
 DUVIDAS = [
     ("Nunca vendi pela internet. Consigo?",
      "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "
@@ -206,7 +210,10 @@ DUVIDAS = [
      "encurta muito o caminho."),
     ("É seguro? Como sei que não é golpe?",
      "É justo perguntar. Somos uma empresa com galpão próprio em São Paulo e você assina um contrato "
-     "de prestação de serviço. Não é pirâmide: você ganha vendendo produtos reais, não indicando pessoas."),
+     "de prestação de serviço. Não é pirâmide: você ganha vendendo produtos reais, não indicando pessoas. "
+     "Se quiser ver com os próprios olhos, agende uma chamada de vídeo com um vendedor do nosso time e "
+     "conheça a plataforma ao vivo antes de decidir.",
+     "", ("Agendar chamada de vídeo", AGENDAR_CHAMADA)),
     ("E se eu desistir?",
      "Em compra pela internet você tem 7 dias para se arrepender e pedir o dinheiro de volta, como "
      "manda o Código de Defesa do Consumidor. Só o plano Básico tem mensalidade."),

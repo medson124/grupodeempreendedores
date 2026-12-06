@@ -228,9 +228,12 @@ def plataforma(p: dict) -> str:
     def duvida(d: tuple) -> str:
         q, r, *resto = d
         vid = resto[0] if resto else ""
+        acao = resto[1] if len(resto) > 1 else None
         extra = ""
+        if acao:
+            extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=True, levar_origem=False)
         if vid:
-            extra = (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
+            extra += (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
                      f'aria-label="Assistir: {e(q)}" target="_blank" rel="noopener">'
                      f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
                      f'<span class="play" aria-hidden="true"></span></a>')
