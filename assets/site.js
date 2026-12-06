@@ -109,6 +109,19 @@
     var campo = box.querySelector("input"), saida = box.querySelector(".giro-resultado");
     var bCaixa = box.querySelector(".giro-b-caixa"), bMes = box.querySelector(".giro-b-mes");
     var chips = box.querySelectorAll("[data-giro-v]");
+    var margens = box.querySelectorAll("[data-margem]");
+    var atual = 0, margem = 15;
+    for (var q = 0; q < margens.length; q++) if (margens[q].getAttribute("aria-pressed") === "true") margem = parseFloat(margens[q].getAttribute("data-margem"));
+    var lucro = function () {
+      var pct = margem / 100;
+      var el = box.querySelector(".giro-lucro"), mm = box.querySelector(".giro-m");
+      if (el) el.textContent = reais(atual * lo * pct) + " a " + reais(atual * hi * pct);
+      if (mm) mm.textContent = margem + "%";
+      for (var q = 0; q < margens.length; q++) margens[q].setAttribute("aria-pressed", String(parseFloat(margens[q].getAttribute("data-margem")) === margem));
+    };
+    for (var q = 0; q < margens.length; q++) margens[q].addEventListener("click", function () {
+      margem = parseFloat(this.getAttribute("data-margem")); lucro();
+    });
     var mostrar = function (v) {
       if (!(v > 0)) return;
       saida.innerHTML = "";
@@ -119,11 +132,8 @@
       var b = document.createElement("strong"); b.textContent = reais(v * lo) + " a " + reais(v * hi); t.appendChild(b);
       t.appendChild(document.createTextNode(" em vendas por mês, a partir do segundo mês."));
       saida.appendChild(t);
-      var linhas = box.querySelectorAll("[data-margem]");
-      for (var m = 0; m < linhas.length; m++) {
-        var pct = parseFloat(linhas[m].getAttribute("data-margem")) / 100;
-        linhas[m].querySelector(".giro-lucro").textContent = reais(v * lo * pct) + " a " + reais(v * hi * pct);
-      }
+      atual = v;
+      lucro();
       bCaixa.style.width = (100 / hi) + "%";
       bMes.style.width = "100%";
       for (var k = 0; k < chips.length; k++) chips[k].setAttribute("aria-pressed", String(parseFloat(chips[k].getAttribute("data-giro-v")) === v));

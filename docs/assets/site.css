@@ -396,3 +396,6 @@ p { margin: 0 0 14px; color: var(--suave); }
 .reels.tocando { padding: 0; aspect-ratio: auto; background: #fff; }
 .reels.tocando iframe { width: 100%; height: 620px; border: 0; display: block; }
 @media (max-width: 960px) { .reels { max-width: 100%; aspect-ratio: 16 / 10; } .reels.tocando iframe { height: 680px; } }
+.giro-sub { font-size: 14px; margin: 0 0 8px; }
+.giro-lucro-linha { color: var(--texto); font-size: 17px; margin: 4px 0 0; }
+.giro-lucro-linha strong, .giro-lucro-linha b { color: var(--ciano); }
