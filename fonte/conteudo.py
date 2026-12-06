@@ -209,7 +209,8 @@ DUVIDAS = [
      "Pode. Além dos anúncios que sobem automaticamente pelo seu plano, você pode subir mais produtos "
      "de dois jeitos: direto pela sua loja no marketplace ou pelo nosso sistema, com a ajuda da IA de "
      "anúncios, que cria as fotos, o título e a descrição para você. Cada plano já vem com uma cota de IA "
-     "por mês, e você pode comprar mais se precisar."),
+     "para usar (não é mensal: é uma cota só), e quando ela acabar você pode comprar mais créditos dentro "
+     "do sistema."),
     ("Em quanto tempo a minha loja fica pronta?",
      "Os primeiros 8 dias são de aquecimento da conta, com os primeiros anúncios subindo aos poucos. "
      "A partir do 9º dia o painel abre completo e os anúncios continuam subindo de madrugada até "
