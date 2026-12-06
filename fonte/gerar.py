@@ -194,7 +194,7 @@ def home(h: dict) -> str:
 
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
-    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="637" height="849" loading="lazy">
+    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">
   </figure>
   <div>
     <p class="selo">Quem somos</p>
@@ -444,7 +444,7 @@ def plataforma(p: dict) -> str:
 
 <section class="faixa galpao-real" id="galpao">
   <figure class="galpao-foto">
-    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="637" height="849" loading="lazy">
+    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">
   </figure>
   <div>
     <p class="selo">Quem somos</p>
