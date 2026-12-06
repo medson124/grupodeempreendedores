@@ -170,6 +170,12 @@ p { margin: 0 0 14px; color: var(--suave); }
 .chips li { padding: 10px 16px; border: 1px solid var(--linha); border-radius: 999px; background: var(--sup); color: var(--texto); font-weight: 600; font-size: 15px; white-space: nowrap; }
 .chips li.breve { color: var(--suave); border-style: dashed; background: transparent; }
 .chips small { font-weight: 500; color: var(--ciano); margin-left: 4px; }
+.oferta { background: var(--ciano); color: var(--sobre-ciano); }
+.oferta-dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; padding-block: clamp(32px, 5vw, 56px); }
+.oferta-titulo { flex: 1 1 520px; margin: 0; color: var(--sobre-ciano); font: 600 clamp(30px, 4.4vw, 52px)/1.05 Oswald, sans-serif; text-transform: uppercase; }
+.oferta-titulo strong { font-weight: 700; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.oferta .botao { background: var(--sobre-ciano); border-color: var(--sobre-ciano); color: var(--texto); }
+.oferta .botao:hover { background: #0b2b2c; border-color: #0b2b2c; }
 .dois { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
 .videos-lado { display: grid; gap: 16px; }
 .video { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000; margin-top: 8px; }

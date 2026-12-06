@@ -199,7 +199,7 @@ def plataforma(p: dict) -> str:
     nome = o["marca"].title()
     full = "<li>Full do Mercado Livre</li>" if o["full_ml"] else ""
     passos = [
-        ("loja", "A gente cria a sua loja", "Nossa equipe abre e configura a sua loja nos marketplaces."),
+        ("loja", "Sua loja nos marketplaces", "No Premium, nossa equipe cria e configura a sua loja. No Básico, você cria com o passo a passo do sistema."),
         ("fabrica", "Produtos já validados", "No sistema, os produtos já vêm separados por nicho, testados e validados. É só clicar."),
         ("raio", "Anúncios no automático", "Os anúncios sobem sozinhos, com título, fotos, descrição e as estratégias de venda."),
         ("moeda", "Vendeu, paga o custo de fábrica", "Quando sai uma venda, você paga só o valor de custo do produto na fábrica."),
@@ -260,6 +260,13 @@ def plataforma(p: dict) -> str:
   {chips}
 </section>
 
+<section class="oferta">
+  <div class="faixa oferta-dentro">
+    <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> por mês com vendas online</p>
+    {botao("Quero começar", "#planos", levar_origem=False)}
+  </div>
+</section>
+
 <section class="faixa faixa-clara" id="apresentacao">
   <div class="dois">
     <div>
@@ -303,6 +310,7 @@ def plataforma(p: dict) -> str:
       <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês a partir de 30 dias</p>
       <ul class="checks">
         <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
+        <li>Você cria a sua loja com o passo a passo do sistema</li>
         <li>Subida automática de 200 produtos</li>
         <li>Títulos, fotos e descrições otimizados</li>
         <li>Suporte por FAQ e e-mail</li>
@@ -329,6 +337,7 @@ def plataforma(p: dict) -> str:
       <p class="preco">R$ {o['premium']}</p>
       <p class="preco-nota">pagamento anual</p>
       <ul class="checks">
+        <li>Loja criada e configurada pela nossa equipe</li>
         <li>Todos os marketplaces: Shopee, Mercado Livre, SHEIN, Kwai, TikTok Shop e pedido manual</li>
         <li>Subida automática de 400 produtos e produtos exclusivos</li>
         <li>Inteligência Artificial avançada nos anúncios</li>
