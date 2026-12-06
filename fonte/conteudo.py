@@ -181,8 +181,8 @@ DUVIDAS = [
      "veja a indicação na hora.",
      "", ("__quiz__", "")),
     ("Qualquer pessoa pode entrar?",
-     "Não. A entrada é por aplicação. Você escolhe o plano e preenche um formulário rápido sobre o seu "
-     "momento, o seu tempo e o capital que tem para começar. Se o seu perfil se qualificar, você já segue "
+     "Não. A entrada é por seleção. Você escolhe o plano e preenche um formulário rápido sobre o seu "
+     "momento, o seu tempo e o capital que tem para começar. Se o seu perfil for aprovado, você já segue "
      "para o ingresso; se ainda não for o momento, a gente avisa com sinceridade. Isso protege quem já "
      "está dentro e garante que você comece com chance real de dar certo."),
     ("Nunca vendi pela internet. Consigo?",

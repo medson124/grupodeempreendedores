@@ -92,7 +92,7 @@
       var ul = document.createElement("ul"); ul.className = "checks";
       notas.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
       caixa.appendChild(ul);
-      var a = document.createElement("a"); a.className = "botao"; a.href = destino.toString(); a.textContent = "Aplicar para o " + i.nome;
+      var a = document.createElement("a"); a.className = "botao"; a.href = destino.toString(); a.textContent = "Quero o " + i.nome;
       caixa.appendChild(a);
       var ver = document.createElement("a"); ver.className = "botao contorno"; ver.href = "#planos"; ver.textContent = "Comparar os planos";
       caixa.appendChild(ver);
