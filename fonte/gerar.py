@@ -166,7 +166,6 @@ def home(h: dict) -> str:
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
-    <p class="selo">{e(C.CIDADE)}</p>
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
     <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
     <div class="botoes">
