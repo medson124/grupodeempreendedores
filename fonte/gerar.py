@@ -151,22 +151,28 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 # --- Home ------------------------------------------------------------------
 
 def home(h: dict) -> str:
-    caminhos = []
-    for c in C.CAMINHOS:
-        destino = link(h["plataforma"]) if c["destino"] == "plataforma" else getattr(C, c["destino"])
-        classe = "" if c.get("destaque") else "contorno"
-        caminhos.append((c["titulo"], c["texto"], botao(c["botao"], destino, classe=classe)))
-    lista = "".join(
-        f'<li class="caminho"><div><h2>{e(t)}</h2><p>{e(d)}</p></div>{b}</li>' for t, d, b in caminhos)
+    plataforma = link(h["plataforma"])
+    # Outros serviços (Comunidade, Network) voltam quando existirem: "ativo" em C.CAMINHOS.
+    extras = [c for c in C.CAMINHOS if c.get("ativo", True) and c["destino"] != "plataforma"]
+    extras_html = ""
+    if extras:
+        itens = "".join(
+            f'<li class="caminho"><div><h2>{e(c["titulo"])}</h2><p>{e(c["texto"])}</p></div>'
+            f'{botao(c["botao"], getattr(C, c["destino"]), classe="contorno")}</li>' for c in extras)
+        extras_html = f'<section class="faixa"><h2>Outros caminhos</h2><ul class="caminhos">{itens}</ul></section>'
+    numeros = "".join(f"<li><strong>{e(n)}</strong>{e(t)}</li>" for n, t in C.NUMEROS)
     corpo = f"""
 {topo(C.SUPORTE_CLIENTE, "Suporte", externo=True)}
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
+    <p class="selo">{e(C.CIDADE)}</p>
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
     <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
-    <h2 class="caminhos-titulo" id="caminhos">Por onde você quer começar?</h2>
-    <ul class="caminhos">{lista}</ul>
+    <div class="botoes">
+      {botao("Conhecer a Plataforma Pró", plataforma)}
+      {botao("Falar com a equipe", C.FALAR_EQUIPE, classe="contorno", externo=True, levar_origem=False)}
+    </div>
   </div>
   <figure class="home-foto">
     <img src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
@@ -174,22 +180,33 @@ def home(h: dict) -> str:
   </figure>
 </section>
 
-<section class="faixa-clara"><div class="faixa galpao-real">
+<section class="numeros-faixa"><ul class="faixa numeros">{numeros}</ul></section>
+
+<section class="faixa galpao-real">
   <figure class="galpao-foto">
     <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
   </figure>
   <div>
-    <p class="selo">Sem mistério</p>
-    <h2>Um galpão de verdade por trás de tudo</h2>
-    <p class="lead">Este é o nosso galpão. É daqui que saem, todos os dias, os pedidos dos lojistas que vendem com a nossa plataforma: o estoque fica aqui, a embalagem é feita aqui e a nota fiscal sai daqui.</p>
+    <p class="selo">Quem somos</p>
+    <h2>A estrutura por trás de cada venda</h2>
+    <p class="lead">Do nosso galpão em São Bernardo do Campo (SP) saem, todos os dias, os pedidos dos lojistas que vendem com a Plataforma Pró. Compramos direto das fábricas, guardamos o estoque, embalamos, emitimos a nota e enviamos para o cliente final em todo o Brasil.</p>
     <ul class="checks grandes">
-      <li>Galpão próprio, com estoque e equipe de expedição</li>
       <li>Produtos direto da fábrica, com preço de fábrica</li>
-      <li>Empresa com CNPJ e nota fiscal em todos os pedidos</li>
+      <li>Estoque, embalagem, nota fiscal e envio com a nossa equipe</li>
+      <li>Lojistas em todo o Brasil e também fora dele</li>
+      <li>Quem é usuário pode visitar o galpão</li>
     </ul>
-    {botao("Conhecer a Plataforma Pró", link(h["plataforma"]))}
   </div>
+</section>
+
+<section class="faixa-clara"><div class="faixa final">
+  <div>
+    <h2>Quer vender online com preço de fábrica?</h2>
+    <p>Conheça a Plataforma Pró: você vende, e o nosso time faz o resto.</p>
+  </div>
+  <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma)}</div>
 </div></section>
+{extras_html}
 </main>
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",
@@ -388,8 +405,8 @@ def plataforma(p: dict) -> str:
     <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
   </figure>
   <div>
-    <p class="selo">Sem mistério</p>
-    <h2>Um galpão de verdade por trás de cada venda</h2>
+    <p class="selo">Quem somos</p>
+    <h2>A estrutura por trás de cada venda</h2>
     <p class="lead">Este é o nosso galpão. É daqui que saem, todos os dias, os pedidos dos lojistas da {e(nome)}: o estoque fica aqui, a embalagem é feita aqui e a nota fiscal sai daqui.</p>
     <ul class="checks grandes">
       <li>Galpão próprio, com estoque e equipe de expedição</li>

@@ -77,17 +77,17 @@ LOGOS: dict[str, str] = {
 
 # --- Caminhos da home -------------------------------------------------------
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),
-# acrescente um item. destino: "plataforma" (a página da rede) ou o nome de um link acima.
+# acrescente um item ("ativo": False esconde até o serviço existir). destino: "plataforma" (a página da rede) ou o nome de um link acima.
 CAMINHOS = [
     {"titulo": "Quero vender online com preço de fábrica",
      "texto": "Produtos direto da fábrica, mesmo vendendo 1 unidade. Nosso time sobe os anúncios, embala e envia por você.",
      "botao": "Conhecer a Plataforma Pró", "destino": "plataforma", "destaque": True},
     {"titulo": "Já tenho empresa e quero crescer",
      "texto": "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a atuação direta do Samuel.",
-     "botao": "Conhecer a Comunidade Pro", "destino": "COMUNIDADE"},
+     "botao": "Conhecer a Comunidade Pro", "destino": "COMUNIDADE", "ativo": False},
     {"titulo": "Network e eventos",
      "texto": "Grupos de network e eventos entre empresários. Entre no grupo de informações e fique sabendo das próximas datas.",
-     "botao": "Entrar no grupo", "destino": "GRUPO"},
+     "botao": "Entrar no grupo", "destino": "GRUPO", "ativo": False},
 ]
 
 # --- Homes --------------------------------------------------------------
@@ -307,3 +307,16 @@ OBJECOES = [
     ("Quanto preciso ter?", "O valor do plano e cerca de R$ 2 mil de capital de giro. O marketplace paga em 3 a 10 dias, então o giro roda várias vezes no mês."),
     ("Não tenho tempo.", "É justamente para isso: o trabalho do dia a dia é do nosso time. Você acompanha pelo celular."),
 ]
+
+
+# --- Página inicial institucional (06/12/2026, dono: "por enquanto só a plataforma") ---
+# Números ditos pelo dono (nov/dez 2026). Ao mudar, atualize aqui.
+CIDADE = "São Bernardo do Campo, SP"
+NUMEROS = [
+    ("+600", "lojas de sellers integradas"),
+    ("+800", "produtos no catálogo"),
+    ("~2 mil", "pacotes enviados por dia"),
+    ("+37 mil", "anúncios ativos nos marketplaces"),
+]
+FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais"
+                "%20sobre%20a%20Plataforma%20Pr%C3%B3.")

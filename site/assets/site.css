@@ -333,3 +333,9 @@ p { margin: 0 0 14px; color: var(--suave); }
   .galpao-real { grid-template-columns: minmax(0, 1fr); }
   .galpao-foto img { max-height: 520px; }
 }
+/* Números da home institucional */
+.numeros-faixa { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); background: var(--sup); }
+.numeros { list-style: none; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-top: 28px !important; padding-bottom: 28px !important; }
+.numeros li { color: var(--suave); font-size: 15px; }
+.numeros strong { display: block; color: var(--ciano); font: 600 clamp(32px, 4vw, 44px)/1 Oswald, sans-serif; margin-bottom: 6px; }
+@media (max-width: 720px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
