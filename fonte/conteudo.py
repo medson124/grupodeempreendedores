@@ -41,6 +41,16 @@ CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
 
 VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4nkPXDtYm40"}
 
+# --- Marketplaces do sistema --------------------------------------------------
+# Copiado de app/services/lojas.py (CANAIS) e app/services/planos.py do sistema de notas.
+# Quando entrar um marketplace novo lá, acrescente aqui.
+MARKETPLACES = [
+    "Shopee", "Mercado Livre", "TikTok Shop", "SHEIN", "Amazon", "Magalu", "Americanas",
+    "Casas Bahia", "AliExpress", "Carrefour", "Leroy Merlin", "KaBuM!", "Dafiti",
+    "MadeiraMadeira", "C&A", "Centauro",
+]
+MARKETPLACES_EM_BREVE = ["Kwai Shop", "Pedido manual"]
+
 # --- Caminhos da home -------------------------------------------------------
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),
 # acrescente um item. destino: "plataforma" (a página da rede) ou o nome de um link acima.

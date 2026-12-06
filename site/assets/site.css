@@ -134,6 +134,12 @@ p { margin: 0 0 14px; color: var(--suave); }
 .passos h3 { font-size: 20px; margin-bottom: 8px; }
 .passos p { margin: 0; font-size: 15px; }
 
+.mk-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
+.mk-cabeca p { margin: 0; }
+.chips { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { padding: 10px 16px; border: 1px solid var(--linha); border-radius: 999px; background: var(--sup); color: var(--texto); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.chips li.breve { color: var(--suave); border-style: dashed; background: transparent; }
+.chips small { font-weight: 500; color: var(--ciano); margin-left: 4px; }
 .dois { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
 .videos-lado { display: grid; gap: 16px; }
 .video { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #000; margin-top: 8px; }
