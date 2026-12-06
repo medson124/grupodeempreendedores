@@ -44,6 +44,8 @@ VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live":
 # --- Marketplaces do sistema --------------------------------------------------
 # Copiado de app/services/lojas.py (CANAIS) e app/services/planos.py do sistema de notas.
 # Quando entrar um marketplace novo lá, acrescente aqui.
+# Os 6 primeiros aparecem na faixa; os outros entram no "+ N marketplaces".
+MARKETPLACES_NA_FAIXA = 6
 MARKETPLACES = [
     "Shopee", "Mercado Livre", "TikTok Shop", "SHEIN", "Amazon", "Magalu", "Americanas",
     "Casas Bahia", "AliExpress", "Carrefour", "Leroy Merlin", "KaBuM!", "Dafiti",

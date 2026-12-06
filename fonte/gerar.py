@@ -212,9 +212,9 @@ def plataforma(p: dict) -> str:
                  else e(nome))
         s_ = f' <small>{e(selo)}</small>' if selo else ""
         return f"<li>{marca}{s_}</li>"
-    itens = ("".join(item(m) for m in C.MARKETPLACES)
-             + "".join(item(m, "no Premium") for m in C.MARKETPLACES_SO_PREMIUM)
-             + "".join(item(m, "em breve") for m in C.MARKETPLACES_EM_BREVE))
+    principais = C.MARKETPLACES[:C.MARKETPLACES_NA_FAIXA]
+    resto = len(C.MARKETPLACES) - len(principais)
+    itens = "".join(item(m) for m in principais) + (f'<li class="mais">+ {resto} marketplaces</li>' if resto else "")
     # A lista vai duas vezes para a faixa girar sem emenda; a segunda é escondida dos leitores de tela.
     chips = (f'<div class="esteira"><ul class="esteira-trilho">{itens}</ul>'
              f'<ul class="esteira-trilho" aria-hidden="true">{itens}</ul></div>')
@@ -247,8 +247,8 @@ def plataforma(p: dict) -> str:
 
 <section class="marketplaces">
   <div class="faixa mk-cabeca">
-    <h2>Marketplaces no sistema</h2>
-    <p>{len(C.MARKETPLACES)} marketplaces ligados à plataforma. Quantos você usa depende do plano.</p>
+    <h2>Venda onde o cliente já compra</h2>
+    <p>Os maiores do Brasil e mais {len(C.MARKETPLACES) - C.MARKETPLACES_NA_FAIXA}. Quantos você usa depende do plano.</p>
   </div>
   {chips}
 </section>

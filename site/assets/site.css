@@ -143,6 +143,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .esteira:hover .esteira-trilho { animation-play-state: paused; }
 .esteira-trilho li { flex: none; font: 600 clamp(20px, 2.4vw, 26px)/1 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .02em; color: var(--texto); white-space: nowrap; }
 .esteira-trilho li img { height: 36px; width: auto; }
+.esteira-trilho li.mais { color: var(--ciano); }
 .esteira-trilho small { font: 600 12px/1 Inter, sans-serif; text-transform: none; color: var(--ciano); margin-left: 6px; vertical-align: middle; }
 @keyframes esteira { to { transform: translateX(-100%); } }
 @media (prefers-reduced-motion: reduce) {
