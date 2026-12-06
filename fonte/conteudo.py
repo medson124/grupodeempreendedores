@@ -121,7 +121,7 @@ OFERTAS = {
         "intermediario": "2.997,00",
         "premium": "6.997,00",
         "marketplaces_intermediario": "Conta em 3 marketplaces: Shopee, Mercado Livre e SHEIN",
-        "full_ml": False,
+        "full_ml": True,
     },
 }
 
