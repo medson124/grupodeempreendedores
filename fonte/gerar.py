@@ -199,7 +199,7 @@ def plataforma(p: dict) -> str:
     nome = o["marca"].title()
     full = "<li>Full do Mercado Livre</li>" if o["full_ml"] else ""
     passos = [
-        ("loja", "Sua loja nos marketplaces", "No Premium, nossa equipe cria e configura a sua loja. Nos outros planos, você cria com o passo a passo do sistema."),
+        ("loja", "Sua loja nos marketplaces", "No Básico e no Intermediário, você cria a sua loja com o passo a passo do sistema. No Premium, nossa equipe cria e configura para você."),
         ("fabrica", "Produtos já validados", "No sistema, os produtos já vêm separados por nicho, testados e validados. É só clicar."),
         ("raio", "Anúncios no automático", "Os anúncios sobem sozinhos todos os dias, com título, fotos, descrição e as estratégias de venda."),
         ("moeda", "Vendeu, paga o custo de fábrica", "Quando sai uma venda, você paga só o valor de custo do produto na fábrica."),
@@ -310,7 +310,7 @@ def plataforma(p: dict) -> str:
       <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês a partir de 30 dias</p>
       <ul class="checks">
         <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
-        <li>Você cria a sua loja com o passo a passo do sistema</li>
+        <li>Você cria a sua loja e nós subimos os anúncios para você</li>
         <li>200 anúncios, subindo 2 por dia automaticamente</li>
         <li>Títulos, fotos e descrições otimizados</li>
         <li>Suporte por FAQ e e-mail</li>
@@ -324,7 +324,7 @@ def plataforma(p: dict) -> str:
       <p class="preco-nota">pagamento único, válido por 1 ano</p>
       <ul class="checks">
         <li>{e(o['marketplaces_intermediario'])}</li>
-        <li>Você cria a sua loja com o passo a passo do sistema</li>
+        <li>Você cria a sua loja e nós subimos os anúncios para você</li>
         <li>400 anúncios, subindo 5 por dia em cada loja</li>
         <li>Títulos, fotos e descrições otimizados</li>
         <li>Suporte humanizado no WhatsApp</li>
@@ -339,12 +339,14 @@ def plataforma(p: dict) -> str:
       <p class="preco-nota">pagamento anual</p>
       <ul class="checks">
         <li>Loja criada e configurada pela nossa equipe</li>
-        <li>Todos os marketplaces: Shopee, Mercado Livre, SHEIN, Kwai, TikTok Shop e pedido manual</li>
-        <li>600 anúncios, subindo 8 por dia em cada loja, e produtos exclusivos</li>
+        <li>Todos os marketplaces: Shopee, Mercado Livre, SHEIN, Kwai e TikTok Shop</li>
+        <li>Pedido manual</li>
+        <li>600 anúncios, subindo 8 por dia em cada loja</li>
+        <li>Produtos exclusivos</li>
         <li>Inteligência Artificial avançada nos anúncios</li>
         {full}
         <li>Análise dos anúncios mais vendidos e otimização automática</li>
-        <li>1 palete reservado no galpão</li>
+        <li>Espaço reservado no galpão (1 palete)</li>
         <li>Cobrança automática dos pedidos com os fornecedores</li>
         <li>Suporte prioritário no WhatsApp</li>
       </ul>
