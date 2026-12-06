@@ -207,6 +207,15 @@ p { margin: 0 0 14px; color: var(--suave); }
 .plano.destaque { border: 2px solid var(--ciano); background: var(--sup-2); }
 .fita { position: absolute; top: -13px; left: 24px; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--ciano); color: var(--sobre-ciano); font-size: 13px; font-weight: 700; }
 
+.duvidas { margin-top: 20px; border-top: 1px solid var(--linha); max-width: 900px; }
+.duvidas details { border-bottom: 1px solid var(--linha); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; cursor: pointer; list-style: none; font-weight: 600; font-size: 18px; color: var(--texto); }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: "+"; flex: none; font: 600 26px/1 Oswald, sans-serif; color: var(--ciano); transition: transform .15s; }
+.duvidas details[open] summary::after { transform: rotate(45deg); }
+.duvidas summary:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
+.duvidas details p { margin: 0 4px 20px; max-width: 70ch; }
+
 /* rodapé */
 .rodape { border-top: 1px solid var(--linha); }
 .rodape-dentro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 32px; padding-bottom: 32px; }

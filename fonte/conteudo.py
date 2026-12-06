@@ -157,3 +157,55 @@ REDIRECIONAR = {
     "atravessadorproadesao30percentdedescyt": "plataforma-pro-youtube-30off",
     "copy": "atravessadorproadesao30percentdedesconto",
 }
+
+
+# --- Dúvidas frequentes ---------------------------------------------------------
+# Tiradas da pesquisa com ~130 leads (set/2026), do roteiro de dúvidas da IA do CRM
+# (out/2026) e das regras que o dono passou. Respostas sem promessa de ganho.
+DUVIDAS = [
+    ("Nunca vendi pela internet. Consigo?",
+     "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "
+     "você não procura fornecedor, não compra estoque e não embala. Os produtos já estão no nosso "
+     "galpão e os anúncios sobem automaticamente na sua loja."),
+    ("Preciso ter estoque ou comprar produto antes?",
+     "Não. O estoque fica no nosso galpão. Você só paga o custo de fábrica do produto quando sai "
+     "uma venda, e nós embalamos e enviamos direto para o seu cliente."),
+    ("Quanto preciso ter além do plano?",
+     "Recomendamos um capital de giro para pagar o custo dos produtos vendidos até o marketplace "
+     "liberar o seu dinheiro: cerca de R$ 2 mil no Básico, R$ 5 mil no Intermediário e R$ 12 mil no "
+     "Premium. Como o marketplace paga depois da entrega, esse dinheiro gira várias vezes no mês."),
+    ("O que eu vou vender?",
+     "Você não precisa adivinhar. No sistema, os produtos já vêm separados por nicho, testados e "
+     "validados; é só clicar. Os produtos são divididos entre grupos de lojistas, para que as lojas "
+     "não vendam todas a mesma coisa. O catálogo completo é liberado para quem entra na plataforma."),
+    ("Preciso de CNPJ?",
+     "Para começar, não. Mercado Livre e Shopee aceitam CPF. O TikTok Shop exige CNPJ e a SHEIN "
+     "pede histórico de vendas, então esses entram depois."),
+    ("Quem cria a minha loja e sobe os anúncios?",
+     "Os anúncios sobem automaticamente, todos os dias, com título, fotos, descrição e as estratégias "
+     "de venda. No Básico e no Intermediário você cria a loja com o passo a passo do sistema; no "
+     "Premium, a nossa equipe cria e configura para você."),
+    ("Em quanto tempo a minha loja fica pronta?",
+     "Os primeiros 8 dias são de aquecimento da conta, com os primeiros anúncios subindo aos poucos. "
+     "A partir do 9º dia o painel abre completo e os anúncios continuam subindo de madrugada até "
+     "completar o seu plano."),
+    ("Moro no interior. Funciona para mim?",
+     "Funciona. O estoque fica no nosso galpão em São Paulo e nós enviamos para o Brasil todo, com "
+     "nota fiscal. Você precisa só de celular ou computador com internet."),
+    ("Como eu recebo o dinheiro das vendas?",
+     "O cliente paga no marketplace e o marketplace libera o valor na sua conta depois que o produto "
+     "é entregue. Você paga só o custo de fábrica do produto, e a diferença é a sua margem de lucro."),
+    ("Isso é curso?",
+     "Não. É uma plataforma de conexão direta com as fábricas, com estoque, envio e anúncios "
+     "automáticos. Você recebe aulas curtas de como conectar a loja, mas o trabalho pesado é nosso."),
+    ("Quanto eu vou ganhar?",
+     "Não existe ganho garantido, e quem promete isso não está sendo sincero. O resultado depende do "
+     "plano, dos produtos, do preço e da sua dedicação. O que oferecemos é uma estrutura pronta, que "
+     "encurta muito o caminho."),
+    ("É seguro? Como sei que não é golpe?",
+     "É justo perguntar. Somos uma empresa com galpão próprio em São Paulo e você assina um contrato "
+     "de prestação de serviço. Não é pirâmide: você ganha vendendo produtos reais, não indicando pessoas."),
+    ("E se eu desistir?",
+     "Em compra pela internet você tem 7 dias para se arrepender e pedir o dinheiro de volta, como "
+     "manda o Código de Defesa do Consumidor. Só o plano Básico tem mensalidade."),
+]

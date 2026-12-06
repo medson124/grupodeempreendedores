@@ -225,6 +225,8 @@ def plataforma(p: dict) -> str:
 
     chips = (esteira(principais, f'<button type="button" data-mk="outros">+ {len(outros)} marketplaces</button>', "mk-principais", False)
              + esteira(outros, '<button type="button" data-mk="principais">Ver os principais</button>', "mk-outros", True))
+    duvidas = "".join(
+        f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in C.DUVIDAS)
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
@@ -354,6 +356,11 @@ def plataforma(p: dict) -> str:
       {botao("Quero o Premium", form, plano="premium")}
     </article>
   </div>
+</section>
+
+<section class="faixa" id="duvidas">
+  <h2>Dúvidas frequentes</h2>
+  <div class="duvidas">{duvidas}</div>
 </section>
 
 <section class="faixa faixa-clara"><div class="final">
