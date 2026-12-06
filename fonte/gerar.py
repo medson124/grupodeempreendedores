@@ -186,8 +186,13 @@ def home(h: dict) -> str:
     <h2>Ensinar não era suficiente</h2>
   </div>
   <div>
-    <p class="lead">O Samuel começou do zero, vendendo piscinas. Depois criou um grupo para ajudar pessoas a crescer e ensinava tudo o que sabia. Mas percebeu que quase todos travavam no mesmo ponto: as fábricas só vendem em grande volume, e sem volume ninguém consegue preço para competir.</p>
-    <p class="lead">Ele tinha duas opções: desistir ou derrubar essa barreira. Escolheu a segunda e criou um ecossistema que dá acesso direto às fábricas e faz por você tudo o que vem depois da venda.</p>
+    <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava tudo direto da fábrica. Em quatro anos, viu essa loja virar uma grande empresa. Na pandemia, perdeu tudo. Foi recomeçando do zero que ele descobriu o caminho que hoje abre para você.</p>
+    <details class="historia">
+      <summary>Ler a história completa</summary>
+      <p>Na pandemia, ele perdeu o único cliente que tinha. Vendeu a caminhonete e a casa para pagar os 20 funcionários e ficou sem nada. Quando tentou recomeçar, os fornecedores da região fecharam as portas.</p>
+      <p>Por indicação de um desconhecido, chegou a uma fábrica em São Paulo e aprendeu a comprar direto. Descobriu que um produto vendido por R$ 10 mil custava R$ 2.800 na fábrica, e prometeu que, se aprendesse esse caminho, ensinaria a todos.</p>
+      <p>Começou a contar isso na internet e montou um grupo. Mas viu que, mesmo sabendo o que fazer, as pessoas não conseguiam: as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Ele tinha dois caminhos: desistir de ensinar ou criar uma estrutura para quem quer trabalhar e não consegue. Escolheu a segunda.</p>
+    </details>
     <blockquote class="frase">“Ensinar não bastava: as pessoas precisavam de acesso. Por isso criei a plataforma, para que qualquer pessoa tenha preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
   </div>
 </section>
