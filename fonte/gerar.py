@@ -379,7 +379,7 @@ def plataforma(p: dict) -> str:
         <li>Você cria a sua loja e nós subimos os anúncios para você</li>
         <li>200 anúncios, subindo 2 por dia automaticamente</li>
         <li>Títulos, fotos e descrições otimizados</li>
-        <li>Suporte por FAQ e e-mail</li>
+        <li>Suporte por dentro do sistema, com atendimento no WhatsApp</li>
       </ul>
       {botao("Aplicar para o Básico", form, classe="contorno", plano="basico")}
     </article>
@@ -393,7 +393,7 @@ def plataforma(p: dict) -> str:
         <li>Você cria a sua loja e nós subimos os anúncios para você</li>
         <li>400 anúncios, subindo 5 por dia em cada loja</li>
         <li>Títulos, fotos e descrições otimizados</li>
-        <li><strong>Preferência na fila de suporte</strong>: atendimento humanizado no WhatsApp</li>
+        <li><strong>Preferência na fila de suporte</strong>: atendimento por dentro do sistema, no WhatsApp</li>
       </ul>
       {botao("Aplicar para o Intermediário", form, classe="contorno", plano="intermediario")}
     </article>
@@ -415,7 +415,7 @@ def plataforma(p: dict) -> str:
         <li>Análise dos anúncios mais vendidos e otimização automática</li>
         <li>Espaço reservado no galpão (1 palete)</li>
         <li>Cobrança automática dos pedidos com os fornecedores</li>
-        <li><strong>Preferência na fila de suporte</strong>: você é atendido antes, no WhatsApp</li>
+        <li><strong>Preferência na fila de suporte</strong>: você é atendido antes, por dentro do sistema, no WhatsApp</li>
       </ul>
       {botao("Aplicar para o Premium", form, plano="premium")}
     </article>
