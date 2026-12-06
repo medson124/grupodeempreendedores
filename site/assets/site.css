@@ -340,3 +340,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .numeros strong { display: block; color: var(--ciano); font: 600 clamp(32px, 4vw, 44px)/1 Oswald, sans-serif; margin-bottom: 6px; }
 @media (max-width: 720px) { .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .numeros-nota { margin: -12px auto 0; padding-top: 0 !important; padding-bottom: 20px !important; font-size: 13px; }
+/* Quem é o Samuel */
+.quem-e { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.frase { margin: 22px 0 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--ciano); color: var(--ciano); font: 500 clamp(20px, 2.2vw, 26px)/1.35 Inter, sans-serif; }
+@media (max-width: 960px) { .quem-e { grid-template-columns: minmax(0, 1fr); } }

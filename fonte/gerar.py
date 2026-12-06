@@ -180,6 +180,18 @@ def home(h: dict) -> str:
 
 <section class="numeros-faixa"><ul class="faixa numeros">{numeros}</ul></section>
 
+<section class="faixa quem-e">
+  <div>
+    <p class="selo">Quem é o Samuel</p>
+    <h2>Um empresário que viu onde as pessoas travavam</h2>
+  </div>
+  <div>
+    <p class="lead">Empresário e importador, o Samuel percebeu por que tantos pequenos e médios empresários, e pessoas que queriam começar, não conseguiam crescer: as fábricas só vendem em grande volume. Sem esse volume, ninguém consegue preço para competir.</p>
+    <p class="lead">Foi para resolver isso que ele criou um ecossistema que cuida de todas as etapas de quem quer ter uma loja online: produtos direto da fábrica, anúncios, estoque, embalagem, nota fiscal e envio.</p>
+    <blockquote class="frase">“Eu criei a plataforma para que qualquer pessoa tenha acesso ao preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
+  </div>
+</section>
+
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
     <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="637" height="849" loading="lazy">
