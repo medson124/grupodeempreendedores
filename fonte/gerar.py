@@ -219,7 +219,7 @@ def home(h: dict) -> str:
 <section class="faixa grupo-aberto">
   <div>
     <h2>Ainda não é o momento?</h2>
-    <p>Entre no nosso grupo e seja avisado quando abrirem novas vagas para a Plataforma Pró.</p>
+    <p>Entre no grupo e seja o primeiro a saber quando abrirem novas vagas, antes de todo mundo.</p>
   </div>
   {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
 </section>
@@ -588,7 +588,7 @@ def plataforma(p: dict) -> str:
 <section class="faixa grupo-aberto">
   <div>
     <h2>Ainda não é o momento?</h2>
-    <p>Entre no nosso grupo e seja avisado quando abrirem novas vagas para a Plataforma Pró.</p>
+    <p>Entre no grupo e seja o primeiro a saber quando abrirem novas vagas, antes de todo mundo.</p>
   </div>
   {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
 </section>
