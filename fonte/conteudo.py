@@ -193,11 +193,17 @@ DUVIDAS = [
      "Funciona assim: o marketplace paga as suas vendas em média de 3 a 10 dias. Você paga o produto, "
      "vende, recebe e usa o mesmo dinheiro de novo, várias vezes no mês. Assim, com R$ 2 mil, dá para "
      "girar de R$ 7 mil a R$ 8 mil em vendas por mês. Vale para todos os planos: no Intermediário, "
-     "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil."),
+     "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil.",
+     "NsE_nZK0dbM"),
     ("O que eu vou vender?",
      "Você não precisa adivinhar. No sistema, os produtos já vêm separados por nicho, testados e "
      "validados; é só clicar. Os produtos são divididos entre grupos de lojistas, para que as lojas "
      "não vendam todas a mesma coisa. O catálogo completo é liberado para quem entra na plataforma."),
+    ("Isso é dropshipping?",
+     "Não. É parecido, porque você também vende sem ter estoque, mas no dropshipping quem fornece coloca a "
+     "margem dele em cima do produto. Aqui não: os produtos vêm direto da fábrica, sem margem nossa no "
+     "preço. Por isso sobra mais lucro na sua venda e você consegue crescer de verdade.",
+     "PHnBdxYMpVQ"),
     ("Preciso de CNPJ?",
      "Para começar, não. Mercado Livre e Shopee aceitam CPF. O TikTok Shop exige CNPJ e a SHEIN "
      "pede histórico de vendas, então esses entram depois."),
@@ -233,7 +239,7 @@ DUVIDAS = [
      "de prestação de serviço. Não é pirâmide: você ganha vendendo produtos reais, não indicando pessoas. "
      "Se quiser ver com os próprios olhos, agende uma chamada de vídeo com um vendedor do nosso time e "
      "conheça a plataforma ao vivo antes de decidir.",
-     "", ("Agendar chamada de vídeo", AGENDAR_CHAMADA)),
+     "i4mvzN_s46I", ("Agendar chamada de vídeo", AGENDAR_CHAMADA)),
     ("E se eu desistir?",
      "Em compra pela internet você tem 7 dias para se arrepender e pedir o dinheiro de volta, como "
      "manda o Código de Defesa do Consumidor. Sobre a mensalidade: no Básico ela é cobrada à "
