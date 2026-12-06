@@ -40,6 +40,15 @@ def img(chave: str) -> str:
     return C.ZYRO + arquivo
 
 
+def social(chave: str) -> str:
+    """Imagem do link compartilhado (WhatsApp, redes): precisa do endereço completo."""
+    u = img(chave)
+    if u.startswith("http"):
+        return u
+    dominio = "https://medson124.github.io" if TESTE else "https://grupodeempreendedores.com.br"
+    return dominio + (u if u.startswith("/") else "/" + u)
+
+
 def video(chave: str, titulo: str) -> str:
     vid = C.VIDEOS[chave]
     return (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
@@ -110,7 +119,7 @@ def home(h: dict) -> str:
     corpo = f"""
 <main>
 <section class="home-topo" style="--fundo-img:url('{img('fundo-estrelas')}')">
-  <img class="home-foto" src="{img('samuel')}" alt="Samuel Importador" width="603" height="750">
+  <img class="home-foto" src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
   <div>
     <h1 class="nome"><span>Samuel</span> <span class="destaque">Importador</span></h1>
     <p class="frase">Empresário aprende vendo empresário trabalhar.</p>
@@ -147,7 +156,7 @@ def home(h: dict) -> str:
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",
                   "Empresário aprende vendo empresário trabalhar. Grupo de informações, Plataforma Pró e Comunidade Pro.",
-                  corpo, origem=h["origem"], imagem_social=C.ZYRO + C.IMAGENS["samuel"])
+                  corpo, origem=h["origem"], imagem_social=social("samuel"))
 
 
 # --- Plataforma Pró ------------------------------------------------------------
@@ -283,7 +292,7 @@ def plataforma(p: dict) -> str:
 {rodape()}"""
     titulo = f"{marca.title()} | Grupo de Empreendedores"
     return pagina(titulo, "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",
-                  corpo, origem=p["origem"], imagem_social=C.ZYRO + C.IMAGENS[o["capa"]])
+                  corpo, origem=p["origem"], imagem_social=social(o["capa"]))
 
 
 def htaccess() -> str:
