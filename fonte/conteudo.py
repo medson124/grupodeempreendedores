@@ -329,3 +329,4 @@ FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%
 # por mês, porque o marketplace paga em média de 3 a 10 dias". Giro = caixa x estas vezes.
 GIRO_VEZES = (3.5, 4.0)
 GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)
+GIRO_MARGENS = (15, 35)  # dono: simular o lucro do mês com 15% e 35% de margem por venda

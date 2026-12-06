@@ -362,3 +362,14 @@ p { margin: 0 0 14px; color: var(--suave); }
 .giro-resultado { color: var(--texto); font-size: 17px; margin: 0 0 6px; }
 .giro-resultado strong { color: var(--ciano); }
 .duvidas .giro { margin-top: 14px; }
+.giro-lucros { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
+.giro-lucros ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.giro-lucros li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 10px 12px; background: var(--fundo); border-radius: 8px; border: 1px solid var(--linha); font-size: 15px; color: var(--suave); }
+.giro-lucros li strong { color: var(--texto); }
+.giro-lucro { color: var(--ciano); font: 600 19px/1.2 Oswald, sans-serif; text-align: right; }
+.giro-retorno { grid-column: 1 / -1; font-size: 13px; }
+.giro-explica { margin: 14px 0 8px; padding: 12px 14px; border-left: 3px solid var(--ciano); background: rgba(34, 211, 211, .06); border-radius: 0 8px 8px 0; font-size: 15px; }
+.giro-explica p { margin: 0 0 8px; }
+.giro-explica p:last-child { margin: 0; }
+.giro-explica strong { color: var(--texto); }
+@media (max-width: 480px) { .giro-lucros li { grid-template-columns: minmax(0, 1fr); } .giro-lucro { text-align: left; } }

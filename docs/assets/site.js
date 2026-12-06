@@ -119,6 +119,13 @@
       var b = document.createElement("strong"); b.textContent = reais(v * lo) + " a " + reais(v * hi); t.appendChild(b);
       t.appendChild(document.createTextNode(" em vendas por mês."));
       saida.appendChild(t);
+      var linhas = box.querySelectorAll("[data-margem]");
+      for (var m = 0; m < linhas.length; m++) {
+        var pct = parseFloat(linhas[m].getAttribute("data-margem")) / 100;
+        linhas[m].querySelector(".giro-lucro").textContent = reais(v * lo * pct) + " a " + reais(v * hi * pct);
+        linhas[m].querySelector(".giro-retorno").textContent =
+          "de " + Math.round(lo * pct * 100) + "% a " + Math.round(hi * pct * 100) + "% sobre o seu caixa no mês";
+      }
       bCaixa.style.width = (100 / hi) + "%";
       bMes.style.width = "100%";
       for (var k = 0; k < chips.length; k++) chips[k].setAttribute("aria-pressed", String(parseFloat(chips[k].getAttribute("data-giro-v")) === v));

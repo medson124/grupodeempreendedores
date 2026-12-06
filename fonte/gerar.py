@@ -287,7 +287,15 @@ def giro(sufixo: str) -> str:
       <div><span>Giro no mês</span><i class="giro-b-mes"></i></div>
     </div>
     <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês.</p>
-    <p class="miudo">Estimativa: o marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. O resultado depende das suas vendas.</p>
+    <div class="giro-lucros">
+      <p class="giro-pergunta">E quanto sobra de lucro no fim do mês?</p>
+      <ul>{"".join(f'<li data-margem="{m}"><span>Com <strong>{m}%</strong> de margem por venda</span><b class="giro-lucro">—</b><small class="giro-retorno"></small></li>' for m in C.GIRO_MARGENS)}</ul>
+    </div>
+    <div class="giro-explica">
+      <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
+      <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 15% por venda pode render bem mais do que 15% sobre o seu caixa no fim do mês.</p>
+    </div>
+    <p class="miudo">Simulação: o marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. O resultado depende das suas vendas e da margem que você escolher. Não é promessa de ganho.</p>
   </div>
 </details>"""
 
