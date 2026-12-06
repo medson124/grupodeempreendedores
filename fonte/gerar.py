@@ -184,17 +184,17 @@ def home(h: dict) -> str:
 
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
-    <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
+    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="637" height="849" loading="lazy">
   </figure>
   <div>
     <p class="selo">Quem somos</p>
     <h2>A estrutura por trás de cada venda</h2>
-    <p class="lead">Do nosso galpão em São Bernardo do Campo (SP) saem, todos os dias, os pedidos dos lojistas que vendem com a Plataforma Pró. Compramos direto das fábricas, guardamos o estoque, embalamos, emitimos a nota e enviamos para o cliente final em todo o Brasil.</p>
+    <p class="lead">Dos nossos galpões em São Paulo saem, todos os dias, os pedidos dos lojistas que vendem com a Plataforma Pró. Compramos direto das fábricas, guardamos o estoque, embalamos, emitimos a nota e enviamos para o cliente final em todo o Brasil.</p>
     <ul class="checks grandes">
       <li>Produtos direto da fábrica, com preço de fábrica</li>
       <li>Estoque, embalagem, nota fiscal e envio com a nossa equipe</li>
       <li>Lojistas em todo o Brasil e também fora dele</li>
-      <li>Quem é usuário pode visitar o galpão</li>
+      <li>Quem é usuário pode visitar os galpões</li>
     </ul>
   </div>
 </section>
@@ -402,14 +402,14 @@ def plataforma(p: dict) -> str:
 
 <section class="faixa galpao-real" id="galpao">
   <figure class="galpao-foto">
-    <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
+    <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="637" height="849" loading="lazy">
   </figure>
   <div>
     <p class="selo">Quem somos</p>
     <h2>A estrutura por trás de cada venda</h2>
-    <p class="lead">Este é o nosso galpão. É daqui que saem, todos os dias, os pedidos dos lojistas da {e(nome)}: o estoque fica aqui, a embalagem é feita aqui e a nota fiscal sai daqui.</p>
+    <p class="lead">Este é um dos nossos galpões em São Paulo. É deles que saem, todos os dias, os pedidos dos lojistas da {e(nome)}: o estoque fica com a gente, a embalagem é feita por nós e a nota fiscal sai daqui.</p>
     <ul class="checks grandes">
-      <li>Galpão próprio, com estoque e equipe de expedição</li>
+      <li>Galpões próprios, com estoque e equipe de expedição</li>
       <li>Empresa com CNPJ, nota fiscal em todos os pedidos</li>
       <li>Quer ver por dentro antes de entrar? Agende uma chamada de vídeo com o nosso time</li>
     </ul>
@@ -456,7 +456,7 @@ def plataforma(p: dict) -> str:
   </div>
   <div class="nota">
     <h3>Não é curso nem mentoria. É uma ferramenta.</h3>
-    <p>Você não compra aulas para depois fazer tudo sozinho. Você ganha acesso a um sistema ligado às fábricas e ao nosso galpão, que sobe os anúncios, guarda o estoque, emite a nota e envia os pedidos. As videoaulas são curtas e só ensinam a usar a ferramenta.</p>
+    <p>Você não compra aulas para depois fazer tudo sozinho. Você ganha acesso a um sistema ligado às fábricas e aos nossos galpões, que sobe os anúncios, guarda o estoque, emite a nota e envia os pedidos. As videoaulas são curtas e só ensinam a usar a ferramenta.</p>
   </div>
 </section>
 

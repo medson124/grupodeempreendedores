@@ -189,7 +189,7 @@ DUVIDAS = [
      "você não procura fornecedor, não compra estoque e não embala. Os produtos já estão no nosso "
      "galpão e os anúncios sobem automaticamente na sua loja."),
     ("Preciso ter estoque ou comprar produto antes?",
-     "Não. O estoque fica no nosso galpão. Você só paga o custo de fábrica do produto quando sai "
+     "Não. O estoque fica nos nossos galpões. Você só paga o custo de fábrica do produto quando sai "
      "uma venda, e nós embalamos e enviamos direto para o seu cliente."),
     ("Quanto preciso ter além do plano?",
      "Além do plano, você precisa de um capital de giro para pagar o custo de fábrica dos produtos "
@@ -237,13 +237,13 @@ DUVIDAS = [
      "A partir do 9º dia o painel abre completo e os anúncios continuam subindo de madrugada até "
      "completar o seu plano."),
     ("Moro no interior. Funciona para mim?",
-     "Funciona. O estoque fica no nosso galpão em São Paulo e nós enviamos para o Brasil todo, com "
+     "Funciona. O estoque fica nos nossos galpões em São Paulo e nós enviamos para o Brasil todo, com "
      "nota fiscal. Você precisa só de celular ou computador com internet."),
     ("Como eu recebo o dinheiro das vendas?",
      "O cliente paga no marketplace e o marketplace libera o valor na sua conta depois que o produto "
      "é entregue. Você paga só o custo de fábrica do produto, e a diferença é a sua margem de lucro."),
     ("Isso é curso ou mentoria?",
-     "Não. É uma ferramenta: um sistema ligado às fábricas e ao nosso galpão, com estoque, envio, "
+     "Não. É uma ferramenta: um sistema ligado às fábricas e aos nossos galpões, com estoque, envio, "
      "nota fiscal e anúncios automáticos. Você não paga para aprender a fazer tudo sozinho; paga para "
      "usar uma estrutura que faz o trabalho por você. As videoaulas são curtas e só ensinam a usar o sistema."),
     ("Quanto eu vou ganhar?",
@@ -287,13 +287,13 @@ COMPARAR = [
     ("Dinheiro parado em estoque", "Sim", "Não"),
     ("O que vender", "Tentativa e erro", "Produtos validados por nicho"),
     ("Anúncios", "Horas por dia", "Sobem sozinhos, todos os dias"),
-    ("Embalagem, nota e envio", "Por sua conta", "Com o nosso galpão"),
+    ("Embalagem, nota e envio", "Por sua conta", "Com os nossos galpões"),
     ("Seu tempo", "O dia inteiro", "Acompanhar as vendas pelo celular"),
 ]
 
 TIME_FAZ = [
     "Sobe os anúncios todos os dias, com título, fotos e descrição",
-    "Guarda o estoque no nosso galpão",
+    "Guarda o estoque nos nossos galpões",
     "Embala cada pedido",
     "Emite a nota fiscal",
     "Envia direto para o seu cliente",
@@ -315,7 +315,7 @@ OBJECOES = [
 
 # --- Página inicial institucional (06/12/2026, dono: "por enquanto só a plataforma") ---
 # Números ditos pelo dono (nov/dez 2026). Ao mudar, atualize aqui.
-CIDADE = "São Bernardo do Campo, SP"
+CIDADE = "Galpões em São Paulo"
 NUMEROS = [
     ("+600", "lojas de sellers integradas"),
     ("+800", "produtos no catálogo"),
