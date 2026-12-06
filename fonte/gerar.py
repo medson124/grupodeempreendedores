@@ -421,9 +421,7 @@ def plataforma(p: dict) -> str:
     <ul class="checks grandes">
       <li>Galpões próprios, com estoque e equipe de expedição</li>
       <li>Empresa com CNPJ, nota fiscal em todos os pedidos</li>
-      <li>Quer ver por dentro antes de entrar? Agende uma chamada de vídeo com o nosso time</li>
     </ul>
-    {botao("Agendar uma chamada de vídeo", C.AGENDAR_CHAMADA, classe="contorno", externo=True)}
   </div>
 </section>
 
