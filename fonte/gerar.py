@@ -262,7 +262,7 @@ def plataforma(p: dict) -> str:
 
 <section class="oferta">
   <div class="faixa oferta-dentro">
-    <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> por mês com vendas online</p>
+    <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> todos os meses com vendas online</p>
     {botao("Quero começar", "#planos", levar_origem=False)}
   </div>
 </section>
