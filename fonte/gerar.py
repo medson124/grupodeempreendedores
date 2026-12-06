@@ -183,12 +183,12 @@ def home(h: dict) -> str:
 <section class="faixa quem-e">
   <div>
     <p class="selo">Quem é o Samuel</p>
-    <h2>Ele já esteve onde você está</h2>
+    <h2>Ensinar não era suficiente</h2>
   </div>
   <div>
-    <p class="lead">O Samuel começou pequeno: comprava pouco e pagava caro, porque nenhuma fábrica vendia para quem não tinha volume. É a mesma barreira que impede tantos pequenos e médios empresários, e quem quer começar, de crescer.</p>
-    <p class="lead">Quando chegou às fábricas, decidiu abrir essa porta para quem está onde ele estava. Criou um ecossistema que cuida de todas as etapas de quem quer ter uma loja online: produtos direto da fábrica, anúncios, estoque, embalagem, nota fiscal e envio.</p>
-    <blockquote class="frase">“Eu sei o que é começar pequeno e pagar caro. Por isso criei a plataforma: para que qualquer pessoa tenha preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
+    <p class="lead">O Samuel começou com piscinas. Depois criou um grupo para ajudar pessoas a crescer e ensinava tudo o que sabia. Mas percebeu que quase todos travavam no mesmo ponto: as fábricas só vendem em grande volume, e sem volume ninguém consegue preço para competir.</p>
+    <p class="lead">Ele tinha duas opções: desistir ou criar uma maneira de as pessoas pularem essa barreira. Escolheu a segunda e criou um ecossistema que cuida de todas as etapas de quem quer ter uma loja online: produtos direto da fábrica, anúncios, estoque, embalagem, nota fiscal e envio.</p>
+    <blockquote class="frase">“Ensinar não bastava: as pessoas precisavam de acesso. Por isso criei a plataforma, para que qualquer pessoa tenha preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
   </div>
 </section>
 
