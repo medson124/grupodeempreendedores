@@ -13,7 +13,7 @@ Para mudar um preço, um texto ou um link, mude aqui e rode `python3 fonte/gerar
 ZYRO = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1600,fit=crop/YD0BN3eZGVF47jer/"
 IMAGENS = {
     "samuel": "samuel-helicoptero-2.webp",  # foto enviada pelo dono em 06/12/2026 (fica em assets/img)
-    "fundo-estrelas": "whatsapp-image-2025-04-15-at-17.12.52-Yyv9Zg0jB3iopLp9.jpeg",
+    "galpao": "whatsapp-image-2025-04-15-at-17.12.52-Yyv9Zg0jB3iopLp9.jpeg",
     "capa-plataforma": "imagem-do-chatgpt-30-de-set.-de-2026-04_43_29-UwMaL3qD2NcnXIlP.png",
     "capa-atravessador": "logo-marca-top-bWfP9l1tjpyOW7gw.jpg",
     "samuel-aguia": "foto-samuel-e-aguia-aq2o3nvx1etqyowg-AR0MkpOLZ7SGgRXj.webp",

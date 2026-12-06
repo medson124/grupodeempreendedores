@@ -1,7 +1,8 @@
 """Gera o site estático a partir de fonte/conteudo.py.
 
-    python3 fonte/gerar.py            -> site/  (para o ar: /instagram, /plataforma-pro-...)
-    python3 fonte/gerar.py --previa   -> previa/ (arquivos soltos, links .html, para testar)
+    python3 fonte/gerar.py                              -> site/  (para o ar)
+    python3 fonte/gerar.py --base=/grupodeempreendedores -> docs/  (GitHub Pages de teste)
+    python3 fonte/gerar.py --previa                     -> previa/ (arquivos soltos, links .html)
 """
 from __future__ import annotations
 
@@ -77,15 +78,37 @@ ICONES = {
     "YouTube": '<path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8zM10 15V9l5.2 3z"/>',
 }
 
+# Desenhos simples (traço) para o "como funciona".
+PASSOS_ICONE = {
+    "fabrica": '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 21v-3h3v3M14 21v-3h3v3"/>',
+    "loja": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11z"/><path d="M5 13v8h14v-8"/>',
+    "caixa": '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+    "caminhao": '<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
+}
+
+
+def icone(nome: str) -> str:
+    return (f'<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{PASSOS_ICONE[nome]}</svg>')
+
+
+def topo(destino_botao: str, texto_botao: str, *, externo: bool = False) -> str:
+    b = botao(texto_botao, destino_botao, classe="pequeno", externo=externo, levar_origem=False)
+    return (f'<header class="topo"><a class="marca-topo" href="{link("")}" data-levar-origem>'
+            f'Samuel <span>Importador</span></a>{b}</header>')
+
 
 def rodape() -> str:
     redes = "".join(
         f'<a href="{e(u)}" target="_blank" rel="noopener" aria-label="{n}">'
-        f'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">{ICONES[n]}</svg></a>'
+        f'<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">{ICONES[n]}</svg></a>'
         for n, u in C.REDES)
-    return (f'<footer class="rodape"><div class="redes">{redes}</div>'
-            f'{botao("Suporte do cliente", C.SUPORTE_CLIENTE, classe="contorno", externo=True, levar_origem=False)}'
-            f'<p class="copy">© 2026. Todos os direitos reservados</p></footer>')
+    return (f'<footer class="rodape"><div class="faixa rodape-dentro">'
+            f'<div><p class="marca-topo">Samuel <span>Importador</span></p>'
+            f'<p class="miudo">© 2026. Todos os direitos reservados.</p></div>'
+            f'<div class="redes">{redes}</div>'
+            f'{botao("Suporte do cliente", C.SUPORTE_CLIENTE, classe="contorno pequeno", externo=True, levar_origem=False)}'
+            f'</div></footer>')
 
 
 def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_social: str) -> str:
@@ -97,12 +120,13 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 {'<meta name="robots" content="noindex">' if TESTE or PREVIA else ''}
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(descricao)}">
+<meta name="theme-color" content="#0b0f14">
 <meta property="og:title" content="{e(titulo)}">
 <meta property="og:description" content="{e(descricao)}">
 <meta property="og:image" content="{e(imagem_social)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{asset('assets/site.css')}">
 </head>
 <body data-origem="{e(origem)}" data-padrao="site">
@@ -116,46 +140,58 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 # --- Home ------------------------------------------------------------------
 
 def home(h: dict) -> str:
+    caminhos = [
+        ("Quero ter uma loja online que vende",
+         "Compre direto da fábrica e revenda com margem real, sem estoque e sem depender de atravessador.",
+         botao("Conhecer a plataforma", link(h["plataforma"]))),
+        ("Já tenho empresa e quero crescer",
+         "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a minha atuação direta.",
+         botao("Conhecer a Comunidade Pro", C.COMUNIDADE, classe="contorno")),
+        ("Quero começar pelo grupo",
+         "Entre no grupo de informações e fique sabendo primeiro dos eventos e das novidades.",
+         botao("Entrar no grupo", C.GRUPO, classe="contorno")),
+    ]
+    lista = "".join(
+        f'<li class="caminho"><div><h2>{e(t)}</h2><p>{e(d)}</p></div>{b}</li>' for t, d, b in caminhos)
     corpo = f"""
+{topo(C.SUPORTE_CLIENTE, "Suporte", externo=True)}
 <main>
-<section class="home-topo" style="--fundo-img:url('{img('fundo-estrelas')}')">
-  <img class="home-foto" src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
+<section class="faixa home-hero">
+  <div class="home-texto">
+    <h1>Empresário aprende vendo empresário trabalhar.</h1>
+    <p class="lead">Eu compro direto da fábrica, vendo nos marketplaces e mostro tudo por dentro: o galpão, os números e as decisões do dia a dia.</p>
+    {botao("Escolher por onde começar", "#caminhos", levar_origem=False)}
+  </div>
+  <figure class="home-foto">
+    <img src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
+    <figcaption><strong>Samuel Importador</strong>Empresário e fundador da Plataforma Pró</figcaption>
+  </figure>
+</section>
+
+<figure class="galpao">
+  <img src="{img('galpao')}" alt="O galpão por dentro" loading="lazy">
+  <figcaption class="faixa"><strong>O galpão por dentro.</strong> Daqui saem os pedidos de quem vende com a gente, todos os dias.</figcaption>
+</figure>
+
+<section class="faixa" id="caminhos">
+  <h2>Por onde você quer começar?</h2>
+  <ul class="caminhos">{lista}</ul>
+</section>
+
+<section class="faixa faixa-clara"><div class="gratis">
   <div>
-    <h1 class="nome"><span>Samuel</span> <span class="destaque">Importador</span></h1>
-    <p class="frase">Empresário aprende vendo empresário trabalhar.</p>
+    <h2>Conteúdo gratuito</h2>
+    <p>Cortes, bastidores e conversas com empresários que vendem todos os dias.</p>
   </div>
-</section>
-
-<section class="caminhos">
-  <article class="caminho">
-    <h2>Quero entrar no grupo</h2>
-    <p>Entre no nosso grupo de informações para participar desse grande evento!</p>
-    {botao("Entrar no grupo", C.GRUPO)}
-  </article>
-  <article class="caminho">
-    <h2>Quero ter uma loja online que vende</h2>
-    <p>Comprando direto da fábrica e revendendo com margem real, sem depender de atravessador.</p>
-    {botao("Conhecer a plataforma", link(h["plataforma"]))}
-  </article>
-  <article class="caminho">
-    <h2>Já tenho empresa e quero crescer com pessoas reais</h2>
-    <p>Ambiente fechado de empresários faturando R$ 10 mil a R$ 200 mil/mês, com minha atuação direta.</p>
-    {botao("Conhecer a Comunidade Pro", C.COMUNIDADE)}
-  </article>
-</section>
-
-<section class="gratis">
-  <h2>Conteúdo gratuito</h2>
   <div class="botoes">
+    {botao("Canal de cortes no Telegram", C.TELEGRAM_CORTES, classe="contorno", externo=True, levar_origem=False)}
     {botao("Podcast É Comigo Cast", C.TELEGRAM_PODCAST, classe="contorno", externo=True, levar_origem=False)}
-    {botao("Canal de cortes do Samuel Importador", C.TELEGRAM_CORTES, classe="contorno", externo=True, levar_origem=False)}
   </div>
-  <p class="frase-final">Empreendedor não aprende em sala. Aprende vendo empresário real trabalhar.</p>
-</section>
+</div></section>
 </main>
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",
-                  "Empresário aprende vendo empresário trabalhar. Grupo de informações, Plataforma Pró e Comunidade Pro.",
+                  "Empresário aprende vendo empresário trabalhar. Plataforma Pró, Comunidade Pro e grupo de informações.",
                   corpo, origem=h["origem"], imagem_social=social("samuel"))
 
 
@@ -164,134 +200,138 @@ def home(h: dict) -> str:
 def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
     form = C.CRM_FORM + p["form"]
-    marca = o["marca"]
+    nome = o["marca"].title()
     full = "<li>Full do Mercado Livre</li>" if o["full_ml"] else ""
+    passos = [
+        ("fabrica", "Você escolhe os produtos", "Catálogo das fábricas e importadores do grupo, com preço de fábrica."),
+        ("loja", "Eles sobem para as suas lojas", "Título, fotos e descrição prontos, direto na Shopee, no Mercado Livre e nos outros marketplaces."),
+        ("caixa", "O cliente compra", "O pedido chega no sistema. Você não toca em estoque."),
+        ("caminhao", "A gente separa e envia", "Embalagem, nota fiscal e transporte por nossa conta, do nosso galpão."),
+    ]
+    passos_html = "".join(
+        f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
+{topo("#planos", "Ver planos")}
 <main>
-<section class="hero">
-  <img class="hero-capa" src="{img(o['capa'])}" alt="{e(marca)}" width="1009" height="585">
-  <h1 class="marca">{e(marca)}</h1>
-  <p class="sub">A plataforma que une você às maiores fábricas e fornecedores.</p>
-  <p>Venda de forma automática todos os dias com apenas poucos cliques.</p>
-  <p>Ganhe acesso aos produtos mais vendidos do Brasil, fature de R$ 5.000 a R$ 30.000 todos os meses e tenha mais tempo livre sem dor de cabeça.</p>
-  {video("apresentacao", "apresentação da plataforma")}
+<section class="faixa plat-hero">
+  <div class="plat-texto">
+    <p class="selo">{e(nome)}</p>
+    <h1>Você vende. Nós fazemos o resto.</h1>
+    <p class="lead">A {e(nome)} liga você às maiores fábricas e fornecedores do Brasil. Estoque, embalagem, nota fiscal e envio ficam com a gente, e você vende de onde quiser.</p>
+    <div class="botoes">
+      {botao("Ver planos e preços", "#planos", levar_origem=False)}
+      {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
+    </div>
+    <ul class="fatos">
+      <li><strong>Não é curso</strong>Plataforma de conexão direta com as fábricas</li>
+      <li><strong>Preço de fábrica</strong>Parte do maior grupo de compras do Brasil</li>
+    </ul>
+  </div>
+  <img class="plat-capa" src="{img(o['capa'])}" alt="Galpão da {e(nome)}" width="1200" height="640">
 </section>
 
-<section class="bloco">
-  <h2>Transforme seu negócio com intermediação logística completa</h2>
-  <p>Já imaginou vender produtos sem se preocupar com estoque, embalagem ou envio? Com a Atravessador Pró, isso é possível! Nós conectamos empreendedores às melhores fábricas e importadores do Brasil, garantindo um processo otimizado e sem burocracia. Além disso, temos os melhores preços porque somos parte do maior grupo de compras do Brasil!</p>
-  {botao("Quero obter a plataforma", "#planos", levar_origem=False)}
+<section class="faixa">
+  <h2>Como funciona</h2>
+  <ol class="passos">{passos_html}</ol>
 </section>
 
-<section class="bloco">
-  <h2 class="grande">Você vende, nós fazemos o resto!</h2>
-  {video("como-funciona", "como funciona")}
-  <img class="largo" src="{img('dropshipping')}" alt="Dropshipping na prática" loading="lazy">
-</section>
-
-<section class="bloco">
-  <h2>A {e(marca.title())} foi desenvolvida especialmente para você que:</h2>
-  <div class="tres">
-    <img src="{img('para-voce-1')}" alt="" loading="lazy">
-    <img src="{img('para-voce-2')}" alt="" loading="lazy">
-    <img src="{img('para-voce-3')}" alt="" loading="lazy">
+<section class="faixa faixa-clara" id="apresentacao">
+  <div class="dois">
+    <div>
+      <h2>Veja a plataforma por dentro</h2>
+      <p>Na apresentação, o Samuel mostra o catálogo, a subida automática dos anúncios e o galpão funcionando. Ao lado, a gravação da última live.</p>
+      {video("apresentacao", "apresentação da plataforma")}
+    </div>
+    <div class="videos-lado">
+      {video("como-funciona", "como funciona")}
+      {video("live", "gravação da última live")}
+    </div>
   </div>
 </section>
 
-<section class="bloco aviso">
-  <h2>🚨 Atenção! Esta plataforma não é curso!</h2>
-  <p>Nesta empresa não tem curso. Somos uma plataforma de conexão direta entre você e as fábricas.</p>
-  <p>🔗 Aqui, você realmente encontra produtos com preços de fábrica e oportunidades reais de negócio. Sem enrolação, sem promessas vazias.</p>
-  <p>💡 O nosso papel é encurtar o caminho entre quem quer empreender e quem realmente fabrica. Se quer comprar barato para revender e lucrar de verdade, seja bem-vindo!</p>
-  <p>✅ Se o seu objetivo é pagar barato e lucrar alto na revenda, você está no lugar certo!</p>
-  <p class="legenda">Gravação da última live: veja como é por dentro da nossa plataforma.</p>
-  {video("live", "gravação da última live")}
+<section class="faixa dois para-quem">
+  <div>
+    <h2>É para você que</h2>
+    <ul class="checks grandes">
+      <li>Quer vender nos marketplaces sem montar estoque</li>
+      <li>Quer comprar barato, direto da fábrica, e lucrar de verdade na revenda</li>
+      <li>Não quer cuidar de embalagem, nota fiscal e envio</li>
+      <li>Busca resultado em escala, com produtos que já vendem</li>
+    </ul>
+  </div>
+  <div class="nota">
+    <h3>Isto não é curso</h3>
+    <p>Aqui você encontra produtos com preço de fábrica e oportunidades reais de negócio. O nosso papel é encurtar o caminho entre quem quer empreender e quem realmente fabrica.</p>
+  </div>
 </section>
 
-<section class="bloco">
-  <h2 class="grande">Comece a vender de forma 100% automática agora</h2>
-  <h3>🌍 Venda de qualquer lugar do mundo: nós cuidamos do resto!</h3>
-  <p>Já imaginou vender produtos direto da sua casa, sem se preocupar com estoque, embalagem ou envio? Com nossa ferramenta, você se conecta aos melhores fornecedores do Brasil e vende para todo o país enquanto a empresa cuida de tudo:</p>
-  <ul class="checks">
-    <li>Conexão direta com fábricas</li>
-    <li>Embalagem, nota fiscal e transporte inclusos</li>
-    <li>Você vende de onde quiser, sem burocracia!</li>
-  </ul>
-  <p class="forte">💰 Comece agora e transforme sua renda!</p>
+<section class="faixa planos-faixa" id="planos">
+  <div class="planos-cabeca">
+    <h2>Planos</h2>
+    <p class="aviso-vagas">São 200 vagas com desconto. Quando acabarem, o grupo fecha de novo.</p>
+  </div>
+  <div class="planos">
+    <article class="plano">
+      <h3>Básico</h3>
+      <p class="para">Para dar o primeiro passo</p>
+      <p class="preco">R$ {o['basico']}</p>
+      <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês a partir de 30 dias</p>
+      <ul class="checks">
+        <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
+        <li>Subida automática de 200 produtos</li>
+        <li>Títulos, fotos e descrições otimizados</li>
+        <li>Suporte por FAQ e e-mail</li>
+      </ul>
+      {botao("Quero o Básico", form, classe="contorno", plano="basico")}
+    </article>
+    <article class="plano">
+      <h3>Intermediário</h3>
+      <p class="para">Para crescer mais rápido</p>
+      <p class="preco">R$ {o['intermediario']}</p>
+      <p class="preco-nota">pagamento único, válido por 1 ano</p>
+      <ul class="checks">
+        <li>{e(o['marketplaces_intermediario'])}</li>
+        <li>Subida automática de 300 produtos</li>
+        <li>Títulos, fotos e descrições otimizados</li>
+        <li>Suporte humanizado no WhatsApp</li>
+      </ul>
+      {botao("Quero o Intermediário", form, classe="contorno", plano="intermediario")}
+    </article>
+    <article class="plano destaque">
+      <p class="fita">Mais completo</p>
+      <h3>Premium</h3>
+      <p class="para">Para entrar na escala</p>
+      <p class="preco">R$ {o['premium']}</p>
+      <p class="preco-nota">pagamento anual</p>
+      <ul class="checks">
+        <li>Todos os marketplaces: Shopee, Mercado Livre, SHEIN, Kwai, TikTok Shop e pedido manual</li>
+        <li>Subida automática de 400 produtos e produtos exclusivos</li>
+        <li>Inteligência Artificial avançada nos anúncios</li>
+        {full}
+        <li>Análise dos anúncios mais vendidos e otimização automática</li>
+        <li>1 palete reservado no galpão</li>
+        <li>Cobrança automática dos pedidos com os fornecedores</li>
+        <li>Suporte prioritário no WhatsApp</li>
+      </ul>
+      {botao("Quero o Premium", form, plano="premium")}
+    </article>
+  </div>
 </section>
 
-<section class="planos" id="planos">
-  <article class="plano">
-    <h3>Plano Pro Básico</h3>
-    <p class="preco"><small>Aquisição</small>R$ {o['basico']}<small>pagamento único</small></p>
-    <p class="mensal">Mensalidade: R$ {o['mensal']} (a partir de 30 dias)</p>
-    <p class="incluso">📦 O que está incluso?</p>
-    <ul class="checks">
-      <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
-      <li>Subida automática de 200 produtos</li>
-      <li>Uploads automáticos com títulos, fotos e descrições otimizadas</li>
-      <li>Suporte básico via FAQ e e-mail (sem precisar abrir chamado)</li>
-    </ul>
-    {botao("Quero o Básico", form, plano="basico")}
-  </article>
-  <article class="plano">
-    <h3>Plano Pro Intermediário</h3>
-    <p class="preco"><small>Aquisição</small>R$ {o['intermediario']}<small>pagamento único, por um ano</small></p>
-    <p class="incluso">📦 O que está incluso?</p>
-    <ul class="checks">
-      <li>{e(o['marketplaces_intermediario'])}</li>
-      <li>Subida automática de 300 produtos</li>
-      <li>Uploads automáticos com títulos, fotos e descrições otimizadas</li>
-      <li>Suporte humanizado no WhatsApp, FAQ e e-mail (sem precisar abrir chamado)</li>
-    </ul>
-    {botao("Quero o Intermediário", form, plano="intermediario")}
-  </article>
-  <article class="plano destaque-plano">
-    <h3>Plano Premium</h3>
-    <p class="preco">R$ {o['premium']}<small>pagamento anual</small></p>
-    <p class="incluso">📦 O que está incluso?</p>
-    <ul class="checks">
-      <li>Cadastro em todos os marketplaces (Shopee, Mercado Livre, SHEIN, Kwai, TikTok Shop e pedido manual)</li>
-      <li>Subida automática de 400 produtos</li>
-      <li>Produtos exclusivos</li>
-      <li>Criação automática de títulos, fotos e descrições otimizadas</li>
-      <li>Inteligência Artificial avançada</li>
-      {full}
-      <li>Análise profunda dos anúncios mais vendidos</li>
-      <li>Otimização automática de anúncios, com troca de fotos, títulos e descrições para vender mais</li>
-    </ul>
-    <p class="incluso">⚡ Benefícios exclusivos</p>
-    <ul class="checks">
-      <li>Espaço reservado de 1 palete no galpão</li>
-      <li>Monitoramento e cobrança automática dos pedidos direto com os fornecedores</li>
-      <li>Suporte prioritário e direcionado no WhatsApp ou e-mail</li>
-    </ul>
-    {botao("Quero o Premium", form, plano="premium")}
-  </article>
-</section>
-
-<section class="bloco comunicado">
-  <h2>🎉 Comunicado importante!</h2>
-  <p>São apenas 200 vagas com desconto para a plataforma Atravessador Pró.</p>
-  <p>Depois que todas forem preenchidas, o grupo será fechado novamente e ninguém mais poderá entrar.</p>
-  <p>Se você quer lucrar como atravessador e garantir seu lugar, essa pode ser sua última chance!</p>
-  <p class="forte">⏳ Vagas limitadas: não deixe para depois!</p>
-  {botao("Garanta a sua agora", "#planos", levar_origem=False)}
-</section>
-
-<section class="bloco">
-  <h2>⏳ Não deixe para amanhã o que pode mudar sua vida hoje.</h2>
-  <p>A diferença entre quem chega lá e quem fica parado é agir agora. Esperar o momento perfeito só faz você perder tempo, oportunidade e dinheiro.</p>
-  <p>👉 Oportunidade não espera. As vagas são limitadas.</p>
-  <p>Você já sabe o que precisa fazer. Agora é só decidir se vai continuar adiando… ou vai agir hoje.</p>
-  <p class="forte">🚀 Tome uma atitude agora. Seu futuro agradece.</p>
-  <img class="suporte-img" src="{img('suporte')}" alt="" loading="lazy">
-  {botao("Tirar dúvidas no WhatsApp", C.SUPORTE_DUVIDAS, classe="contorno", externo=True, levar_origem=False)}
-</section>
+<section class="faixa faixa-clara"><div class="final">
+  <div>
+    <h2>Ficou alguma dúvida?</h2>
+    <p>Fale com a equipe no WhatsApp antes de escolher o plano.</p>
+  </div>
+  <div class="botoes">
+    {botao("Tirar dúvidas no WhatsApp", C.SUPORTE_DUVIDAS, classe="contorno", externo=True, levar_origem=False)}
+    {botao("Ver planos", "#planos", levar_origem=False)}
+  </div>
+</div></section>
 </main>
 {rodape()}"""
-    titulo = f"{marca.title()} | Grupo de Empreendedores"
-    return pagina(titulo, "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",
+    return pagina(f"{nome} | Samuel Importador",
+                  "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",
                   corpo, origem=p["origem"], imagem_social=social(o["capa"]))
 
 
