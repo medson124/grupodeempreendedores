@@ -220,7 +220,8 @@ p { margin: 0 0 14px; color: var(--suave); }
 .tem-video { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(34, 211, 211, .14); color: var(--ciano); font-size: 12px; font-weight: 600; vertical-align: middle; }
 
 .quiz-cabeca p { max-width: 60ch; }
-.quiz { display: grid; gap: 16px; margin-top: 20px; max-width: 860px; }
+.quiz { display: grid; gap: 16px; margin: 0 4px 24px; max-width: 860px; }
+.quiz-nota { margin: 0 0 6px; font-size: 15px; }
 .quiz fieldset { margin: 0; padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--fundo); display: grid; gap: 8px; }
 .quiz legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-weight: 600; color: var(--texto); font-size: 17px; }
 .quiz legend span { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--ciano); color: var(--sobre-ciano); font: 700 14px/1 Inter, sans-serif; }

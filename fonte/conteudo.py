@@ -176,9 +176,9 @@ LOJAS = {"basico": 1, "intermediario": 2, "premium": 3}
 DUVIDAS = [
     ("Qual é o plano ideal para mim?",
      "Depende de três coisas: quanto você pode investir (plano + capital de giro), quanto tempo tem "
-     "por dia para a loja e em quantos marketplaces quer vender. Responda as 3 perguntas do "
-     "\"Descubra o seu plano\" e veja a indicação na hora.",
-     "", ("Descobrir o meu plano", "#qual-plano")),
+     "por dia para a loja e em quantos marketplaces quer vender. Responda as 3 perguntas abaixo e "
+     "veja a indicação na hora.",
+     "", ("__quiz__", "")),
     ("Nunca vendi pela internet. Consigo?",
      "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "
      "você não procura fornecedor, não compra estoque e não embala. Os produtos já estão no nosso "
@@ -187,9 +187,12 @@ DUVIDAS = [
      "Não. O estoque fica no nosso galpão. Você só paga o custo de fábrica do produto quando sai "
      "uma venda, e nós embalamos e enviamos direto para o seu cliente."),
     ("Quanto preciso ter além do plano?",
-     "Recomendamos um capital de giro para pagar o custo dos produtos vendidos até o marketplace "
-     "liberar o seu dinheiro: cerca de R$ 2 mil no Básico, R$ 5 mil no Intermediário e R$ 12 mil no "
-     "Premium. Como o marketplace paga depois da entrega, esse dinheiro gira várias vezes no mês."),
+     "Além do plano, você precisa de um capital de giro para pagar o custo de fábrica dos produtos "
+     "que vender. Com o plano Básico e R$ 2 mil de giro, já dá para começar. "
+     "Funciona assim: o marketplace paga as suas vendas em média de 3 a 10 dias. Você paga o produto, "
+     "vende, recebe e usa o mesmo dinheiro de novo, várias vezes no mês. Assim, com R$ 2 mil, dá para "
+     "girar de R$ 7 mil a R$ 8 mil em vendas por mês. Vale para todos os planos: no Intermediário, "
+     "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil."),
     ("O que eu vou vender?",
      "Você não precisa adivinhar. No sistema, os produtos já vêm separados por nicho, testados e "
      "validados; é só clicar. Os produtos são divididos entre grupos de lojistas, para que as lojas "

@@ -210,16 +210,12 @@ def quiz(o: dict, form: str) -> str:
         f'data-preco="R$ {o[k]}" data-giro="{fmt(C.GIRO[k])}" data-lojas="{C.LOJAS[k]}"></template>'
         for k in total)
     return f"""
-<section class="faixa faixa-clara" id="qual-plano">
-  <div class="quiz-cabeca">
-    <h2>Descubra o seu plano</h2>
-    <p>Três perguntas rápidas. A indicação leva em conta o quanto você pode investir, o seu tempo e quantas lojas quer ter.</p>
-  </div>
   <form class="quiz" data-form="{e(form)}">
     {planos}
     <fieldset>
       <legend><span>1</span> Quanto você pode investir no total, contando o plano e o capital de giro para os primeiros pedidos?</legend>
-      <label><input type="radio" name="dinheiro" value="basico" required> Até {fmt(total['intermediario'] - 1)}</label>
+      <p class="quiz-nota">Com o plano Básico e {fmt(C.GIRO['basico'])} de giro (cerca de {fmt(total['basico'])} no total) você já começa. O giro roda várias vezes no mês, porque o marketplace paga em média de 3 a 10 dias.</p>
+      <label><input type="radio" name="dinheiro" value="basico" required> De {fmt(total['basico'])} a {fmt(total['intermediario'] - 1)}</label>
       <label><input type="radio" name="dinheiro" value="intermediario"> De {fmt(total['intermediario'])} a {fmt(total['premium'] - 1)}</label>
       <label><input type="radio" name="dinheiro" value="premium"> {fmt(total['premium'])} ou mais</label>
     </fieldset>
@@ -238,7 +234,6 @@ def quiz(o: dict, form: str) -> str:
     <button type="submit" class="botao">Ver o meu plano</button>
     <div class="quiz-resultado" role="status" aria-live="polite" hidden></div>
   </form>
-</section>
 """
 
 
@@ -274,12 +269,16 @@ def plataforma(p: dict) -> str:
 
     chips = (esteira(principais, f'<button type="button" data-mk="outros">+ {len(outros)} marketplaces</button>', "mk-principais", False)
              + esteira(outros, '<button type="button" data-mk="principais">Ver os principais</button>', "mk-outros", True))
+    quiz_html = quiz(o, form)
+
     def duvida(d: tuple) -> str:
         q, r, *resto = d
         vid = resto[0] if resto else ""
         acao = resto[1] if len(resto) > 1 else None
         extra = ""
-        if acao:
+        if acao and acao[0] == "__quiz__":
+            extra += quiz_html
+        elif acao:
             extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"), levar_origem=False)
         if vid:
             extra += (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
@@ -360,8 +359,6 @@ def plataforma(p: dict) -> str:
     <p>Aqui você encontra produtos com preço de fábrica e oportunidades reais de negócio. O nosso papel é encurtar o caminho entre quem quer empreender e quem realmente fabrica.</p>
   </div>
 </section>
-
-{quiz(o, form)}
 
 <section class="faixa planos-faixa" id="planos">
   <div class="planos-cabeca">
