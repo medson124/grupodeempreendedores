@@ -377,6 +377,23 @@ def plataforma(p: dict) -> str:
   </div>
 </section>
 
+<section class="faixa galpao-real" id="galpao">
+  <figure class="galpao-foto">
+    <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
+  </figure>
+  <div>
+    <p class="selo">Sem mistério</p>
+    <h2>Um galpão de verdade por trás de cada venda</h2>
+    <p class="lead">Este é o nosso galpão. É daqui que saem, todos os dias, os pedidos dos lojistas da {e(nome)}: o estoque fica aqui, a embalagem é feita aqui e a nota fiscal sai daqui.</p>
+    <ul class="checks grandes">
+      <li>Galpão próprio, com estoque e equipe de expedição</li>
+      <li>Empresa com CNPJ, nota fiscal em todos os pedidos</li>
+      <li>Quer ver por dentro antes de entrar? Agende uma chamada de vídeo com o nosso time</li>
+    </ul>
+    {botao("Agendar uma chamada de vídeo", C.AGENDAR_CHAMADA, classe="contorno", externo=True)}
+  </div>
+</section>
+
 <section class="faixa">
   <h2>Como funciona</h2>
   <ol class="passos">{passos_html}</ol>
