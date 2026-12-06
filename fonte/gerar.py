@@ -83,6 +83,7 @@ PASSOS_ICONE = {
     "fabrica": '<path d="M3 21V10l6 4V10l6 4V6h6v15z"/><path d="M7 21v-3h3v3M14 21v-3h3v3"/>',
     "loja": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11z"/><path d="M5 13v8h14v-8"/>',
     "caixa": '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+    "raio": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
     "caminhao": '<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
 }
 
@@ -188,10 +189,10 @@ def plataforma(p: dict) -> str:
     nome = o["marca"].title()
     full = "<li>Full do Mercado Livre</li>" if o["full_ml"] else ""
     passos = [
-        ("fabrica", "Você escolhe os produtos", "Catálogo das fábricas e importadores do grupo, com preço de fábrica."),
-        ("loja", "Eles sobem para as suas lojas", "Título, fotos e descrição prontos, direto na Shopee, no Mercado Livre e nos outros marketplaces."),
-        ("caixa", "O cliente compra", "O pedido chega no sistema. Você não toca em estoque."),
-        ("caminhao", "A gente separa e envia", "Embalagem, nota fiscal e transporte por nossa conta, do nosso galpão."),
+        ("loja", "A gente cria a sua loja", "Nossa equipe abre e configura a sua loja nos marketplaces."),
+        ("fabrica", "Produtos já validados", "No sistema, os produtos já vêm separados por nicho, testados e validados. É só clicar."),
+        ("raio", "Anúncios no automático", "Os anúncios sobem sozinhos, com título, fotos, descrição e as estratégias de venda."),
+        ("caminhao", "A gente separa e envia", "O cliente compra e o nosso galpão separa, embala, emite a nota e envia."),
     ]
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
@@ -224,7 +225,7 @@ def plataforma(p: dict) -> str:
   <div class="dois">
     <div>
       <h2>Veja a plataforma por dentro</h2>
-      <p>Na apresentação, o Samuel mostra o catálogo, a subida automática dos anúncios e o galpão funcionando. Ao lado, a gravação da última live.</p>
+      <p>Na apresentação, o Samuel mostra os produtos por nicho, a subida automática dos anúncios e o galpão funcionando. Ao lado, a gravação da última live.</p>
       {video("apresentacao", "apresentação da plataforma")}
     </div>
     <div class="videos-lado">
