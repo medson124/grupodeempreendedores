@@ -216,6 +216,13 @@ def home(h: dict) -> str:
   </div>
   <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma)}</div>
 </div></section>
+<section class="faixa grupo-aberto">
+  <div>
+    <h2>Ainda não é o momento?</h2>
+    <p>Entre no nosso grupo e seja avisado quando abrirem novas vagas para a Plataforma Pró.</p>
+  </div>
+  {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
+</section>
 {extras_html}
 </main>
 {rodape()}"""
@@ -578,6 +585,13 @@ def plataforma(p: dict) -> str:
     {botao("Ver planos", "#planos", levar_origem=False)}
   </div>
 </div></section>
+<section class="faixa grupo-aberto">
+  <div>
+    <h2>Ainda não é o momento?</h2>
+    <p>Entre no nosso grupo e seja avisado quando abrirem novas vagas para a Plataforma Pró.</p>
+  </div>
+  {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
+</section>
 </main>
 {rodape()}"""
     return pagina(f"{nome} | Samuel Importador",
