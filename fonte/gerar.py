@@ -172,16 +172,7 @@ def home(h: dict) -> str:
   <ul class="caminhos">{lista}</ul>
 </section>
 
-<section class="faixa faixa-clara"><div class="gratis">
-  <div>
-    <h2>Conteúdo gratuito</h2>
-    <p>Cortes, bastidores e conversas com empresários que vendem todos os dias.</p>
-  </div>
-  <div class="botoes">
-    {botao("Canal de cortes no Telegram", C.TELEGRAM_CORTES, classe="contorno", externo=True, levar_origem=False)}
-    {botao("Podcast É Comigo Cast", C.TELEGRAM_PODCAST, classe="contorno", externo=True, levar_origem=False)}
-  </div>
-</div></section>
+
 </main>
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",

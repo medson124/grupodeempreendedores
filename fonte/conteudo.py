@@ -37,9 +37,6 @@ REDES = [
 ]
 GRUPO = "https://dash.intermediacaologistica.com.br/grupo/entrar-no-grupo.html"
 COMUNIDADE = "https://formulario.intermediacaologistica.com.br/"
-TELEGRAM_CORTES = "https://t.me/cortessamuelempreendedor"
-# O podcast hoje aponta para o mesmo canal dos cortes. Trocar aqui se tiver um canal próprio.
-TELEGRAM_PODCAST = "https://t.me/cortessamuelempreendedor"
 CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
 
 VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4nkPXDtYm40"}
