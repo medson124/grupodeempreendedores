@@ -55,7 +55,16 @@ MARKETPLACES_EM_BREVE = ["Kwai Shop"]
 MARKETPLACES_SO_PREMIUM = ["Pedido manual"]
 # Logos oficiais: coloque o arquivo em assets/img/logos/ e o nome aqui (ex.: "Shopee": "shopee.png").
 # Sem logo, o quadrado mostra a inicial.
-LOGOS: dict[str, str] = {}  # dono, 06/12/2026: pedido manual é do plano Premium
+# Hoje vêm do Wikimedia Commons (06/12/2026). Pode ser endereço completo ou arquivo em assets/img/logos/.
+W = "https://upload.wikimedia.org/wikipedia/commons/"
+LOGOS: dict[str, str] = {
+    "Shopee": W + "f/fe/Shopee.svg",
+    "Mercado Livre": W + "1/16/Mercado_Livre_wordmark_%28Portuguese_version%29.svg",
+    "TikTok Shop": W + "a/a9/TikTok_logo.svg",
+    "SHEIN": W + "c/c5/Shein_Logo_2017.svg",
+    "Amazon": W + "a/a9/Amazon_logo.svg",
+    "Magalu": W + "b/be/Magalu_%282019%29.svg",
+}  # dono, 06/12/2026: pedido manual é do plano Premium
 
 # --- Caminhos da home -------------------------------------------------------
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),

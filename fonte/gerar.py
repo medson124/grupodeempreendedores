@@ -208,10 +208,11 @@ def plataforma(p: dict) -> str:
     ]
     def item(nome: str, selo: str = "") -> str:
         logo = C.LOGOS.get(nome)
-        marca = (f'<img src="{asset("assets/img/logos/" + logo)}" alt="{e(nome)}" loading="lazy">' if logo
-                 else e(nome))
+        if logo:
+            src = logo if logo.startswith("http") else asset("assets/img/logos/" + logo)
+            return f'<li class="com-logo"><img src="{e(src)}" alt="{e(nome)}" height="36"></li>'
         s_ = f' <small>{e(selo)}</small>' if selo else ""
-        return f"<li>{marca}{s_}</li>"
+        return f"<li>{e(nome)}{s_}</li>"
     principais = C.MARKETPLACES[:C.MARKETPLACES_NA_FAIXA]
     resto = len(C.MARKETPLACES) - len(principais)
     itens = "".join(item(m) for m in principais) + (f'<li class="mais">+ {resto} marketplaces</li>' if resto else "")
