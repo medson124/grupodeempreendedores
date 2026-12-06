@@ -140,7 +140,7 @@ PLATAFORMAS = [
      "form": "aplicacao-plataforma-pro-3-youtube-30off"},
     # Sem rede: a da home principal (mensalidade de R$ 197 no site antigo).
     {"caminho": "atravessadorproadesao30percentdedesconto", "oferta": "cheia", "origem": "",
-     "form": "aplicacao-plataforma-pro-3", "mensal": "197,00"},
+     "form": "aplicacao-plataforma-pro-3"},
     {"caminho": "plataformaprodesconto30percent", "oferta": "30off", "origem": "",
      "form": "aplicacao-plataforma-pro-3-30off", "marca": "PLATAFORMA PRÓ"},
 ]
