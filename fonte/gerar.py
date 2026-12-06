@@ -180,7 +180,7 @@ def home(h: dict) -> str:
   </figure>
 </section>
 
-<section class="numeros-faixa"><ul class="faixa numeros">{numeros}</ul></section>
+<section class="numeros-faixa"><ul class="faixa numeros">{numeros}</ul><p class="faixa numeros-nota">{e(C.NUMEROS_NOTA)}</p></section>
 
 <section class="faixa galpao-real">
   <figure class="galpao-foto">

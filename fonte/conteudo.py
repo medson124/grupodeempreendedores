@@ -314,13 +314,14 @@ OBJECOES = [
 
 
 # --- Página inicial institucional (06/12/2026, dono: "por enquanto só a plataforma") ---
-# Números ditos pelo dono (nov/dez 2026). Ao mudar, atualize aqui.
+# Números ditos pelo dono (06/12/2026): total de todos os sistemas do grupo, não só a plataforma.
 CIDADE = "Galpões em São Paulo"
 NUMEROS = [
-    ("+600", "lojas de sellers integradas"),
-    ("+800", "produtos no catálogo"),
-    ("~2 mil", "pacotes enviados por dia"),
-    ("+37 mil", "anúncios ativos nos marketplaces"),
+    ("+6.600", "sellers"),
+    ("+1.300", "produtos no catálogo"),
+    ("+18 mil", "pacotes enviados por dia"),
+    ("+300 mil", "anúncios ativos nos marketplaces"),
 ]
+NUMEROS_NOTA = "Números de toda a operação do grupo (dezembro de 2026)."
 FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais"
                 "%20sobre%20a%20Plataforma%20Pr%C3%B3.")
