@@ -171,7 +171,6 @@ def home(h: dict) -> str:
     <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma)}
-      {botao("Falar com a equipe", C.FALAR_EQUIPE, classe="contorno", externo=True, levar_origem=False)}
     </div>
   </div>
   <figure class="home-foto">
