@@ -307,7 +307,6 @@ VOCE_FAZ = [
 ]
 
 OBJECOES = [
-    ("É seguro?", "Galpões próprios em São Paulo, empresa com CNPJ e nota fiscal em todos os pedidos. Você acompanha o nosso dia a dia nos vídeos."),
     ("Quanto preciso ter?", "O valor do plano e cerca de R$ 2 mil de capital de giro. O marketplace paga em 3 a 10 dias, então o giro roda várias vezes no mês."),
     ("Não tenho tempo.", "É justamente para isso: o trabalho do dia a dia é do nosso time. Você acompanha pelo celular."),
 ]

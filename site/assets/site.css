@@ -298,7 +298,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .vida-voce { border-color: var(--ciano) !important; }
 .vida h3 { font-size: 20px; }
 .vida p { margin: 0; }
-.objecoes { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.objecoes { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
 .objecoes li { padding: 16px 18px; background: var(--sup); border-radius: var(--raio); border: 1px solid var(--linha); font-size: 15px; color: var(--suave); }
 .objecoes strong { display: block; color: var(--texto); font: 600 18px/1.2 Oswald, sans-serif; text-transform: uppercase; margin-bottom: 6px; }
 .garantia { margin: 8px 0 0; color: var(--texto); }
