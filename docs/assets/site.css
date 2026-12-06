@@ -399,3 +399,10 @@ p { margin: 0 0 14px; color: var(--suave); }
 .giro-sub { font-size: 14px; margin: 0 0 8px; }
 .giro-lucro-linha { color: var(--texto); font-size: 17px; margin: 4px 0 0; }
 .giro-lucro-linha strong, .giro-lucro-linha b { color: var(--ciano); }
+.giro-duas { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 8px; }
+.giro-duas li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--fundo); border: 1px solid var(--linha); border-radius: 8px; font-size: 14px; color: var(--suave); }
+.giro-duas li strong { display: block; color: var(--texto); font-size: 15px; }
+.giro-duas li > b { text-align: right; color: var(--ciano); font: 600 20px/1.15 Oswald, sans-serif; }
+.giro-duas li > b small { display: block; font: 400 12px Inter, sans-serif; color: var(--suave); }
+.giro-duas li:last-child { border-color: var(--ciano); }
+@media (max-width: 480px) { .giro-duas li { grid-template-columns: minmax(0, 1fr); } .giro-duas li > b { text-align: left; } }

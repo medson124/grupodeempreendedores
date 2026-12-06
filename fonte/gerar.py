@@ -309,7 +309,10 @@ def giro(sufixo: str) -> str:
       <p class="giro-pergunta">E quanto sobra de lucro no fim do mês?</p>
       <p class="giro-sub">Escolha a sua margem de lucro por venda:</p>
       <div class="giro-chips giro-margens">{"".join(f'<button type="button" data-margem="{m}" aria-pressed="{str(m == C.GIRO_MARGEM_PADRAO).lower()}">{m}%</button>' for m in C.GIRO_MARGENS)}</div>
-      <p class="giro-lucro-linha" role="status" aria-live="polite">Com <strong class="giro-m">{C.GIRO_MARGEM_PADRAO}%</strong> de margem por venda, sobram <b class="giro-lucro">—</b> de lucro no mês.</p>
+      <ul class="giro-duas" role="status" aria-live="polite">
+        <li><span><strong>Margem do produto</strong>o que você ganha em cada venda</span><b><span class="giro-m">{C.GIRO_MARGEM_PADRAO}%</span><small class="giro-por100">R$ {C.GIRO_MARGEM_PADRAO} a cada R$ 100 vendidos</small></b></li>
+        <li><span><strong>Lucro do mês com o giro</strong>a mesma margem repetida a cada volta do dinheiro</span><b class="giro-lucro">—</b></li>
+      </ul>
     </div>
     <div class="giro-explica">
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
