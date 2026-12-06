@@ -79,9 +79,9 @@ LOGOS: dict[str, str] = {
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),
 # acrescente um item. destino: "plataforma" (a página da rede) ou o nome de um link acima.
 CAMINHOS = [
-    {"titulo": "Quero ter uma loja online que vende",
-     "texto": "Venda nos marketplaces com produtos direto da fábrica. Estoque, embalagem, nota fiscal e envio ficam com a nossa equipe.",
-     "botao": "Conhecer a plataforma", "destino": "plataforma", "destaque": True},
+    {"titulo": "Quero vender online com preço de fábrica",
+     "texto": "Produtos direto da fábrica, mesmo vendendo 1 unidade. Nosso time sobe os anúncios, embala e envia por você.",
+     "botao": "Conhecer a Plataforma Pró", "destino": "plataforma", "destaque": True},
     {"titulo": "Já tenho empresa e quero crescer",
      "texto": "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a atuação direta do Samuel.",
      "botao": "Conhecer a Comunidade Pro", "destino": "COMUNIDADE"},

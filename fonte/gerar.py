@@ -165,7 +165,8 @@ def home(h: dict) -> str:
   <div class="home-texto">
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
     <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
-    {botao("Escolher por onde começar", "#caminhos", levar_origem=False)}
+    <h2 class="caminhos-titulo" id="caminhos">Por onde você quer começar?</h2>
+    <ul class="caminhos">{lista}</ul>
   </div>
   <figure class="home-foto">
     <img src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
@@ -173,17 +174,22 @@ def home(h: dict) -> str:
   </figure>
 </section>
 
-<figure class="galpao">
-  <img src="{img('galpao')}" alt="O galpão por dentro" loading="lazy">
-  <figcaption class="faixa"><strong>O galpão por dentro.</strong> Daqui saem, todos os dias, os pedidos dos lojistas que vendem com a nossa plataforma.</figcaption>
-</figure>
-
-<section class="faixa" id="caminhos">
-  <h2>Por onde você quer começar?</h2>
-  <ul class="caminhos">{lista}</ul>
-</section>
-
-
+<section class="faixa-clara"><div class="faixa galpao-real">
+  <figure class="galpao-foto">
+    <img src="{img('galpao')}" alt="Samuel no mezanino do galpão, com o estoque ao fundo" width="637" height="849" loading="lazy">
+  </figure>
+  <div>
+    <p class="selo">Sem mistério</p>
+    <h2>Um galpão de verdade por trás de tudo</h2>
+    <p class="lead">Este é o nosso galpão. É daqui que saem, todos os dias, os pedidos dos lojistas que vendem com a nossa plataforma: o estoque fica aqui, a embalagem é feita aqui e a nota fiscal sai daqui.</p>
+    <ul class="checks grandes">
+      <li>Galpão próprio, com estoque e equipe de expedição</li>
+      <li>Produtos direto da fábrica, com preço de fábrica</li>
+      <li>Empresa com CNPJ e nota fiscal em todos os pedidos</li>
+    </ul>
+    {botao("Conhecer a Plataforma Pró", link(h["plataforma"]))}
+  </div>
+</div></section>
 </main>
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",
