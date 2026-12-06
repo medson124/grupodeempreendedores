@@ -327,7 +327,7 @@ def plataforma(p: dict) -> str:
         <li>Você cria a sua loja e nós subimos os anúncios para você</li>
         <li>400 anúncios, subindo 5 por dia em cada loja</li>
         <li>Títulos, fotos e descrições otimizados</li>
-        <li>Suporte humanizado no WhatsApp</li>
+        <li><strong>Preferência na fila de suporte</strong>: atendimento humanizado no WhatsApp</li>
       </ul>
       {botao("Quero o Intermediário", form, classe="contorno", plano="intermediario")}
     </article>
