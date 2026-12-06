@@ -84,6 +84,8 @@ PASSOS_ICONE = {
     "loja": '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11z"/><path d="M5 13v8h14v-8"/>',
     "caixa": '<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
     "raio": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "moeda": '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/>',
+    "carteira": '<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><path d="M16 13.5h2"/>',
     "caminhao": '<path d="M2 6h11v10H2zM13 10h5l3 3v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
 }
 
@@ -192,7 +194,9 @@ def plataforma(p: dict) -> str:
         ("loja", "A gente cria a sua loja", "Nossa equipe abre e configura a sua loja nos marketplaces."),
         ("fabrica", "Produtos já validados", "No sistema, os produtos já vêm separados por nicho, testados e validados. É só clicar."),
         ("raio", "Anúncios no automático", "Os anúncios sobem sozinhos, com título, fotos, descrição e as estratégias de venda."),
-        ("caminhao", "A gente separa e envia", "O cliente compra e o nosso galpão separa, embala, emite a nota e envia."),
+        ("moeda", "Vendeu, paga o custo de fábrica", "Quando sai uma venda, você paga só o valor de custo do produto na fábrica."),
+        ("caminhao", "A gente embala e envia", "Nossa equipe embala e envia direto para o seu cliente, com nota fiscal."),
+        ("carteira", "Você recebe com a sua margem", "Assim que o cliente recebe o produto, o valor cai na sua loja com a sua margem de lucro."),
     ]
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)

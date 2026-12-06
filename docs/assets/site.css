@@ -127,7 +127,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .fatos li { color: var(--suave); font-size: 15px; }
 .fatos strong { display: block; color: var(--texto); font: 600 20px/1.2 Oswald, sans-serif; text-transform: uppercase; }
 
-.passos { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
+.passos { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: passo; }
 .passos li { position: relative; padding: 24px 20px; background: var(--sup); border-radius: var(--raio); border: 1px solid var(--linha); }
 .passos li::after { counter-increment: passo; content: counter(passo); position: absolute; top: 18px; right: 20px; font: 600 40px/1 Oswald, sans-serif; color: var(--linha); }
 .passo-icone { display: inline-flex; color: var(--ciano); margin-bottom: 14px; }
