@@ -229,5 +229,7 @@ DUVIDAS = [
      "", ("Agendar chamada de vídeo", AGENDAR_CHAMADA)),
     ("E se eu desistir?",
      "Em compra pela internet você tem 7 dias para se arrepender e pedir o dinheiro de volta, como "
-     "manda o Código de Defesa do Consumidor. Só o plano Básico tem mensalidade."),
+     "manda o Código de Defesa do Consumidor. Sobre a mensalidade: no Básico ela é cobrada à "
+     "parte, todo mês, a partir de 30 dias. No Intermediário e no Premium a mensalidade já está "
+     "embutida no valor do plano, então não há cobrança mensal separada."),
 ]
