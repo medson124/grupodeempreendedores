@@ -303,6 +303,7 @@ def plataforma(p: dict) -> str:
       {botao("Ver planos e preços", "#planos", levar_origem=False)}
       {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
     </div>
+    <p class="miudo-topo">Entrada por aplicação: preencha o formulário e descubra se você se qualifica.</p>
     <ul class="fatos">
       <li><strong>Não é curso</strong>Plataforma de conexão direta com as fábricas</li>
       <li><strong>Preço de fábrica</strong>Parte do maior grupo de compras do Brasil</li>
@@ -366,6 +367,7 @@ def plataforma(p: dict) -> str:
     <h2>Planos</h2>
     <p class="aviso-vagas">São 200 vagas com desconto. Quando acabarem, o grupo fecha de novo.</p>
   </div>
+  <p class="aplicacao"><strong>A entrada é por aplicação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">
       <h3>Básico</h3>
@@ -379,7 +381,7 @@ def plataforma(p: dict) -> str:
         <li>Títulos, fotos e descrições otimizados</li>
         <li>Suporte por FAQ e e-mail</li>
       </ul>
-      {botao("Quero o Básico", form, classe="contorno", plano="basico")}
+      {botao("Aplicar para o Básico", form, classe="contorno", plano="basico")}
     </article>
     <article class="plano">
       <h3>Intermediário</h3>
@@ -393,7 +395,7 @@ def plataforma(p: dict) -> str:
         <li>Títulos, fotos e descrições otimizados</li>
         <li><strong>Preferência na fila de suporte</strong>: atendimento humanizado no WhatsApp</li>
       </ul>
-      {botao("Quero o Intermediário", form, classe="contorno", plano="intermediario")}
+      {botao("Aplicar para o Intermediário", form, classe="contorno", plano="intermediario")}
     </article>
     <article class="plano destaque">
       <p class="fita">Mais completo</p>
@@ -415,7 +417,7 @@ def plataforma(p: dict) -> str:
         <li>Cobrança automática dos pedidos com os fornecedores</li>
         <li><strong>Preferência na fila de suporte</strong>: você é atendido antes, no WhatsApp</li>
       </ul>
-      {botao("Quero o Premium", form, plano="premium")}
+      {botao("Aplicar para o Premium", form, plano="premium")}
     </article>
   </div>
 </section>

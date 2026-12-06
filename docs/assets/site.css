@@ -196,6 +196,8 @@ p { margin: 0 0 14px; color: var(--suave); }
 
 .planos-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
 .aviso-vagas { margin: 0; color: var(--texto); font-weight: 600; }
+.aplicacao { margin: 12px 0 0; padding: 14px 18px; border-left: 4px solid var(--ciano); background: var(--sup); border-radius: 0 8px 8px 0; color: var(--texto); max-width: 900px; }
+.miudo-topo { margin: 14px 0 0; font-size: 15px; color: var(--suave); }
 .planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; align-items: stretch; }
 .plano { position: relative; display: flex; flex-direction: column; padding: 28px 24px; background: var(--sup); border: 1px solid var(--linha); border-radius: var(--raio); }
 .plano h3 { font-size: 26px; margin-bottom: 2px; }

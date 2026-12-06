@@ -180,6 +180,11 @@ DUVIDAS = [
      "por dia para a loja e em quantos marketplaces quer vender. Responda as 3 perguntas abaixo e "
      "veja a indicação na hora.",
      "", ("__quiz__", "")),
+    ("Qualquer pessoa pode entrar?",
+     "Não. A entrada é por aplicação. Você escolhe o plano e preenche um formulário rápido sobre o seu "
+     "momento, o seu tempo e o capital que tem para começar. Se o seu perfil se qualificar, você já segue "
+     "para o ingresso; se ainda não for o momento, a gente avisa com sinceridade. Isso protege quem já "
+     "está dentro e garante que você comece com chance real de dar certo."),
     ("Nunca vendi pela internet. Consigo?",
      "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "
      "você não procura fornecedor, não compra estoque e não embala. Os produtos já estão no nosso "
