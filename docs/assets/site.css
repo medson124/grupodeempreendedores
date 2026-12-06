@@ -215,6 +215,8 @@ p { margin: 0 0 14px; color: var(--suave); }
 .duvidas details[open] summary::after { transform: rotate(45deg); }
 .duvidas summary:focus-visible { outline: 2px solid var(--ciano); outline-offset: 2px; }
 .duvidas details p { margin: 0 4px 20px; max-width: 70ch; }
+.duvidas details .video { max-width: 560px; margin: 0 4px 24px; }
+.tem-video { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: rgba(34, 211, 211, .14); color: var(--ciano); font-size: 12px; font-weight: 600; vertical-align: middle; }
 
 /* rodapé */
 .rodape { border-top: 1px solid var(--linha); }

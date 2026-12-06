@@ -162,6 +162,8 @@ REDIRECIONAR = {
 # --- Dúvidas frequentes ---------------------------------------------------------
 # Tiradas da pesquisa com ~130 leads (set/2026), do roteiro de dúvidas da IA do CRM
 # (out/2026) e das regras que o dono passou. Respostas sem promessa de ganho.
+# Para pôr um vídeo do YouTube numa dúvida, acrescente o código do vídeo como 3º item:
+#   ("Pergunta?", "Resposta.", "lhZfj2pfwfc")
 DUVIDAS = [
     ("Nunca vendi pela internet. Consigo?",
      "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "

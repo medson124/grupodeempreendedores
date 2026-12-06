@@ -225,8 +225,18 @@ def plataforma(p: dict) -> str:
 
     chips = (esteira(principais, f'<button type="button" data-mk="outros">+ {len(outros)} marketplaces</button>', "mk-principais", False)
              + esteira(outros, '<button type="button" data-mk="principais">Ver os principais</button>', "mk-outros", True))
-    duvidas = "".join(
-        f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in C.DUVIDAS)
+    def duvida(d: tuple) -> str:
+        q, r, *resto = d
+        vid = resto[0] if resto else ""
+        extra = ""
+        if vid:
+            extra = (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
+                     f'aria-label="Assistir: {e(q)}" target="_blank" rel="noopener">'
+                     f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
+                     f'<span class="play" aria-hidden="true"></span></a>')
+        selo = '<span class="tem-video">vídeo</span>' if vid else ""
+        return f'<details><summary><span>{e(q)} {selo}</span></summary><p>{e(r)}</p>{extra}</details>'
+    duvidas = "".join(duvida(d) for d in C.DUVIDAS)
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
