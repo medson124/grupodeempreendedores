@@ -34,6 +34,14 @@ def asset(nome: str) -> str:
     return nome if PREVIA else f"{BASE}/{nome}"
 
 
+def versionado(nome: str) -> str:
+    """CSS/JS com ?v=<pedaço do conteúdo>: mudou o arquivo, o navegador baixa de novo
+    (sem isso ele junta a página nova com o estilo velho guardado)."""
+    import hashlib
+    v = hashlib.sha1((RAIZ / nome).read_bytes()).hexdigest()[:8]
+    return f"{asset(nome)}?v={v}"
+
+
 def img(chave: str) -> str:
     arquivo = C.IMAGENS[chave]
     if (RAIZ / "assets" / "img" / arquivo).exists():
@@ -130,11 +138,11 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{asset('assets/site.css')}">
+<link rel="stylesheet" href="{versionado('assets/site.css')}">
 </head>
 <body data-origem="{e(origem)}" data-padrao="site">
 {corpo}
-<script src="{asset('assets/site.js')}"></script>
+<script src="{versionado('assets/site.js')}"></script>
 </body>
 </html>
 """
