@@ -69,7 +69,7 @@
       var escolhido = Math.min(dinheiro, precisa);
       var plano = ORDEM[escolhido], i = info(plano);
       var notas = [];
-      notas.push("Investimento sugerido: " + i.preco + " do plano + cerca de " + i.giro + " de capital de giro (total perto de " + i.total + "). O giro roda várias vezes no mês, porque o marketplace paga em média de 3 a 10 dias.");
+      notas.push("Investimento sugerido: " + i.preco + " do plano + cerca de " + i.giro + " de capital de giro (total perto de " + i.total + "). O giro roda várias vezes no mês, porque o marketplace libera o dinheiro em cerca de 10 dias depois da venda.");
       notas.push(i.lojas === "1" ? "Você vende em 1 marketplace." : "Você vende em até " + i.lojas + " marketplaces.");
       if (plano === "premium") {
         notas.push("Nossa equipe cria a loja e um funcionário cuida das suas contas: o plano certo para quem tem pouco tempo.");

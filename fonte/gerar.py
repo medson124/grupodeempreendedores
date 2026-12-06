@@ -265,7 +265,7 @@ def quiz(o: dict, form: str) -> str:
     {planos}
     <fieldset>
       <legend><span>1</span> Quanto você pode investir no total, contando o plano e o capital de giro para os primeiros pedidos?</legend>
-      <p class="quiz-nota">Com o plano Básico e {fmt(C.GIRO['basico'])} de giro (cerca de {fmt(total['basico'])} no total) você já começa. O giro roda várias vezes no mês, porque o marketplace paga em média de 3 a 10 dias.</p>
+      <p class="quiz-nota">Com o plano Básico e {fmt(C.GIRO['basico'])} de giro (cerca de {fmt(total['basico'])} no total) você já começa. O giro roda várias vezes no mês, porque o marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13).</p>
       <label><input type="radio" name="dinheiro" value="basico" required> De {fmt(total['basico'])} a {fmt(total['intermediario'] - 1)}</label>
       <label><input type="radio" name="dinheiro" value="intermediario"> De {fmt(total['intermediario'])} a {fmt(total['premium'] - 1)}</label>
       <label><input type="radio" name="dinheiro" value="premium"> {fmt(total['premium'])} ou mais</label>
@@ -318,7 +318,7 @@ def giro(sufixo: str) -> str:
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
       <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 15% por venda pode render bem mais do que 15% sobre o seu caixa no fim do mês.</p>
     </div>
-    <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
+    <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
   </div>
 </details>"""
 

@@ -194,7 +194,8 @@ DUVIDAS = [
     ("Quanto preciso ter além do plano?",
      "Além do plano, você precisa de um capital de giro para pagar o custo de fábrica dos produtos "
      "que vender. Com o plano Básico e R$ 2 mil de giro, já dá para começar. "
-     "Funciona assim: o marketplace paga as suas vendas em média de 3 a 10 dias. Você paga o produto, "
+     "Funciona assim: o marketplace libera o dinheiro das suas vendas em cerca de 10 dias depois da venda "
+     "(na Shopee, cerca de 8; no Mercado Livre, cerca de 13). Você paga o produto, "
      "vende, recebe e usa o mesmo dinheiro de novo, várias vezes no mês. Assim, com R$ 2 mil, dá para "
      "girar de R$ 7 mil a R$ 8 mil em vendas por mês. Vale para todos os planos: no Intermediário, "
      "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil.",
@@ -309,7 +310,7 @@ VOCE_FAZ = [
 ]
 
 OBJECOES = [
-    ("Quanto preciso ter?", "O valor do plano e cerca de R$ 2 mil de capital de giro. O marketplace paga em 3 a 10 dias, então o giro roda várias vezes no mês."),
+    ("Quanto preciso ter?", "O valor do plano e cerca de R$ 2 mil de capital de giro. O marketplace libera o dinheiro em cerca de 10 dias depois da venda, então o giro roda várias vezes no mês."),
     ("Não tenho tempo.", "É justamente para isso: o trabalho do dia a dia é do nosso time. Você acompanha pelo celular."),
 ]
 
@@ -327,7 +328,7 @@ FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%
                 "%20sobre%20a%20Plataforma%20Pr%C3%B3.")
 
 # Calculadora de giro (06/12/2026, dono): "com R$ 2 mil a pessoa consegue girar de R$ 7 a 8 mil
-# por mês, porque o marketplace paga em média de 3 a 10 dias". Giro = caixa x estas vezes.
+# por mês". Conferido com os pedidos de nov/2026 (106 sellers): giro mediano 4,3x, liberação ~10 dias.
 GIRO_VEZES = (3.5, 4.0)
 GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)
 GIRO_MARGENS = (5, 10, 15, 20)  # dono, 06/12/2026: botões de margem; começa em 15%
