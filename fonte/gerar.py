@@ -342,6 +342,15 @@ def plataforma(p: dict) -> str:
       <h2>Sozinho, você compra como varejo. No grupo, você compra como fábrica.</h2>
       <p class="lead">A fábrica só vende barato para quem compra em grande volume. Sozinho, você não tem esse volume. Aqui, milhares de lojistas compram juntos, direto da fábrica, e por isso <strong>você paga preço de fábrica mesmo vendendo uma única unidade</strong>.</p>
       <p>A demanda já existe dentro do grupo. Você não precisa comprar lote, não precisa ter estoque e não fica com dinheiro parado: quando sai uma venda, você paga só o custo daquele produto.</p>
+      <figure class="escada">
+        <figcaption>O mesmo produto, três preços <small>(valores ilustrativos)</small></figcaption>
+        <ul>
+          <li style="--w:100%"><span class="escada-quem">Como consumidor final</span><span class="escada-barra"><strong>R$ 10</strong></span></li>
+          <li style="--w:50%"><span class="escada-quem">Com distribuidor</span><span class="escada-barra"><strong>R$ 5</strong></span></li>
+          <li class="nosso" style="--w:20%"><span class="escada-quem">No grupo, direto da fábrica</span><span class="escada-barra"><strong>R$ 2</strong></span></li>
+        </ul>
+        <p class="escada-conta">Você compra a <strong>R$ 2</strong> e vende pelo preço do mercado. A diferença é a sua margem.</p>
+      </figure>
     </div>
     <div class="tabela-rolar">
       <table class="comparar">
