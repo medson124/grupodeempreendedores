@@ -197,7 +197,7 @@ def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
     form = C.CRM_FORM + p["form"]
     nome = o["marca"].title()
-    full = "<li><strong>Acesso ao Full e ao Turbo</strong></li>" if o["full_ml"] else ""
+    full = "<li><strong>Full do Mercado Livre e Turbo da Shopee</strong></li>" if o["full_ml"] else ""
     passos = [
         ("loja", "Sua loja nos marketplaces", "No Básico e no Intermediário, você cria a sua loja com o passo a passo do sistema. No Premium, nossa equipe cria e configura para você."),
         ("fabrica", "Produtos já validados", "No sistema, os produtos já vêm separados por nicho, testados e validados. É só clicar."),
