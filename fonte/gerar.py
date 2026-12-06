@@ -140,17 +140,11 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 # --- Home ------------------------------------------------------------------
 
 def home(h: dict) -> str:
-    caminhos = [
-        ("Quero ter uma loja online que vende",
-         "Compre direto da fábrica e revenda com margem real, sem estoque e sem depender de atravessador.",
-         botao("Conhecer a plataforma", link(h["plataforma"]))),
-        ("Já tenho empresa e quero crescer",
-         "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a minha atuação direta.",
-         botao("Conhecer a Comunidade Pro", C.COMUNIDADE, classe="contorno")),
-        ("Quero começar pelo grupo",
-         "Entre no grupo de informações e fique sabendo primeiro dos eventos e das novidades.",
-         botao("Entrar no grupo", C.GRUPO, classe="contorno")),
-    ]
+    caminhos = []
+    for c in C.CAMINHOS:
+        destino = link(h["plataforma"]) if c["destino"] == "plataforma" else getattr(C, c["destino"])
+        classe = "" if c.get("destaque") else "contorno"
+        caminhos.append((c["titulo"], c["texto"], botao(c["botao"], destino, classe=classe)))
     lista = "".join(
         f'<li class="caminho"><div><h2>{e(t)}</h2><p>{e(d)}</p></div>{b}</li>' for t, d, b in caminhos)
     corpo = f"""
@@ -159,18 +153,18 @@ def home(h: dict) -> str:
 <section class="faixa home-hero">
   <div class="home-texto">
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
-    <p class="lead">Eu compro direto da fábrica, vendo nos marketplaces e mostro tudo por dentro: o galpão, os números e as decisões do dia a dia.</p>
+    <p class="lead">Um ecossistema para quem quer empreender de verdade: a plataforma que coloca lojistas para vender com produtos de fábrica, a comunidade de empresários e, a partir de 2027, grupos de network e eventos.</p>
     {botao("Escolher por onde começar", "#caminhos", levar_origem=False)}
   </div>
   <figure class="home-foto">
     <img src="{img('samuel')}" alt="Samuel Importador" width="1200" height="1600">
-    <figcaption><strong>Samuel Importador</strong>Empresário e fundador da Plataforma Pró</figcaption>
+    <figcaption><strong>Samuel Importador</strong>Empresário e importador</figcaption>
   </figure>
 </section>
 
 <figure class="galpao">
   <img src="{img('galpao')}" alt="O galpão por dentro" loading="lazy">
-  <figcaption class="faixa"><strong>O galpão por dentro.</strong> Daqui saem os pedidos de quem vende com a gente, todos os dias.</figcaption>
+  <figcaption class="faixa"><strong>O galpão por dentro.</strong> Daqui saem, todos os dias, os pedidos dos lojistas que vendem com a nossa plataforma.</figcaption>
 </figure>
 
 <section class="faixa" id="caminhos">
@@ -191,7 +185,7 @@ def home(h: dict) -> str:
 </main>
 {rodape()}"""
     return pagina("Samuel Importador | Grupo de Empreendedores",
-                  "Empresário aprende vendo empresário trabalhar. Plataforma Pró, Comunidade Pro e grupo de informações.",
+                  "Empresário aprende vendo empresário trabalhar. Plataforma Pró, Comunidade Pro, grupos de network e eventos.",
                   corpo, origem=h["origem"], imagem_social=social("samuel"))
 
 

@@ -44,6 +44,21 @@ CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
 
 VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4nkPXDtYm40"}
 
+# --- Caminhos da home -------------------------------------------------------
+# A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),
+# acrescente um item. destino: "plataforma" (a página da rede) ou o nome de um link acima.
+CAMINHOS = [
+    {"titulo": "Quero ter uma loja online que vende",
+     "texto": "Venda nos marketplaces com produtos direto da fábrica. Estoque, embalagem, nota fiscal e envio ficam com a nossa equipe.",
+     "botao": "Conhecer a plataforma", "destino": "plataforma", "destaque": True},
+    {"titulo": "Já tenho empresa e quero crescer",
+     "texto": "Ambiente fechado de empresários que faturam de R$ 10 mil a R$ 200 mil por mês, com a atuação direta do Samuel.",
+     "botao": "Conhecer a Comunidade Pro", "destino": "COMUNIDADE"},
+    {"titulo": "Network e eventos",
+     "texto": "Em 2027 começam os grupos de network e os eventos presenciais. Entre no grupo de informações para ser avisado primeiro.",
+     "botao": "Entrar no grupo", "destino": "GRUPO"},
+]
+
 # --- Homes --------------------------------------------------------------
 # origem: o que vai em utm_source quando a pessoa chega sem etiqueta.
 HOMES = [
