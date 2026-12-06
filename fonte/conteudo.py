@@ -38,7 +38,7 @@ GRUPO = "https://dash.intermediacaologistica.com.br/grupo/entrar-no-grupo.html"
 COMUNIDADE = "https://formulario.intermediacaologistica.com.br/"
 CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
 
-VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4nkPXDtYm40"}
+VIDEOS = {"apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4kids4ZXkqw"}
 
 # --- Marketplaces do sistema --------------------------------------------------
 # Copiado de app/services/lojas.py (CANAIS) e app/services/planos.py do sistema de notas.
