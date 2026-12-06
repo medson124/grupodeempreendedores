@@ -279,7 +279,8 @@ def plataforma(p: dict) -> str:
         if acao and acao[0] == "__quiz__":
             extra += quiz_html
         elif acao:
-            extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"), levar_origem=False)
+            extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"),
+                           levar_origem=acao[1].startswith(C.CRM_FORM))
         if vid:
             extra += (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
                      f'aria-label="Assistir: {e(q)}" target="_blank" rel="noopener">'

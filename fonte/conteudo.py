@@ -159,8 +159,9 @@ REDIRECIONAR = {
 }
 
 
-AGENDAR_CHAMADA = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Quero%20agendar%20uma%20chamada%20de%20v%C3%ADdeo"
-                   "%20para%20conhecer%20a%20plataforma%20ao%20vivo.")
+# Formulário de aptidão do CRM só para a chamada de vídeo: a pessoa escolhe o plano, responde as
+# perguntas e, se estiver apta, vê que um atendente vai chamar para marcar o horário.
+AGENDAR_CHAMADA = CRM_FORM + "agendar-chamada-video"
 
 # --- Qual plano é ideal -------------------------------------------------------
 # Capital de giro recomendado por plano (dono, nov/2026) e lojas por plano.
