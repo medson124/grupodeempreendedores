@@ -1,0 +1,19 @@
+# Gerado por fonte/gerar.py
+Options -Indexes
+DirectoryIndex index.html
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RedirectMatch 301 ^/inicio-copy/?$ /
+RedirectMatch 301 ^/inicio-copy1/?$ /
+RedirectMatch 301 ^/inicio-2026/?$ /
+RedirectMatch 301 ^/about/?$ /
+RedirectMatch 301 ^/page/?$ /
+RedirectMatch 301 ^/transforme-sua-vida-e-negcios-com-nosso-hub-oficial/?$ /
+RedirectMatch 301 ^/outros-produtos/?$ /
+RedirectMatch 301 ^/atravessador-pro/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/atravessadorpro1/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/atravessador-pro-30percent/?$ /plataformaprodesconto30percent
+RedirectMatch 301 ^/atravessadorproadesao30percentdedesconto-copy/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/atravessadorproadesao30percentdedescyt/?$ /plataforma-pro-youtube-30off
+RedirectMatch 301 ^/copy/?$ /atravessadorproadesao30percentdedesconto
