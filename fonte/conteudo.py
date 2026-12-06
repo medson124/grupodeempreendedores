@@ -198,7 +198,7 @@ DUVIDAS = [
      "vende, recebe e usa o mesmo dinheiro de novo, várias vezes no mês. Assim, com R$ 2 mil, dá para "
      "girar de R$ 7 mil a R$ 8 mil em vendas por mês. Vale para todos os planos: no Intermediário, "
      "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil.",
-     "NsE_nZK0dbM"),
+     "NsE_nZK0dbM", ("__giro__", "")),
     ("O que eu vou vender?",
      "Você não precisa adivinhar. No sistema, os produtos já vêm separados por nicho, testados e "
      "validados; é só clicar. Os produtos são divididos entre grupos de lojistas, para que as lojas "
@@ -324,3 +324,8 @@ NUMEROS = [
 ]
 FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais"
                 "%20sobre%20a%20Plataforma%20Pr%C3%B3.")
+
+# Calculadora de giro (06/12/2026, dono): "com R$ 2 mil a pessoa consegue girar de R$ 7 a 8 mil
+# por mês, porque o marketplace paga em média de 3 a 10 dias". Giro = caixa x estas vezes.
+GIRO_VEZES = (3.5, 4.0)
+GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)

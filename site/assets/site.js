@@ -101,6 +101,35 @@
     });
   }
 
+  /* Calculadora de giro: caixa para produtos x quanto gira em vendas no mês. */
+  var giros = document.querySelectorAll("[data-calc-giro]");
+  var reais = function (n) { return "R$ " + Math.round(n).toLocaleString("pt-BR"); };
+  for (var g = 0; g < giros.length; g++) (function (box) {
+    var lo = parseFloat(box.getAttribute("data-lo")), hi = parseFloat(box.getAttribute("data-hi"));
+    var campo = box.querySelector("input"), saida = box.querySelector(".giro-resultado");
+    var bCaixa = box.querySelector(".giro-b-caixa"), bMes = box.querySelector(".giro-b-mes");
+    var chips = box.querySelectorAll("[data-giro-v]");
+    var mostrar = function (v) {
+      if (!(v > 0)) return;
+      saida.innerHTML = "";
+      var t = document.createDocumentFragment();
+      t.appendChild(document.createTextNode("Com "));
+      var a = document.createElement("strong"); a.textContent = reais(v); t.appendChild(a);
+      t.appendChild(document.createTextNode(" de caixa, você gira de "));
+      var b = document.createElement("strong"); b.textContent = reais(v * lo) + " a " + reais(v * hi); t.appendChild(b);
+      t.appendChild(document.createTextNode(" em vendas por mês."));
+      saida.appendChild(t);
+      bCaixa.style.width = (100 / hi) + "%";
+      bMes.style.width = "100%";
+      for (var k = 0; k < chips.length; k++) chips[k].setAttribute("aria-pressed", String(parseFloat(chips[k].getAttribute("data-giro-v")) === v));
+    };
+    for (var k = 0; k < chips.length; k++) chips[k].addEventListener("click", function () {
+      var v = parseFloat(this.getAttribute("data-giro-v")); campo.value = v; mostrar(v);
+    });
+    campo.addEventListener("input", function () { mostrar(parseFloat(campo.value)); });
+    mostrar(parseFloat(campo.value));
+  })(giros[g]);
+
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {

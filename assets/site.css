@@ -344,3 +344,21 @@ p { margin: 0 0 14px; color: var(--suave); }
 .quem-e { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .frase { margin: 22px 0 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--ciano); color: var(--ciano); font: 500 clamp(20px, 2.2vw, 26px)/1.35 Inter, sans-serif; }
 @media (max-width: 960px) { .quem-e { grid-template-columns: minmax(0, 1fr); } }
+/* Calculadora de giro (06/12/2026) */
+.giro { margin: 8px 0 20px; }
+.giro > summary { list-style: none; cursor: pointer; display: inline-flex; }
+.giro > summary::-webkit-details-marker { display: none; }
+.giro-caixa { margin-top: 14px; padding: 20px; background: var(--sup); border: 1px solid var(--ciano); border-radius: var(--raio); max-width: 640px; }
+.giro-pergunta { color: var(--texto); font-weight: 600; margin-bottom: 10px; }
+.giro-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.giro-chips button { padding: 8px 14px; border-radius: 8px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); font: 600 15px Inter, sans-serif; cursor: pointer; }
+.giro-chips button[aria-pressed="true"] { background: var(--ciano); border-color: var(--ciano); color: var(--sobre-ciano); }
+.giro-outro { display: inline-flex; align-items: center; gap: 6px; color: var(--suave); font-size: 15px; }
+.giro-outro input { width: 120px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--linha); background: var(--fundo); color: var(--texto); font: 500 15px Inter, sans-serif; }
+.giro-barras { display: grid; gap: 8px; margin: 16px 0 10px; }
+.giro-barras div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 10px; font-size: 14px; color: var(--suave); }
+.giro-barras i { display: block; height: 14px; border-radius: 7px; background: var(--linha); }
+.giro-barras .giro-b-mes { background: var(--ciano); }
+.giro-resultado { color: var(--texto); font-size: 17px; margin: 0 0 6px; }
+.giro-resultado strong { color: var(--ciano); }
+.duvidas .giro { margin-top: 14px; }

@@ -270,6 +270,28 @@ def quiz(o: dict, form: str) -> str:
 """
 
 
+def giro(sufixo: str) -> str:
+    """Calculadora: quanto o caixa para produtos gira em vendas por mês (06/12/2026)."""
+    lo, hi = C.GIRO_VEZES
+    chips = "".join(
+        f'<button type="button" data-giro-v="{v}"{" aria-pressed=\"true\"" if v == 2000 else ""}>R$ {v // 1000} mil</button>'
+        for v in C.GIRO_OPCOES)
+    return f"""<details class="giro" data-calc-giro data-lo="{lo}" data-hi="{hi}">
+  <summary class="botao contorno">Quanto o meu caixa gira por mês?</summary>
+  <div class="giro-caixa">
+    <p class="giro-pergunta">Quanto você tem de caixa para comprar produtos?</p>
+    <div class="giro-chips">{chips}</div>
+    <label class="giro-outro" for="giro-valor-{sufixo}">Outro valor: R$ <input id="giro-valor-{sufixo}" type="number" min="100" step="100" inputmode="numeric" value="2000"></label>
+    <div class="giro-barras" aria-hidden="true">
+      <div><span>Seu caixa</span><i class="giro-b-caixa"></i></div>
+      <div><span>Giro no mês</span><i class="giro-b-mes"></i></div>
+    </div>
+    <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês.</p>
+    <p class="miudo">Estimativa: o marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. O resultado depende das suas vendas.</p>
+  </div>
+</details>"""
+
+
 def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
     form = C.CRM_FORM + p["form"]
@@ -311,6 +333,8 @@ def plataforma(p: dict) -> str:
         extra = ""
         if acao and acao[0] == "__quiz__":
             extra += quiz_html
+        elif acao and acao[0] == "__giro__":
+            extra += giro("duvida")
         elif acao:
             extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"),
                            levar_origem=acao[1].startswith(C.CRM_FORM))
@@ -475,6 +499,7 @@ def plataforma(p: dict) -> str:
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
   <ul class="objecoes">{objecoes_html}</ul>
+  {giro("planos")}
   <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">
