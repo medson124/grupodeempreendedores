@@ -322,6 +322,5 @@ NUMEROS = [
     ("+18 mil", "pacotes enviados por dia"),
     ("+300 mil", "anúncios ativos nos marketplaces"),
 ]
-NUMEROS_NOTA = "Números de toda a operação do grupo (dezembro de 2026)."
 FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais"
                 "%20sobre%20a%20Plataforma%20Pr%C3%B3.")
