@@ -72,7 +72,8 @@ LOGOS: dict[str, str] = {
     "Dafiti": W + "5/5d/Nova_logo_dafiti.jpg",
     "MadeiraMadeira": W + "1/1b/MadeiraMadeira_Logo.png",
     "Centauro": W + "e/e6/Centauro_logo_%282017%29.svg",
-    # Carrefour e C&A: sem logo no acervo; aparecem pelo nome.
+    "Carrefour": "https://upload.wikimedia.org/wikipedia/en/6/65/Carrefour_Groupe.svg",
+    "C&A": W + "a/af/C%26A_logo.svg",
 }  # dono, 06/12/2026: pedido manual é do plano Premium
 
 # --- Caminhos da home -------------------------------------------------------
