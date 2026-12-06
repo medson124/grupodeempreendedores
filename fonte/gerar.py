@@ -296,7 +296,8 @@ def giro(sufixo: str, com_video: bool = False) -> str:
         for v in C.GIRO_OPCOES)
     lado = (f'<aside class="giro-video"><p class="giro-pergunta">Assista: como funciona o giro</p>'
             f'{video("giro", "como funciona o giro")}</aside>') if com_video else ""
-    return f"""<details class="giro{' com-video' if com_video else ''}" data-calc-giro data-lo="{lo}" data-hi="{hi}">
+    ancora = ' id="simulador"' if com_video else ""
+    return f"""<details class="giro{' com-video' if com_video else ''}"{ancora} data-calc-giro data-lo="{lo}" data-hi="{hi}">
   <summary><span class="botao contorno">Simular o meu giro e o meu lucro</span><span class="giro-dica">Veja quanto o seu caixa para produtos gira em vendas no mês, quanto sobra de lucro e por que margem de lucro é diferente de giro.</span></summary>
   <div class="giro-corpo">
   <div class="giro-caixa">

@@ -193,13 +193,9 @@ DUVIDAS = [
      "uma venda, e nós embalamos e enviamos direto para o seu cliente."),
     ("Quanto preciso ter além do plano?",
      "Além do plano, você precisa de um capital de giro para pagar o custo de fábrica dos produtos "
-     "que vender. Com o plano Básico e R$ 2 mil de giro, já dá para começar. "
-     "Funciona assim: o marketplace libera o dinheiro das suas vendas em cerca de 10 dias depois da venda "
-     "(na Shopee, cerca de 8; no Mercado Livre, cerca de 13). Você paga o produto, "
-     "vende, recebe e usa o mesmo dinheiro de novo, várias vezes no mês. Assim, com R$ 2 mil, dá para "
-     "girar de R$ 7 mil a R$ 8 mil em vendas por mês. Vale para todos os planos: no Intermediário, "
-     "recomendamos cerca de R$ 5 mil de giro; no Premium, cerca de R$ 12 mil.",
-     "NsE_nZK0dbM", ("__giro__", "")),
+     "que vender. Com o plano Básico e R$ 2 mil de giro, já dá para começar. No Intermediário "
+     "recomendamos cerca de R$ 5 mil, e no Premium, cerca de R$ 12 mil.",
+     "", ("Simular o meu giro e o meu lucro", "#simulador")),
     ("O que eu vou vender?",
      "Você não precisa adivinhar. No sistema, os produtos já vêm separados por nicho, testados e "
      "validados; é só clicar. Os produtos são divididos entre grupos de lojistas, para que as lojas "

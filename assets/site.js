@@ -166,6 +166,12 @@
     });
   }
 
+  /* Links para o simulador ("#simulador") abrem a calculadora dos planos. */
+  var paraSim = document.querySelectorAll('a[href="#simulador"]');
+  for (var z = 0; z < paraSim.length; z++) paraSim[z].addEventListener("click", function () {
+    var d = document.getElementById("simulador"); if (d) d.open = true;
+  });
+
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
