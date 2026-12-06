@@ -329,3 +329,6 @@ FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%
 GIRO_VEZES = (3.5, 4.0)
 GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)
 GIRO_MARGENS = (15, 35)  # dono: simular o lucro do mês com 15% e 35% de margem por venda
+
+# Reels do Instagram com a história do Samuel (06/12/2026, dono). Só o código do link.
+REELS_HISTORIA = "DfU6RIdISLQ"

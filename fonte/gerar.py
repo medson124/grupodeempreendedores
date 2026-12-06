@@ -184,6 +184,10 @@ def home(h: dict) -> str:
   <div>
     <p class="selo">Quem é o Samuel</p>
     <h2>Ensinar não era suficiente</h2>
+    <a class="reels" href="https://www.instagram.com/reel/{C.REELS_HISTORIA}/" data-ig="{C.REELS_HISTORIA}" target="_blank" rel="noopener" aria-label="Assistir: como tudo começou">
+      <span class="play" aria-hidden="true"></span>
+      <span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história no Instagram</span>
+    </a>
   </div>
   <div>
     <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava tudo direto da fábrica. Em quatro anos, viu essa loja virar uma grande empresa. Na pandemia, perdeu tudo. Foi recomeçando do zero que ele descobriu o caminho que hoje abre para você.</p>

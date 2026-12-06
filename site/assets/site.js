@@ -137,6 +137,23 @@
     mostrar(parseFloat(campo.value));
   })(giros[g]);
 
+  /* Reels do Instagram: só carrega quando a pessoa toca (a página abre mais rápido). */
+  var reels = document.querySelectorAll("a.reels[data-ig]");
+  for (var r = 0; r < reels.length; r++) {
+    reels[r].addEventListener("click", function (ev) {
+      ev.preventDefault();
+      var f = document.createElement("iframe");
+      f.src = "https://www.instagram.com/reel/" + this.getAttribute("data-ig") + "/embed/";
+      f.title = this.getAttribute("aria-label") || "Vídeo";
+      f.setAttribute("allowtransparency", "true");
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      this.innerHTML = "";
+      this.appendChild(f);
+      this.classList.add("tocando");
+      this.removeAttribute("href");
+    });
+  }
+
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
