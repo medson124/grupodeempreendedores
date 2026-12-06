@@ -312,7 +312,7 @@ def plataforma(p: dict) -> str:
       {botao("Ver planos e preços", "#planos", levar_origem=False)}
       {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
     </div>
-    <p class="miudo-topo">Entrada por qualificação: preencha o formulário e descubra se o seu perfil se qualifica.</p>
+    <p class="qualifica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Vagas limitadas: entrada por qualificação.</strong> Preencha o formulário e descubra na hora se o seu perfil se qualifica.</span></p>
     <ul class="fatos">
       <li><strong>Preço de fábrica</strong>Mesmo comprando 1 unidade</li>
       <li><strong>Sem estoque parado</strong>Você só paga o produto depois que vende</li>

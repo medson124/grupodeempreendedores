@@ -123,7 +123,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .plat-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; }
 .selo { display: inline-block; margin-bottom: 14px; padding: 4px 12px; border: 1px solid var(--ciano); border-radius: 999px; color: var(--ciano); font-size: 14px; font-weight: 600; }
 .plat-capa { width: 100%; border-radius: var(--raio); aspect-ratio: 15 / 8; object-fit: cover; }
-.fatos { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--linha); padding-top: 20px; }
+.fatos { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--linha); padding-top: 20px; }
 .fatos li { color: var(--suave); font-size: 15px; }
 .fatos strong { display: block; color: var(--texto); font: 600 20px/1.2 Oswald, sans-serif; text-transform: uppercase; }
 
@@ -313,3 +313,6 @@ p { margin: 0 0 14px; color: var(--suave); }
 .escada li.nosso .escada-barra { background: var(--ciano); border-color: var(--ciano); }
 .escada li.nosso .escada-barra strong { color: var(--sobre-ciano); }
 .escada-conta { margin: 14px 0 0; color: var(--texto); font-size: 15px; }
+.qualifica { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0 0; padding: 14px 16px; border-radius: 10px; background: rgba(34, 211, 211, .08); border: 1px solid rgba(34, 211, 211, .35); color: var(--suave); font-size: 15px; max-width: 34em; }
+.qualifica svg { flex: none; color: var(--ciano); margin-top: 1px; }
+.qualifica strong { display: block; color: var(--texto); font: 600 17px/1.25 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 2px; }
