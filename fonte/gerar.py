@@ -307,7 +307,7 @@ def giro(sufixo: str) -> str:
     <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês.</p>
     <div class="giro-lucros">
       <p class="giro-pergunta">E quanto sobra de lucro no fim do mês?</p>
-      <ul>{"".join(f'<li data-margem="{m}"><span>Com <strong>{m}%</strong> de margem por venda</span><b class="giro-lucro">—</b><small class="giro-retorno"></small></li>' for m in C.GIRO_MARGENS)}</ul>
+      <ul>{"".join(f'<li data-margem="{m}"><span>Com <strong>{m}%</strong> de margem por venda</span><b class="giro-lucro">—</b></li>' for m in C.GIRO_MARGENS)}</ul>
     </div>
     <div class="giro-explica">
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>

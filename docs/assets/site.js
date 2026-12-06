@@ -123,8 +123,6 @@
       for (var m = 0; m < linhas.length; m++) {
         var pct = parseFloat(linhas[m].getAttribute("data-margem")) / 100;
         linhas[m].querySelector(".giro-lucro").textContent = reais(v * lo * pct) + " a " + reais(v * hi * pct);
-        linhas[m].querySelector(".giro-retorno").textContent =
-          "de " + Math.round(lo * pct * 100) + "% a " + Math.round(hi * pct * 100) + "% sobre o seu caixa no mês";
       }
       bCaixa.style.width = (100 / hi) + "%";
       bMes.style.width = "100%";
