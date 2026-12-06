@@ -288,14 +288,17 @@ def quiz(o: dict, form: str) -> str:
 """
 
 
-def giro(sufixo: str) -> str:
+def giro(sufixo: str, com_video: bool = False) -> str:
     """Calculadora: quanto o caixa para produtos gira em vendas por mês (06/12/2026)."""
     lo, hi = C.GIRO_VEZES
     chips = "".join(
         f'<button type="button" data-giro-v="{v}"{" aria-pressed=\"true\"" if v == 2000 else ""}>R$ {v // 1000} mil</button>'
         for v in C.GIRO_OPCOES)
-    return f"""<details class="giro" data-calc-giro data-lo="{lo}" data-hi="{hi}">
+    lado = (f'<aside class="giro-video"><p class="giro-pergunta">Assista: como funciona o giro</p>'
+            f'{video("giro", "como funciona o giro")}</aside>') if com_video else ""
+    return f"""<details class="giro{' com-video' if com_video else ''}" data-calc-giro data-lo="{lo}" data-hi="{hi}">
   <summary><span class="botao contorno">Simular o meu giro e o meu lucro</span><span class="giro-dica">Veja quanto o seu caixa para produtos gira em vendas no mês, quanto sobra de lucro e por que margem de lucro é diferente de giro.</span></summary>
+  <div class="giro-corpo">
   <div class="giro-caixa">
     <p class="giro-pergunta">Quanto você tem de caixa para comprar produtos?</p>
     <div class="giro-chips">{chips}</div>
@@ -319,6 +322,8 @@ def giro(sufixo: str) -> str:
       <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 15% por venda pode render bem mais do que 15% sobre o seu caixa no fim do mês.</p>
     </div>
     <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
+  </div>
+  {lado}
   </div>
 </details>"""
 
@@ -530,7 +535,7 @@ def plataforma(p: dict) -> str:
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
   <ul class="objecoes">{objecoes_html}</ul>
-  {giro("planos")}
+  {giro("planos", com_video=True)}
   <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">

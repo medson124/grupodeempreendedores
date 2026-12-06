@@ -406,3 +406,9 @@ p { margin: 0 0 14px; color: var(--suave); }
 .giro-duas li > b small { display: block; font: 400 12px Inter, sans-serif; color: var(--suave); }
 .giro-duas li:last-child { border-color: var(--ciano); }
 @media (max-width: 480px) { .giro-duas li { grid-template-columns: minmax(0, 1fr); } .giro-duas li > b { text-align: left; } }
+/* Calculadora com o vídeo do giro ao lado (06/12/2026) */
+.giro.com-video .giro-corpo { display: grid; grid-template-columns: minmax(0, 640px) minmax(0, 1fr); gap: 20px; align-items: start; margin-top: 14px; }
+.giro.com-video .giro-caixa { margin-top: 0; }
+.giro-video { position: sticky; top: 84px; }
+.giro-video .video { display: block; }
+@media (max-width: 960px) { .giro.com-video .giro-corpo { grid-template-columns: minmax(0, 1fr); } .giro-video { position: static; } }
