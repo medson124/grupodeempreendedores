@@ -199,6 +199,7 @@ def plataforma(p: dict) -> str:
         ("carteira", "Você recebe com a sua margem", "Assim que o cliente recebe o produto, o valor cai na sua loja com a sua margem de lucro."),
     ]
     chips = "".join(f"<li>{e(m)}</li>" for m in C.MARKETPLACES) + "".join(
+        f'<li>{e(m)} <small>no Premium</small></li>' for m in C.MARKETPLACES_SO_PREMIUM) + "".join(
         f'<li class="breve">{e(m)} <small>em breve</small></li>' for m in C.MARKETPLACES_EM_BREVE)
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)

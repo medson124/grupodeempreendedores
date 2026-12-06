@@ -49,7 +49,8 @@ MARKETPLACES = [
     "Casas Bahia", "AliExpress", "Carrefour", "Leroy Merlin", "KaBuM!", "Dafiti",
     "MadeiraMadeira", "C&A", "Centauro",
 ]
-MARKETPLACES_EM_BREVE = ["Kwai Shop", "Pedido manual"]
+MARKETPLACES_EM_BREVE = ["Kwai Shop"]
+MARKETPLACES_SO_PREMIUM = ["Pedido manual"]  # dono, 06/12/2026: pedido manual é do plano Premium
 
 # --- Caminhos da home -------------------------------------------------------
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),
