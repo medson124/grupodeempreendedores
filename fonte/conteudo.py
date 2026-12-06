@@ -204,6 +204,13 @@ DUVIDAS = [
      "margem dele em cima do produto. Aqui não: os produtos vêm direto da fábrica, sem margem nossa no "
      "preço. Por isso sobra mais lucro na sua venda e você consegue crescer de verdade.",
      "PHnBdxYMpVQ"),
+    ("Como tenho acesso ao catálogo de produtos?",
+     "Por regra interna, o catálogo completo é liberado só para quem entra na plataforma. Assim os "
+     "produtos ficam protegidos e as lojas dos participantes não disputam entre si. Os nichos que "
+     "trabalhamos hoje são: maquiagem; skincare e cuidados com a pele; cuidados com o cabelo (shampoo, "
+     "máscara, tônico); acessórios de cabelo (toucas, escovas, faixas); perucas, lace e mega hair; "
+     "perfumaria e body splash; unhas; bijuterias e acessórios; infantil e brinquedos; casa e "
+     "utilidades; embalagens e etiquetas; e moda e vestuário."),
     ("Preciso de CNPJ?",
      "Para começar, não. Mercado Livre e Shopee aceitam CPF. O TikTok Shop exige CNPJ e a SHEIN "
      "pede histórico de vendas, então esses entram depois."),
