@@ -289,6 +289,14 @@ def plataforma(p: dict) -> str:
         selo = '<span class="tem-video">vídeo</span>' if vid else ""
         return f'<details><summary><span>{e(q)} {selo}</span></summary><p>{e(r)}</p>{extra}</details>'
     duvidas = "".join(duvida(d) for d in C.DUVIDAS)
+    dores_html = "".join(
+        f'<li><h3>{e(d)}</h3><p>{e(r)}</p></li>' for d, r in C.DORES)
+    comparar_html = "".join(
+        f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in C.COMPARAR)
+    time_faz = "".join(f"<li>{e(x)}</li>" for x in C.TIME_FAZ)
+    voce_faz = "".join(f"<li>{e(x)}</li>" for x in C.VOCE_FAZ)
+    objecoes_html = "".join(
+        f'<li><strong>{e(q)}</strong><span>{e(r)}</span></li>' for q, r in C.OBJECOES)
     passos_html = "".join(
         f'<li><span class="passo-icone">{icone(i)}</span><h3>{e(t)}</h3><p>{e(d)}</p></li>' for i, t, d in passos)
     corpo = f"""
@@ -297,16 +305,17 @@ def plataforma(p: dict) -> str:
 <section class="faixa plat-hero">
   <div class="plat-texto">
     <p class="selo">{e(nome)}</p>
-    <h1>Você vende. Nós fazemos o resto.</h1>
-    <p class="lead">A {e(nome)} liga você às maiores fábricas e fornecedores do Brasil. Estoque, embalagem, nota fiscal e envio ficam com a gente, e você vende de onde quiser.</p>
+    <h1>Preço de fábrica. O trabalho é nosso. A vida é sua.</h1>
+    <p class="lead">Venda os produtos mais baratos do Brasil, com <strong>preço de fábrica mesmo vendendo 1 unidade</strong>. Anúncios, estoque, embalagem, nota fiscal e envio: o nosso time faz tudo, enquanto você vive a sua vida.</p>
     <div class="botoes">
       {botao("Ver planos e preços", "#planos", levar_origem=False)}
       {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
     </div>
     <p class="miudo-topo">Entrada por aplicação: preencha o formulário e descubra se você se qualifica.</p>
     <ul class="fatos">
-      <li><strong>Não é curso</strong>Plataforma de conexão direta com as fábricas</li>
-      <li><strong>Preço de fábrica</strong>Parte do maior grupo de compras do Brasil</li>
+      <li><strong>Preço de fábrica</strong>Mesmo comprando 1 unidade</li>
+      <li><strong>Sem estoque parado</strong>Você só paga o produto depois que vende</li>
+      <li><strong>Zero trabalho braçal</strong>Nosso time embala, emite a nota e envia</li>
     </ul>
   </div>
   <img class="plat-capa" src="{img(o['capa'])}" alt="Galpão da {e(nome)}" width="1200" height="640">
@@ -316,6 +325,45 @@ def plataforma(p: dict) -> str:
   <div class="faixa oferta-dentro">
     <p class="oferta-titulo">Fature de <strong>R$ 5 mil a R$ 30 mil</strong> todos os meses com vendas online</p>
     {botao("Quero começar", "#planos", levar_origem=False)}
+  </div>
+</section>
+
+<section class="faixa" id="dores">
+  <h2>Por que vender online sozinho é tão difícil</h2>
+  <p class="lead">Quase todo mundo que tenta trava nos mesmos pontos. A {e(nome)} foi montada para tirar cada um deles do seu caminho.</p>
+  <ul class="dores">{dores_html}</ul>
+</section>
+
+<section class="faixa faixa-clara" id="preco-de-fabrica">
+  <div class="grupo-compra">
+    <div>
+      <p class="selo">A diferença</p>
+      <h2>Sozinho, você compra como varejo. No grupo, você compra como fábrica.</h2>
+      <p class="lead">A fábrica só vende barato para quem compra em grande volume. Sozinho, você não tem esse volume. Aqui, milhares de lojistas compram juntos, direto da fábrica, e por isso <strong>você paga preço de fábrica mesmo vendendo uma única unidade</strong>.</p>
+      <p>A demanda já existe dentro do grupo. Você não precisa comprar lote, não precisa ter estoque e não fica com dinheiro parado: quando sai uma venda, você paga só o custo daquele produto.</p>
+    </div>
+    <div class="tabela-rolar">
+      <table class="comparar">
+        <caption>Sozinho × na {e(nome)}</caption>
+        <thead><tr><th scope="col"></th><th scope="col">Sozinho</th><th scope="col">Na {e(nome)}</th></tr></thead>
+        <tbody>{comparar_html}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" id="sua-vida">
+  <h2>Nosso time trabalha. Você vive a sua vida.</h2>
+  <div class="vida">
+    <div class="vida-time">
+      <h3>O que o nosso time faz por você</h3>
+      <ul class="checks grandes">{time_faz}</ul>
+    </div>
+    <div class="vida-voce">
+      <h3>O que fica com você</h3>
+      <ul class="checks grandes">{voce_faz}</ul>
+      <p>Tudo pelo celular, de onde você estiver.</p>
+    </div>
   </div>
 </section>
 
@@ -350,9 +398,9 @@ def plataforma(p: dict) -> str:
   <div>
     <h2>É para você que</h2>
     <ul class="checks grandes">
-      <li>Quer vender nos marketplaces sem montar estoque</li>
+      <li>Quer os produtos mais baratos do Brasil, com preço de fábrica, sem montar estoque</li>
       <li>Quer comprar barato, direto da fábrica, e lucrar de verdade na revenda</li>
-      <li>Não quer cuidar de embalagem, nota fiscal e envio</li>
+      <li>Não tem tempo para cuidar de anúncio, embalagem, nota fiscal e envio</li>
       <li>Busca resultado em escala, com produtos que já vendem</li>
     </ul>
   </div>
@@ -366,7 +414,9 @@ def plataforma(p: dict) -> str:
   <div class="planos-cabeca">
     <h2>Planos</h2>
     <p class="aviso-vagas">São 200 vagas com desconto. Quando acabarem, o grupo fecha de novo.</p>
+    <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
+  <ul class="objecoes">{objecoes_html}</ul>
   <p class="aplicacao"><strong>A entrada é por aplicação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">

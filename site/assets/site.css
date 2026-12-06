@@ -267,3 +267,34 @@ p { margin: 0 0 14px; color: var(--suave); }
   .marca-topo { font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .botao, .video img { transition: none; } }
+
+/* As dores, o grupo de compra, a vida e as objeções (06/12/2026) */
+.dores { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.dores li { padding: 22px 20px; background: var(--sup); border: 1px solid var(--linha); border-top: 4px solid var(--ciano); border-radius: var(--raio); }
+.dores h3 { font-size: 20px; margin-bottom: 8px; }
+.dores p { margin: 0; font-size: 15px; }
+.grupo-compra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.grupo-compra .lead strong, .plat-texto .lead strong { color: var(--ciano); font-weight: 600; }
+.tabela-rolar { overflow-x: auto; }
+.comparar { width: 100%; border-collapse: collapse; font-size: 15px; }
+.comparar caption { text-align: left; font: 600 20px/1.2 Oswald, sans-serif; text-transform: uppercase; margin-bottom: 12px; color: var(--texto); }
+.comparar th, .comparar td { padding: 12px 10px; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; }
+.comparar thead th { font: 600 15px/1.2 Oswald, sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--suave); }
+.comparar thead th:last-child { color: var(--ciano); }
+.comparar tbody th { font-weight: 600; color: var(--texto); }
+.comparar td { color: var(--suave); }
+.comparar td:last-child { color: var(--texto); font-weight: 600; background: rgba(34, 211, 211, .08); }
+.vida { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+.vida > div { padding: 28px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--sup); }
+.vida-voce { border-color: var(--ciano) !important; }
+.vida h3 { font-size: 20px; }
+.vida p { margin: 0; }
+.objecoes { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.objecoes li { padding: 16px 18px; background: var(--sup); border-radius: var(--raio); border: 1px solid var(--linha); font-size: 15px; color: var(--suave); }
+.objecoes strong { display: block; color: var(--texto); font: 600 18px/1.2 Oswald, sans-serif; text-transform: uppercase; margin-bottom: 6px; }
+.garantia { margin: 8px 0 0; color: var(--texto); }
+.garantia strong { color: var(--ciano); }
+@media (max-width: 960px) {
+  .grupo-compra, .vida { grid-template-columns: minmax(0, 1fr); }
+  .objecoes { grid-template-columns: minmax(0, 1fr); }
+}

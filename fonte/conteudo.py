@@ -258,3 +258,52 @@ DUVIDAS = [
      "parte, todo mês, a partir de 30 dias. No Intermediário e no Premium a mensalidade já está "
      "embutida no valor do plano, então não há cobrança mensal separada."),
 ]
+
+
+# --- A dor central e as objeções (06/12/2026, dono): "a pessoa ter os produtos
+# mais baratos do Brasil com preço de fábrica e não precisar se preocupar ou
+# perder tempo com nada; nosso time faz tudo enquanto ela pode viver a vida". ---
+
+DORES = [
+    ("Não sabe por onde começar",
+     "O que vender, como anunciar, como enviar? Aqui o caminho já está pronto: produtos separados por nicho e um passo a passo dentro do sistema."),
+    ("Não tem tempo",
+     "Anunciar, embalar, emitir nota e ir ao correio toma o dia inteiro. Aqui o nosso time faz tudo isso por você."),
+    ("Não tem experiência",
+     "Começar do zero é tentativa e erro. Aqui você começa com produtos que já vendem e anúncios feitos com as estratégias de quem vende todos os dias."),
+    ("Paga caro porque não tem volume",
+     "A fábrica só dá preço baixo para quem compra muito. Aqui você entra num grupo que já tem esse volume e paga preço de fábrica, mesmo vendendo 1 unidade."),
+    ("Medo de empatar dinheiro em estoque",
+     "Comprar lote e ficar com mercadoria parada assusta. Aqui você não compra estoque: só paga o custo do produto depois que vendeu."),
+]
+
+COMPARAR = [
+    ("Preço do produto", "Preço de revenda", "Preço de fábrica"),
+    ("Compra mínima", "Lotes grandes da fábrica", "1 unidade, só quando vende"),
+    ("Dinheiro parado em estoque", "Sim", "Não"),
+    ("O que vender", "Tentativa e erro", "Produtos validados por nicho"),
+    ("Anúncios", "Horas por dia", "Sobem sozinhos, todos os dias"),
+    ("Embalagem, nota e envio", "Por sua conta", "Com o nosso galpão"),
+    ("Seu tempo", "O dia inteiro", "Acompanhar as vendas pelo celular"),
+]
+
+TIME_FAZ = [
+    "Sobe os anúncios todos os dias, com título, fotos e descrição",
+    "Guarda o estoque no nosso galpão",
+    "Embala cada pedido",
+    "Emite a nota fiscal",
+    "Envia direto para o seu cliente",
+    "Atende você por dentro do sistema, com WhatsApp",
+]
+
+VOCE_FAZ = [
+    "Escolher os produtos e a sua margem de lucro",
+    "Pagar o custo de fábrica quando sair uma venda",
+    "Receber o lucro na sua loja",
+]
+
+OBJECOES = [
+    ("É seguro?", "Galpão próprio, empresa com CNPJ e vídeos do dia a dia. Se quiser, agende uma chamada de vídeo com o nosso time antes de entrar."),
+    ("Quanto preciso ter?", "O valor do plano e cerca de R$ 2 mil de capital de giro. O marketplace paga em 3 a 10 dias, então o giro roda várias vezes no mês."),
+    ("Não tenho tempo.", "É justamente para isso: o trabalho do dia a dia é do nosso time. Você acompanha pelo celular."),
+]
