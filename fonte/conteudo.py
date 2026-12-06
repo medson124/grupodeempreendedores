@@ -50,7 +50,10 @@ MARKETPLACES = [
     "MadeiraMadeira", "C&A", "Centauro",
 ]
 MARKETPLACES_EM_BREVE = ["Kwai Shop"]
-MARKETPLACES_SO_PREMIUM = ["Pedido manual"]  # dono, 06/12/2026: pedido manual é do plano Premium
+MARKETPLACES_SO_PREMIUM = ["Pedido manual"]
+# Logos oficiais: coloque o arquivo em assets/img/logos/ e o nome aqui (ex.: "Shopee": "shopee.png").
+# Sem logo, o quadrado mostra a inicial.
+LOGOS: dict[str, str] = {}  # dono, 06/12/2026: pedido manual é do plano Premium
 
 # --- Caminhos da home -------------------------------------------------------
 # A ordem aqui é a ordem na página. Para um serviço novo (evento, grupo, mentoria),

@@ -64,7 +64,7 @@ p { margin: 0 0 14px; color: var(--suave); }
 .botao:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
 .botao.contorno { background: transparent; color: var(--texto); }
 .botao.contorno:hover { background: rgba(34, 211, 211, .12); color: var(--texto); }
-.botao.pequeno { min-height: 42px; padding: 8px 18px; font-size: 15px; }
+.botao.pequeno { min-height: 42px; padding: 8px 16px; font-size: 15px; white-space: nowrap; }
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 
 /* topo */
@@ -136,6 +136,16 @@ p { margin: 0 0 14px; color: var(--suave); }
 
 .mk-cabeca { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; }
 .mk-cabeca p { margin: 0; }
+.mk-grade { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.mk-grade li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; aspect-ratio: 1; padding: 14px; text-align: center; background: var(--sup); border: 1px solid var(--linha); border-radius: var(--raio); }
+.mk-logo { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 14px; background: #fff; overflow: hidden; }
+.mk-logo img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+.mk-inicial { font: 700 30px/1 Oswald, sans-serif; color: var(--fundo); }
+.mk-nome { font-weight: 600; font-size: 15px; color: var(--texto); line-height: 1.25; }
+.mk-grade small { margin-top: -6px; font-size: 12px; font-weight: 600; color: var(--ciano); }
+.mk-grade li.breve { border-style: dashed; background: transparent; }
+.mk-grade li.breve .mk-logo { background: var(--linha); }
+.mk-grade li.breve .mk-inicial { color: var(--suave); }
 .chips { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chips li { padding: 10px 16px; border: 1px solid var(--linha); border-radius: 999px; background: var(--sup); color: var(--texto); font-weight: 600; font-size: 15px; white-space: nowrap; }
 .chips li.breve { color: var(--suave); border-style: dashed; background: transparent; }
@@ -185,6 +195,10 @@ p { margin: 0 0 14px; color: var(--suave); }
   .videos-lado { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
+  .mk-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mk-grade li { padding: 8px; gap: 6px; }
+  .mk-logo { width: 48px; height: 48px; border-radius: 12px; }
+  .mk-nome { font-size: 13px; }
   body { font-size: 16px; }
   .home-hero, .plat-hero { grid-template-columns: minmax(0, 1fr); }
   .home-foto { max-width: 460px; }
