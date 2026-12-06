@@ -312,7 +312,7 @@ def plataforma(p: dict) -> str:
       {botao("Ver planos e preços", "#planos", levar_origem=False)}
       {botao("Assistir a apresentação", "#apresentacao", classe="contorno", levar_origem=False)}
     </div>
-    <p class="miudo-topo">Entrada por seleção: preencha o formulário e descubra se o seu perfil é aprovado.</p>
+    <p class="miudo-topo">Entrada por qualificação: preencha o formulário e descubra se o seu perfil se qualifica.</p>
     <ul class="fatos">
       <li><strong>Preço de fábrica</strong>Mesmo comprando 1 unidade</li>
       <li><strong>Sem estoque parado</strong>Você só paga o produto depois que vende</li>
@@ -427,7 +427,7 @@ def plataforma(p: dict) -> str:
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
   <ul class="objecoes">{objecoes_html}</ul>
-  <p class="aplicacao"><strong>A entrada é por seleção.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil foi aprovado para participar.</p>
+  <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">
       <h3>Básico</h3>
