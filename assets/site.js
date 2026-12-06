@@ -117,6 +117,8 @@
       var el = box.querySelector(".giro-lucro"), mm = box.querySelector(".giro-m");
       if (el) el.textContent = reais(atual * lo * pct) + " a " + reais(atual * hi * pct);
       if (mm) mm.textContent = margem + "%";
+      var mg = box.querySelector(".giro-mg");
+      if (mg) mg.textContent = Math.round(lo * pct * 100) + "% a " + Math.round(hi * pct * 100) + "% sobre o caixa";
       var p100 = box.querySelector(".giro-por100");
       if (p100) p100.textContent = "R$ " + margem + " a cada R$ 100 vendidos";
       for (var q = 0; q < margens.length; q++) margens[q].setAttribute("aria-pressed", String(parseFloat(margens[q].getAttribute("data-margem")) === margem));
