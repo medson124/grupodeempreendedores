@@ -162,6 +162,11 @@ REDIRECIONAR = {
 AGENDAR_CHAMADA = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Quero%20agendar%20uma%20chamada%20de%20v%C3%ADdeo"
                    "%20para%20conhecer%20a%20plataforma%20ao%20vivo.")
 
+# --- Qual plano é ideal -------------------------------------------------------
+# Capital de giro recomendado por plano (dono, nov/2026) e lojas por plano.
+GIRO = {"basico": 2000, "intermediario": 5000, "premium": 12000}
+LOJAS = {"basico": 1, "intermediario": 2, "premium": 3}
+
 # --- Dúvidas frequentes ---------------------------------------------------------
 # Tiradas da pesquisa com ~130 leads (set/2026), do roteiro de dúvidas da IA do CRM
 # (out/2026) e das regras que o dono passou. Respostas sem promessa de ganho.
@@ -169,6 +174,11 @@ AGENDAR_CHAMADA = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Quero%20agendar
 #   ("Pergunta?", "Resposta.", "lhZfj2pfwfc")
 # E um botão como 4º item (o 3º pode ficar vazio): ("Pergunta?", "Resposta.", "", ("Texto", "https://..."))
 DUVIDAS = [
+    ("Qual é o plano ideal para mim?",
+     "Depende de três coisas: quanto você pode investir (plano + capital de giro), quanto tempo tem "
+     "por dia para a loja e em quantos marketplaces quer vender. Responda as 3 perguntas do "
+     "\"Descubra o seu plano\" e veja a indicação na hora.",
+     "", ("Descobrir o meu plano", "#qual-plano")),
     ("Nunca vendi pela internet. Consigo?",
      "Consegue. A maioria de quem entra está começando do zero e o modelo foi feito para isso: "
      "você não procura fornecedor, não compra estoque e não embala. Os produtos já estão no nosso "

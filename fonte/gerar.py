@@ -193,6 +193,55 @@ def home(h: dict) -> str:
 
 # --- Plataforma Pró ------------------------------------------------------------
 
+def reais(texto: str) -> int:
+    """'1.497,00' -> 1497"""
+    return int(texto.split(",")[0].replace(".", ""))
+
+
+def fmt(valor: int) -> str:
+    return f"R$ {valor:,.0f}".replace(",", ".")
+
+
+def quiz(o: dict, form: str) -> str:
+    total = {k: reais(o[k]) + C.GIRO[k] for k in ("basico", "intermediario", "premium")}
+    nomes = {"basico": "Básico", "intermediario": "Intermediário", "premium": "Premium"}
+    planos = "".join(
+        f'<template data-plano-info="{k}" data-nome="{nomes[k]}" data-total="{fmt(total[k])}" '
+        f'data-preco="R$ {o[k]}" data-giro="{fmt(C.GIRO[k])}" data-lojas="{C.LOJAS[k]}"></template>'
+        for k in total)
+    return f"""
+<section class="faixa faixa-clara" id="qual-plano">
+  <div class="quiz-cabeca">
+    <h2>Descubra o seu plano</h2>
+    <p>Três perguntas rápidas. A indicação leva em conta o quanto você pode investir, o seu tempo e quantas lojas quer ter.</p>
+  </div>
+  <form class="quiz" data-form="{e(form)}">
+    {planos}
+    <fieldset>
+      <legend><span>1</span> Quanto você pode investir no total, contando o plano e o capital de giro para os primeiros pedidos?</legend>
+      <label><input type="radio" name="dinheiro" value="basico" required> Até {fmt(total['intermediario'] - 1)}</label>
+      <label><input type="radio" name="dinheiro" value="intermediario"> De {fmt(total['intermediario'])} a {fmt(total['premium'] - 1)}</label>
+      <label><input type="radio" name="dinheiro" value="premium"> {fmt(total['premium'])} ou mais</label>
+    </fieldset>
+    <fieldset>
+      <legend><span>2</span> Quanto tempo por dia você tem para cuidar da loja?</legend>
+      <label><input type="radio" name="tempo" value="premium" required> Quase nenhum: quero que o time faça tudo por mim</label>
+      <label><input type="radio" name="tempo" value="intermediario"> Umas 2 horas por dia</label>
+      <label><input type="radio" name="tempo" value="basico"> Tenho tempo e gosto de colocar a mão na massa</label>
+    </fieldset>
+    <fieldset>
+      <legend><span>3</span> Em quantos marketplaces você quer vender?</legend>
+      <label><input type="radio" name="lojas" value="basico" required> Em 1, para começar (Shopee ou Mercado Livre)</label>
+      <label><input type="radio" name="lojas" value="intermediario"> Em 2</label>
+      <label><input type="radio" name="lojas" value="premium"> Em 3 ou mais, com Full e pedido manual</label>
+    </fieldset>
+    <button type="submit" class="botao">Ver o meu plano</button>
+    <div class="quiz-resultado" role="status" aria-live="polite" hidden></div>
+  </form>
+</section>
+"""
+
+
 def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
     form = C.CRM_FORM + p["form"]
@@ -231,7 +280,7 @@ def plataforma(p: dict) -> str:
         acao = resto[1] if len(resto) > 1 else None
         extra = ""
         if acao:
-            extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=True, levar_origem=False)
+            extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"), levar_origem=False)
         if vid:
             extra += (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
                      f'aria-label="Assistir: {e(q)}" target="_blank" rel="noopener">'
@@ -311,6 +360,8 @@ def plataforma(p: dict) -> str:
     <p>Aqui você encontra produtos com preço de fábrica e oportunidades reais de negócio. O nosso papel é encurtar o caminho entre quem quer empreender e quem realmente fabrica.</p>
   </div>
 </section>
+
+{quiz(o, form)}
 
 <section class="faixa planos-faixa" id="planos">
   <div class="planos-cabeca">

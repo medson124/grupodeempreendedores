@@ -52,6 +52,55 @@
     });
   }
 
+  /* "Descubra o seu plano": o dinheiro é o teto; tempo e lojas dizem o que a pessoa precisa. */
+  var quiz = document.querySelector("form.quiz");
+  if (quiz) {
+    var ORDEM = ["basico", "intermediario", "premium"];
+    var info = function (k) {
+      var t = quiz.querySelector('template[data-plano-info="' + k + '"]');
+      return t ? { nome: t.dataset.nome, total: t.dataset.total, preco: t.dataset.preco, giro: t.dataset.giro, lojas: t.dataset.lojas } : null;
+    };
+    quiz.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var v = function (n) { var r = quiz.querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
+      var dinheiro = ORDEM.indexOf(v("dinheiro")), tempo = ORDEM.indexOf(v("tempo")), lojas = ORDEM.indexOf(v("lojas"));
+      if (dinheiro < 0 || tempo < 0 || lojas < 0) return;
+      var precisa = Math.max(tempo, lojas);
+      var escolhido = Math.min(dinheiro, precisa);
+      var plano = ORDEM[escolhido], i = info(plano);
+      var notas = [];
+      notas.push("Investimento sugerido: " + i.preco + " do plano + cerca de " + i.giro + " de capital de giro (total perto de " + i.total + ").");
+      notas.push(i.lojas === "1" ? "Você vende em 1 marketplace." : "Você vende em até " + i.lojas + " marketplaces.");
+      if (plano === "premium") {
+        notas.push("Nossa equipe cria a loja e um funcionário cuida das suas contas: o plano certo para quem tem pouco tempo.");
+      } else {
+        notas.push("Você cria a sua loja com o passo a passo do sistema e nós subimos os anúncios todos os dias.");
+      }
+      if (precisa > dinheiro) {
+        notas.push("Pelo seu tempo e pelas lojas que quer, o ideal seria o " + info(ORDEM[precisa]).nome + ". Dá para começar no " + i.nome + " e subir de plano quando as vendas crescerem.");
+      }
+      var destino = new URL(quiz.dataset.form, location.href);
+      try {
+        var o = JSON.parse(sessionStorage.getItem("origem") || "{}") || {};
+        Object.keys(o).forEach(function (k) { destino.searchParams.set(k, o[k]); });
+      } catch (e) { /* sem storage */ }
+      destino.searchParams.set("utm_content", plano);
+      var caixa = quiz.querySelector(".quiz-resultado");
+      caixa.innerHTML = "";
+      var h = document.createElement("p"); h.className = "quiz-plano"; h.textContent = "O seu plano: " + i.nome;
+      caixa.appendChild(h);
+      var ul = document.createElement("ul"); ul.className = "checks";
+      notas.forEach(function (n) { var li = document.createElement("li"); li.textContent = n; ul.appendChild(li); });
+      caixa.appendChild(ul);
+      var a = document.createElement("a"); a.className = "botao"; a.href = destino.toString(); a.textContent = "Aplicar para o " + i.nome;
+      caixa.appendChild(a);
+      var ver = document.createElement("a"); ver.className = "botao contorno"; ver.href = "#planos"; ver.textContent = "Comparar os planos";
+      caixa.appendChild(ver);
+      caixa.hidden = false;
+      caixa.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+  }
+
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
