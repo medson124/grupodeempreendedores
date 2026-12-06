@@ -277,7 +277,7 @@ def giro(sufixo: str) -> str:
         f'<button type="button" data-giro-v="{v}"{" aria-pressed=\"true\"" if v == 2000 else ""}>R$ {v // 1000} mil</button>'
         for v in C.GIRO_OPCOES)
     return f"""<details class="giro" data-calc-giro data-lo="{lo}" data-hi="{hi}">
-  <summary class="botao contorno">Quanto o meu caixa gira por mês?</summary>
+  <summary><span class="botao contorno">Simular o meu giro e o meu lucro</span><span class="giro-dica">Veja quanto o seu caixa para produtos gira em vendas no mês, quanto sobra de lucro e por que margem de lucro é diferente de giro.</span></summary>
   <div class="giro-caixa">
     <p class="giro-pergunta">Quanto você tem de caixa para comprar produtos?</p>
     <div class="giro-chips">{chips}</div>

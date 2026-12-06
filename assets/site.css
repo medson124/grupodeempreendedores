@@ -346,7 +346,8 @@ p { margin: 0 0 14px; color: var(--suave); }
 @media (max-width: 960px) { .quem-e { grid-template-columns: minmax(0, 1fr); } }
 /* Calculadora de giro (06/12/2026) */
 .giro { margin: 8px 0 20px; }
-.giro > summary { list-style: none; cursor: pointer; display: inline-flex; }
+.giro > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.giro-dica { flex: 1 1 260px; max-width: 520px; font-size: 14px; color: var(--suave); }
 .giro > summary::-webkit-details-marker { display: none; }
 .giro-caixa { margin-top: 14px; padding: 20px; background: var(--sup); border: 1px solid var(--ciano); border-radius: var(--raio); max-width: 640px; }
 .giro-pergunta { color: var(--texto); font-weight: 600; margin-bottom: 10px; }
