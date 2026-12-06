@@ -349,7 +349,7 @@ def plataforma(p: dict) -> str:
         <li>Análise dos anúncios mais vendidos e otimização automática</li>
         <li>Espaço reservado no galpão (1 palete)</li>
         <li>Cobrança automática dos pedidos com os fornecedores</li>
-        <li>Suporte prioritário no WhatsApp</li>
+        <li><strong>Preferência na fila de suporte</strong>: você é atendido antes, no WhatsApp</li>
       </ul>
       {botao("Quero o Premium", form, plano="premium")}
     </article>
