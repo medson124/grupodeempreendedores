@@ -247,9 +247,11 @@ DUVIDAS = [
      "nota fiscal e anúncios automáticos. Você não paga para aprender a fazer tudo sozinho; paga para "
      "usar uma estrutura que faz o trabalho por você. As videoaulas são curtas e só ensinam a usar o sistema."),
     ("Quanto eu vou ganhar?",
-     "Não existe ganho garantido, e quem promete isso não está sendo sincero. O resultado depende do "
-     "plano, dos produtos, do preço e da sua dedicação. O que oferecemos é uma estrutura pronta, que "
-     "encurta muito o caminho."),
+     "Não existe ganho garantido, e quem promete isso não está sendo sincero. As vendas dependem da "
+     "demanda dos marketplaces: são eles que trazem os clientes e mandam as vendas. A nossa empresa é "
+     "responsável pelo produto, pelo estoque, pela embalagem e pelo envio, e não pela quantidade de "
+     "vendas. O resultado também depende do plano, dos produtos e do preço que você escolher. O que "
+     "oferecemos é uma estrutura pronta, que encurta muito o caminho."),
     ("É seguro? Como sei que não é golpe?",
      "É justo perguntar. Somos uma empresa com galpão próprio em São Paulo e você assina um contrato "
      "de prestação de serviço. Não é pirâmide: você ganha vendendo produtos reais, não indicando pessoas. "

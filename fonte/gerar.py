@@ -313,7 +313,7 @@ def giro(sufixo: str) -> str:
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
       <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 15% por venda pode render bem mais do que 15% sobre o seu caixa no fim do mês.</p>
     </div>
-    <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. O resultado depende das suas vendas e da margem que você escolher. Não é promessa de ganho.</p>
+    <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace paga em média de 3 a 10 dias, e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
   </div>
 </details>"""
 
