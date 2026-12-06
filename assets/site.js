@@ -117,7 +117,7 @@
       var a = document.createElement("strong"); a.textContent = reais(v); t.appendChild(a);
       t.appendChild(document.createTextNode(" de caixa, você gira de "));
       var b = document.createElement("strong"); b.textContent = reais(v * lo) + " a " + reais(v * hi); t.appendChild(b);
-      t.appendChild(document.createTextNode(" em vendas por mês."));
+      t.appendChild(document.createTextNode(" em vendas por mês, a partir do segundo mês."));
       saida.appendChild(t);
       var linhas = box.querySelectorAll("[data-margem]");
       for (var m = 0; m < linhas.length; m++) {
