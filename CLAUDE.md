@@ -3,7 +3,7 @@
 Site estático (HTML + CSS + JS, sem PHP). O conteúdo fica em `fonte/conteudo.py`; as páginas são geradas por `fonte/gerar.py`.
 
 - `python3 fonte/gerar.py` gera `site/` (o que vai para o ar).
-- `python3 fonte/gerar.py --base=/grupodeempreendedores` gera `teste/` (GitHub Pages, para testar antes).
+- `python3 fonte/gerar.py --base=/grupodeempreendedores` gera `docs/` (GitHub Pages, para testar antes).
 - `python3 fonte/gerar.py --previa` gera `previa/` (arquivos soltos, não vai para o Git).
 
 Regras:

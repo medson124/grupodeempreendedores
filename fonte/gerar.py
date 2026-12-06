@@ -18,7 +18,7 @@ PREVIA = "--previa" in sys.argv
 # --base=/grupodeempreendedores quando o site fica numa subpasta (ex.: GitHub Pages de teste).
 BASE = next((a.split("=", 1)[1].rstrip("/") for a in sys.argv if a.startswith("--base=")), "")
 TESTE = bool(BASE)
-SAIDA = RAIZ / ("previa" if PREVIA else "teste" if TESTE else "site")
+SAIDA = RAIZ / ("previa" if PREVIA else "docs" if TESTE else "site")
 e = html.escape
 
 
