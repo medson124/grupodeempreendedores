@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import html
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -625,9 +626,37 @@ def htaccess() -> str:
     linhas = ["# Gerado por fonte/gerar.py", "Options -Indexes", "DirectoryIndex index.html",
               "RewriteEngine On", "RewriteCond %{HTTPS} off",
               "RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]"]
+    linhas.append("ErrorDocument 404 /404.html")
     for velho, novo in C.REDIRECIONAR.items():
         linhas.append(f"RedirectMatch 301 ^/{velho}/?$ /{novo}")
+    # 06/12/2026: o celular escreve "/TikTok" com maiúscula e o servidor diferencia. Qualquer forma
+    # de escrever um endereço conhecido vai para o endereço certo (minúsculo).
+    linhas.append("# Maiúsculas e minúsculas: /TikTok, /Instagram... vão para o endereço certo")
+    for velho, novo in C.REDIRECIONAR.items():
+        linhas.append(f"RewriteRule ^{re.escape(velho)}/?$ /{novo} [NC,R=301,L]")
+    caminhos = [h["caminho"] for h in C.HOMES if h["caminho"]] + [p["caminho"] for p in C.PLATAFORMAS]
+    for c in caminhos:
+        linhas.append(f"RewriteCond %{{REQUEST_URI}} !^/{re.escape(c)}(/.*)?$")
+        linhas.append(f"RewriteRule ^{re.escape(c)}(/.*)?$ /{c}/ [NC,R=301,L]")
     return "\n".join(linhas) + "\n"
+
+
+def pagina_404() -> str:
+    corpo = f"""
+{topo(link(""), "Página inicial")}
+<main>
+<section class="faixa nao-achou">
+  <h1>Essa página não existe</h1>
+  <p class="lead">O endereço pode ter sido digitado errado. Comece pela página inicial ou vá direto para a Plataforma Pró.</p>
+  <div class="botoes">
+    {botao("Ir para a página inicial", link(""), levar_origem=False)}
+    {botao("Conhecer a Plataforma Pró", link("atravessadorproadesao30percentdedesconto"), classe="contorno", levar_origem=False)}
+  </div>
+</section>
+</main>
+{rodape()}"""
+    return pagina("Página não encontrada | Samuel Importador", "Página não encontrada.", corpo,
+                  origem="", imagem_social=social("samuel"))
 
 
 def escrever(caminho: str, conteudo: str) -> None:
@@ -652,6 +681,7 @@ def main() -> None:
         (SAIDA / ".nojekyll").write_text("")
     if not PREVIA and not TESTE:
         (SAIDA / ".htaccess").write_text(htaccess(), encoding="utf-8")
+        (SAIDA / "404.html").write_text(pagina_404(), encoding="utf-8")
     n = len(C.HOMES) + len(C.PLATAFORMAS)
     print(f"{n} páginas em {SAIDA.relative_to(RAIZ)}/")
 

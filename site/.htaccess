@@ -4,6 +4,7 @@ DirectoryIndex index.html
 RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+ErrorDocument 404 /404.html
 RedirectMatch 301 ^/inicio-copy/?$ /
 RedirectMatch 301 ^/inicio-copy1/?$ /
 RedirectMatch 301 ^/inicio-2026/?$ /
@@ -17,3 +18,39 @@ RedirectMatch 301 ^/atravessador-pro-30percent/?$ /plataformaprodesconto30percen
 RedirectMatch 301 ^/atravessadorproadesao30percentdedesconto-copy/?$ /atravessadorproadesao30percentdedesconto
 RedirectMatch 301 ^/atravessadorproadesao30percentdedescyt/?$ /plataforma-pro-youtube-30off
 RedirectMatch 301 ^/copy/?$ /atravessadorproadesao30percentdedesconto
+# Maiúsculas e minúsculas: /TikTok, /Instagram... vão para o endereço certo
+RewriteRule ^inicio\-copy/?$ / [NC,R=301,L]
+RewriteRule ^inicio\-copy1/?$ / [NC,R=301,L]
+RewriteRule ^inicio\-2026/?$ / [NC,R=301,L]
+RewriteRule ^about/?$ / [NC,R=301,L]
+RewriteRule ^page/?$ / [NC,R=301,L]
+RewriteRule ^transforme\-sua\-vida\-e\-negcios\-com\-nosso\-hub\-oficial/?$ / [NC,R=301,L]
+RewriteRule ^outros\-produtos/?$ / [NC,R=301,L]
+RewriteRule ^atravessador\-pro/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^atravessadorpro1/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^atravessador\-pro\-30percent/?$ /plataformaprodesconto30percent [NC,R=301,L]
+RewriteRule ^atravessadorproadesao30percentdedesconto\-copy/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^atravessadorproadesao30percentdedescyt/?$ /plataforma-pro-youtube-30off [NC,R=301,L]
+RewriteRule ^copy/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/instagram(/.*)?$
+RewriteRule ^instagram(/.*)?$ /instagram/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/tiktok(/.*)?$
+RewriteRule ^tiktok(/.*)?$ /tiktok/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/youtube(/.*)?$
+RewriteRule ^youtube(/.*)?$ /youtube/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-instagram(/.*)?$
+RewriteRule ^plataforma\-pro\-instagram(/.*)?$ /plataforma-pro-instagram/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-instagram\-30off(/.*)?$
+RewriteRule ^plataforma\-pro\-instagram\-30off(/.*)?$ /plataforma-pro-instagram-30off/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-tiktok(/.*)?$
+RewriteRule ^plataforma\-pro\-tiktok(/.*)?$ /plataforma-pro-tiktok/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-tiktok\-30off(/.*)?$
+RewriteRule ^plataforma\-pro\-tiktok\-30off(/.*)?$ /plataforma-pro-tiktok-30off/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-youtube(/.*)?$
+RewriteRule ^plataforma\-pro\-youtube(/.*)?$ /plataforma-pro-youtube/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-youtube\-30off(/.*)?$
+RewriteRule ^plataforma\-pro\-youtube\-30off(/.*)?$ /plataforma-pro-youtube-30off/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/atravessadorproadesao30percentdedesconto(/.*)?$
+RewriteRule ^atravessadorproadesao30percentdedesconto(/.*)?$ /atravessadorproadesao30percentdedesconto/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/plataformaprodesconto30percent(/.*)?$
+RewriteRule ^plataformaprodesconto30percent(/.*)?$ /plataformaprodesconto30percent/ [NC,R=301,L]

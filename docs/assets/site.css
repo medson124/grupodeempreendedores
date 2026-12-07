@@ -413,3 +413,4 @@ p { margin: 0 0 14px; color: var(--suave); }
 .giro-video .video { display: block; }
 @media (max-width: 960px) { .giro.com-video .giro-corpo { grid-template-columns: minmax(0, 1fr); } .giro-video { position: static; } }
 #simulador { scroll-margin-top: 90px; }
+.nao-achou { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; }
