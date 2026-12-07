@@ -5,6 +5,7 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ErrorDocument 404 /404.html
+RedirectMatch 301 ^/live/?$ /lancamento
 RedirectMatch 301 ^/inicio-copy/?$ /
 RedirectMatch 301 ^/inicio-copy1/?$ /
 RedirectMatch 301 ^/inicio-2026/?$ /
@@ -19,6 +20,7 @@ RedirectMatch 301 ^/atravessadorproadesao30percentdedesconto-copy/?$ /atravessad
 RedirectMatch 301 ^/atravessadorproadesao30percentdedescyt/?$ /plataforma-pro-youtube-30off
 RedirectMatch 301 ^/copy/?$ /atravessadorproadesao30percentdedesconto
 # Maiúsculas e minúsculas: /TikTok, /Instagram... vão para o endereço certo
+RewriteRule ^live/?$ /lancamento [NC,R=301,L]
 RewriteRule ^inicio\-copy/?$ / [NC,R=301,L]
 RewriteRule ^inicio\-copy1/?$ / [NC,R=301,L]
 RewriteRule ^inicio\-2026/?$ / [NC,R=301,L]
@@ -54,3 +56,5 @@ RewriteCond %{REQUEST_URI} !^/atravessadorproadesao30percentdedesconto(/.*)?$
 RewriteRule ^atravessadorproadesao30percentdedesconto(/.*)?$ /atravessadorproadesao30percentdedesconto/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/plataformaprodesconto30percent(/.*)?$
 RewriteRule ^plataformaprodesconto30percent(/.*)?$ /plataformaprodesconto30percent/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/lancamento(/.*)?$
+RewriteRule ^lancamento(/.*)?$ /lancamento/ [NC,R=301,L]

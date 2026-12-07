@@ -335,7 +335,20 @@ def giro(sufixo: str, com_video: bool = False) -> str:
 
 def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
+    direto = p.get("direto") or {}
     form = C.CRM_FORM + p["form"]
+    destino = {k: direto.get(k) or form for k in ("basico", "intermediario", "premium")}
+    if direto:
+        qualifica_txt = ("<strong>Condição do lançamento: 30% de desconto.</strong> Vagas limitadas: "
+                         "escolha o seu plano e garanta a sua vaga direto no pagamento.")
+        aplicacao_txt = ("<strong>Condição exclusiva do lançamento.</strong> Escolha o plano e vá direto "
+                         "para o pagamento, já com o desconto. Vagas limitadas.")
+    else:
+        qualifica_txt = ("<strong>Vagas limitadas: entrada por qualificação.</strong> Preencha o formulário "
+                         "e descubra na hora se o seu perfil se qualifica.")
+        aplicacao_txt = ("<strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o "
+                         "formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o "
+                         "seu perfil se qualifica para participar.")
     nome = o["marca"].title()
     full = "<li><strong>Full do Mercado Livre e Turbo da Shopee</strong></li>" if o["full_ml"] else ""
     passos = [
@@ -386,7 +399,7 @@ def plataforma(p: dict) -> str:
                      f'<span class="play" aria-hidden="true"></span></a>')
         selo = '<span class="tem-video">vídeo</span>' if vid else ""
         return f'<details><summary><span>{e(q)} {selo}</span></summary><p>{e(r)}</p>{extra}</details>'
-    duvidas = "".join(duvida(d) for d in C.DUVIDAS)
+    duvidas = "".join(duvida(d) for d in C.DUVIDAS if not (direto and d[0] == "Qualquer pessoa pode entrar?"))
     dores_html = "".join(
         f'<li><h3>{e(d)}</h3><p>{e(r)}</p></li>' for d, r in C.DORES)
     comparar_html = "".join(
@@ -406,7 +419,7 @@ def plataforma(p: dict) -> str:
     <h1>Você vende. Nós fazemos o resto.</h1>
     <p class="lead">Venda os produtos mais baratos do Brasil, com <strong>preço de fábrica mesmo vendendo 1 unidade</strong>. Anúncios, estoque, embalagem, nota fiscal e envio: o nosso time faz tudo, enquanto você vive a sua vida.</p>
     <p class="ferramenta">Não é curso. Não é mentoria. <strong>É uma ferramenta que trabalha por você.</strong></p>
-    <p class="qualifica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><strong>Vagas limitadas: entrada por qualificação.</strong> Preencha o formulário e descubra na hora se o seu perfil se qualifica.</span></p>
+    <p class="qualifica"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>{qualifica_txt}</span></p>
     <ul class="fatos">
       <li><strong>Preço de fábrica</strong>Mesmo comprando 1 unidade</li>
       <li><strong>Sem estoque parado</strong>Você só paga o produto depois que vende</li>
@@ -534,16 +547,16 @@ def plataforma(p: dict) -> str:
 <section class="faixa planos-faixa" id="planos">
   <div class="planos-cabeca">
     <h2>Planos</h2>
-    <p class="aviso-vagas">As vagas são limitadas e só para quem se qualifica.</p>
+    <p class="aviso-vagas">{"Condição do lançamento: vagas limitadas." if direto else "As vagas são limitadas e só para quem se qualifica."}</p>
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
-  <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
+  <p class="aplicacao">{aplicacao_txt}</p>
   <div class="planos">
     <article class="plano">
       <h3>Básico</h3>
       <p class="para">Para dar o primeiro passo</p>
       <p class="preco">R$ {o['basico']}</p>
-      <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês a partir de 30 dias</p>
+      <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês{f" (R$ {o['mensal_cupom']}/mês com o cupom de desconto)" if o.get('mensal_cupom') else ""}, só depois que a sua operação bater R$ 1.000 de lucro</p>
       <ul class="checks">
         <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
         <li>Você cria a sua loja e nós subimos os anúncios para você</li>
@@ -551,7 +564,7 @@ def plataforma(p: dict) -> str:
         <li>Títulos, fotos e descrições otimizados</li>
         <li>Suporte por dentro do sistema, com atendimento no WhatsApp</li>
       </ul>
-      {botao("Quero o Básico", form, classe="contorno", plano="basico")}
+      {botao("Quero o Básico", destino["basico"], classe="contorno", plano="basico")}
     </article>
     <article class="plano">
       <h3>Intermediário</h3>
@@ -565,7 +578,7 @@ def plataforma(p: dict) -> str:
         <li>Títulos, fotos e descrições otimizados</li>
         <li><strong>Preferência na fila de suporte</strong>: atendimento por dentro do sistema, no WhatsApp</li>
       </ul>
-      {botao("Quero o Intermediário", form, classe="contorno", plano="intermediario")}
+      {botao("Quero o Intermediário", destino["intermediario"], classe="contorno", plano="intermediario")}
     </article>
     <article class="plano destaque">
       <p class="fita">Mais completo</p>
@@ -587,7 +600,7 @@ def plataforma(p: dict) -> str:
         <li>Cobrança automática dos pedidos com os fornecedores</li>
         <li><strong>Preferência na fila de suporte</strong>: você é atendido antes, por dentro do sistema, no WhatsApp</li>
       </ul>
-      {botao("Quero o Premium", form, plano="premium")}
+      {botao("Quero o Premium", destino["premium"], plano="premium")}
     </article>
   </div>
 </section>
@@ -621,7 +634,8 @@ def plataforma(p: dict) -> str:
     casa = next((h for h in C.HOMES if h["origem"] == p["origem"]), C.HOMES[0])
     return pagina(f"{nome} | Samuel Importador",
                   "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",
-                  corpo, origem=p["origem"], imagem_social=social(o["capa"]), historia=link(casa["caminho"]))
+                  corpo, origem=p["origem"], imagem_social=social(o["capa"]),
+                  historia="" if direto else link(casa["caminho"]))
 
 
 def htaccess() -> str:

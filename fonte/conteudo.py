@@ -37,6 +37,7 @@ REDES = [
 GRUPO = "https://dash.intermediacaologistica.com.br/grupo/entrar-no-grupo.html"
 COMUNIDADE = "https://formulario.intermediacaologistica.com.br/"
 CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
+CHECKOUT = "https://dash.intermediacaologistica.com.br/chekut/c/"
 
 VIDEOS = {"giro": "NsE_nZK0dbM", "apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4kids4ZXkqw"}
 
@@ -107,7 +108,7 @@ OFERTAS = {
     "cheia": {
         "marca": "PLATAFORMA PRÓ",
         "capa": "capa-plataforma",
-        "basico": "1.497,00", "mensal": "97,00",
+        "basico": "1.497,00", "mensal": "197,00", "mensal_cupom": "97,00",
         "intermediario": "3.997,00",
         "premium": "9.997,00",
         "marketplaces_intermediario": "Conta em 2 marketplaces, à sua escolha: Shopee, Mercado Livre, SHEIN ou TikTok Shop",
@@ -143,10 +144,19 @@ PLATAFORMAS = [
      "form": "aplicacao-plataforma-pro-3"},
     {"caminho": "plataformaprodesconto30percent", "oferta": "30off", "origem": "",
      "form": "aplicacao-plataforma-pro-3-30off", "marca": "PLATAFORMA PRÓ"},
+    # 06/12/2026 (dono): página do lançamento para soltar na live. Já com 30% de desconto e SEM
+    # formulário: os botões vão direto para o checkout (os de 30% da empresa). Não passa pela história.
+    {"caminho": "lancamento", "oferta": "30off", "origem": "live", "form": "",
+     "direto": {
+         "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
+         "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
+         "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
+     }},
 ]
 
 # Endereços antigos que deixam de existir: vão para a página nova mais parecida.
 REDIRECIONAR = {
+    "live": "lancamento",
     "inicio-copy": "", "inicio-copy1": "", "inicio-2026": "", "about": "", "page": "",
     "transforme-sua-vida-e-negcios-com-nosso-hub-oficial": "", "outros-produtos": "",
     "atravessador-pro": "atravessadorproadesao30percentdedesconto",
@@ -258,7 +268,8 @@ DUVIDAS = [
     ("E se eu desistir?",
      "Em compra pela internet você tem 7 dias para se arrepender e pedir o dinheiro de volta, como "
      "manda o Código de Defesa do Consumidor. Sobre a mensalidade: no Básico ela é cobrada à "
-     "parte, todo mês, a partir de 30 dias. No Intermediário e no Premium a mensalidade já está "
+     "parte, e só começa depois que a sua operação bater R$ 1.000 de lucro; a primeira vence 30 dias "
+     "depois disso. No Intermediário e no Premium a mensalidade já está "
      "embutida no valor do plano, então não há cobrança mensal separada."),
 ]
 
