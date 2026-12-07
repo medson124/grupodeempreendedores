@@ -417,3 +417,25 @@ p { margin: 0 0 14px; color: var(--suave); }
 @media (max-width: 960px) { .giro.com-video .giro-corpo { grid-template-columns: minmax(0, 1fr); } .giro-video { position: static; } }
 #simulador { scroll-margin-top: 90px; }
 .nao-achou { min-height: 50vh; display: flex; flex-direction: column; justify-content: center; }
+
+/* Celular mais leve (06/12/2026, dono: "muito apertado, parece carregado") — menos caixas,
+   mais espaço entre as partes. */
+@media (max-width: 720px) {
+  .faixa { padding-block: 64px; }
+  h2 { margin-bottom: 20px; }
+  .lead { line-height: 1.65; }
+  /* As dores e o "como funciona" viram lista leve: sem caixa, só um traço azul do lado. */
+  .dores, .passos { gap: 32px; margin-top: 32px; }
+  .dores li, .passos li { background: transparent; border: 0; border-left: 3px solid var(--ciano); border-radius: 0; padding: 2px 0 2px 18px; }
+  .dores h3, .passos h3 { font-size: 19px; margin-bottom: 8px; }
+  .dores p, .passos p { font-size: 15.5px; line-height: 1.65; }
+  .passos li::after { display: none; }
+  .passos .passo-icone { margin-bottom: 8px; }
+  /* Os demais cartões respiram mais. */
+  .vida { gap: 20px; }
+  .vida > div, .objecoes li, .giro-caixa { padding: 22px 20px; }
+  .objecoes { gap: 16px; }
+  .planos { gap: 24px; }
+  .checks li { padding-bottom: 14px; line-height: 1.55; }
+  .duvidas details { padding-block: 6px; }
+}
