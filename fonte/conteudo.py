@@ -130,7 +130,7 @@ PLATAFORMAS = [
     {"caminho": "plataforma-pro-instagram", "oferta": "cheia", "origem": "instagram",
      "form": "aplicacao-plataforma-pro-3-instagram"},
     {"caminho": "plataforma-pro-instagram-30off", "oferta": "30off", "origem": "instagram",
-     "form": "aplicacao-plataforma-pro-3-instagram-30off"},
+     "form": "aplicacao-plataforma-pro-3-instagram-30o"},  # o CRM cortou o nome em 40 letras
     {"caminho": "plataforma-pro-tiktok", "oferta": "cheia", "origem": "tiktok",
      "form": "aplicacao-plataforma-pro-3-tiktok"},
     {"caminho": "plataforma-pro-tiktok-30off", "oferta": "30off", "origem": "tiktok",
