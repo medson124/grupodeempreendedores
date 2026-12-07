@@ -189,6 +189,33 @@ DUVIDAS = [
      "por dia para a loja e em quantos marketplaces quer vender. Responda as 3 perguntas abaixo e "
      "veja a indicação na hora.",
      "", ("__quiz__", "")),
+    # 07/12/2026 (dono): uma dúvida por plano, com o vídeo de benefícios de cada um.
+    ("O que vem no plano Básico?",
+     "É o plano para dar o primeiro passo. Você tem conta em 1 marketplace (Shopee ou Mercado Livre), "
+     "cria a sua loja com o passo a passo do sistema e nós subimos 200 anúncios para você, com título, "
+     "fotos e descrição otimizados. O estoque, a embalagem, a nota fiscal e o envio ficam com os nossos "
+     "galpões, e o suporte é por dentro do sistema, com atendimento no WhatsApp. Além do pagamento único, "
+     "tem a mensalidade, que só começa depois que a sua operação bater R$ 1.000 de lucro. Capital de giro "
+     "recomendado: cerca de R$ 2 mil.",
+     "jFdwBbqHdNo"),
+    ("O que vem no plano Intermediário?",
+     "É o plano para crescer mais rápido, vendendo em mais de um marketplace ao mesmo tempo, à sua escolha "
+     "entre Shopee, Mercado Livre, SHEIN e TikTok Shop. Você cria as lojas com o passo a passo e nós "
+     "subimos 400 anúncios, subindo todos os dias em cada loja. Você tem preferência na fila de suporte, "
+     "e o plano vale por 1 ano, com a mensalidade já embutida no valor (sem cobrança mensal separada). "
+     "Capital de giro recomendado: cerca de R$ 5 mil.",
+     "rgET1oZFf7I"),
+    ("O que vem no plano Premium?",
+     "É o plano para entrar na escala. A nossa equipe cria e configura as suas lojas, e você tem um "
+     "funcionário dedicado dentro da empresa cuidando das suas contas. São 600 anúncios, subindo todos os "
+     "dias em cada loja, com produtos exclusivos, IA avançada nos anúncios, análise dos mais vendidos, "
+     "Full do Mercado Livre, Turbo da Shopee, pedido manual e espaço reservado no galpão (1 palete). Você é "
+     "atendido antes na fila de suporte. Vale por 1 ano, com a mensalidade já embutida. Capital de giro "
+     "recomendado: cerca de R$ 12 mil.",
+     "KDvg0m-Sa7g"),
+    ("Posso começar num plano e mudar depois?",
+     "Pode. Você faz o upgrade a qualquer momento e paga só a diferença entre o plano que tem e o novo. "
+     "Qualquer plano pode ser parcelado em até 12x no cartão."),
     ("Qualquer pessoa pode entrar?",
      "Não. A entrada é por qualificação. Você escolhe o plano e preenche um formulário rápido sobre o seu "
      "momento, o seu tempo e o capital que tem para começar. Se o seu perfil se qualificar, você já segue "
