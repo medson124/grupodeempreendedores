@@ -428,6 +428,16 @@ def plataforma(p: dict) -> str:
   <ul class="dores">{dores_html}</ul>
 </section>
 
+<section class="faixa" id="apresentacao">
+  <div class="um-video">
+    <div>
+      <h2>Veja a plataforma por dentro</h2>
+      <p class="lead">Conheça como funciona a plataforma por dentro: os produtos por nicho, a subida automática dos anúncios e o galpão funcionando.</p>
+    </div>
+    {video("live", "conheça como funciona a plataforma por dentro", auto=True)}
+  </div>
+</section>
+
 <section class="faixa faixa-clara" id="preco-de-fabrica">
   <div class="grupo-compra">
     <div>
@@ -496,16 +506,6 @@ def plataforma(p: dict) -> str:
     <p>Os maiores do Brasil e mais {len(C.MARKETPLACES) - C.MARKETPLACES_NA_FAIXA}. Quantos você usa depende do plano.</p>
   </div>
   {chips}
-</section>
-
-<section class="faixa faixa-clara" id="apresentacao">
-  <div class="um-video">
-    <div>
-      <h2>Veja a plataforma por dentro</h2>
-      <p class="lead">Conheça como funciona a plataforma por dentro: os produtos por nicho, a subida automática dos anúncios e o galpão funcionando.</p>
-    </div>
-    {video("live", "conheça como funciona a plataforma por dentro", auto=True)}
-  </div>
 </section>
 
 <section class="faixa dois para-quem">
