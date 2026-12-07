@@ -157,7 +157,7 @@
       var a = document.createElement("strong"); a.textContent = reais(v); t.appendChild(a);
       t.appendChild(document.createTextNode(" de caixa, você gira de "));
       var b = document.createElement("strong"); b.textContent = reais(v * lo) + " a " + reais(v * hi); t.appendChild(b);
-      t.appendChild(document.createTextNode(" em vendas por mês, a partir do segundo mês."));
+      t.appendChild(document.createTextNode(" em vendas por mês, com a loja já escalada."));
       saida.appendChild(t);
       atual = v;
       lucro();

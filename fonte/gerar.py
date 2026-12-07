@@ -310,7 +310,7 @@ def giro(sufixo: str, com_video: bool = False) -> str:
       <div><span>Seu caixa</span><i class="giro-b-caixa"></i></div>
       <div><span>Giro no mês</span><i class="giro-b-mes"></i></div>
     </div>
-    <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês, a partir do segundo mês.</p>
+    <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês, com a loja já escalada.</p>
     <div class="giro-lucros">
       <p class="giro-pergunta">E quanto sobra de lucro no fim do mês?</p>
       <p class="giro-sub">Escolha a sua margem de lucro por venda:</p>
@@ -326,7 +326,7 @@ def giro(sufixo: str, com_video: bool = False) -> str:
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
       <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 10% por venda pode render bem mais do que 10% sobre o seu caixa no fim do mês.</p>
     </div>
-    <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
+    <p class="miudo">Simulação com a loja já escalada, e não nos primeiros meses. No começo, a loja ainda está aquecendo e vende pouco. Quando a loja é trabalhada do jeito certo, os marketplaces tendem a aumentar as vendas mês a mês, e muitas vezes elas chegam a dobrar de um mês para o outro, até a loja escalar. Quanto tempo isso leva depende de quantas lojas você tem e de quais marketplaces usa, porque cada um funciona de um jeito. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
   </div>
   {lado}
   </div>
