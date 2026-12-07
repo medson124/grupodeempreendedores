@@ -213,9 +213,11 @@ DUVIDAS = [
      "atendido antes na fila de suporte. Vale por 1 ano, com a mensalidade já embutida. Capital de giro "
      "recomendado: cerca de R$ 12 mil.",
      "KDvg0m-Sa7g"),
-    ("Posso começar num plano e mudar depois?",
-     "Pode. Você faz o upgrade a qualquer momento e paga só a diferença entre o plano que tem e o novo. "
-     "Qualquer plano pode ser parcelado em até 12x no cartão."),
+    ("Posso fazer upgrade de plano depois?",
+     "Pode. Primeiro a gente confere se ainda tem vaga no plano que você quer, porque as vagas de cada "
+     "plano são limitadas. Se tiver vaga, você faz o upgrade pagando só a diferença entre o seu plano e o "
+     "novo. É só pedir pelo suporte, por dentro do sistema. Qualquer plano pode ser parcelado em até 12x "
+     "no cartão."),
     ("Qualquer pessoa pode entrar?",
      "Não. A entrada é por qualificação. Você escolhe o plano e preenche um formulário rápido sobre o seu "
      "momento, o seu tempo e o capital que tem para começar. Se o seu perfil se qualificar, você já segue "
