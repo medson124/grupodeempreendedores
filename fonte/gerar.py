@@ -282,7 +282,7 @@ def quiz(o: dict, form: str) -> str:
       <legend><span>3</span> Em quantos marketplaces você quer vender?</legend>
       <label><input type="radio" name="lojas" value="basico" required> Em 1, para começar (Shopee ou Mercado Livre)</label>
       <label><input type="radio" name="lojas" value="intermediario"> Em 2</label>
-      <label><input type="radio" name="lojas" value="premium"> Em 3 ou mais, com Full e pedido manual</label>
+      <label><input type="radio" name="lojas" value="premium"> Em 3 ou 4, com Full e pedido manual</label>
     </fieldset>
     <button type="submit" class="botao">Ver o meu plano</button>
     <div class="quiz-resultado" role="status" aria-live="polite" hidden></div>
@@ -587,7 +587,7 @@ def plataforma(p: dict) -> str:
       <p class="preco">R$ {o['premium']}</p>
       <p class="preco-nota">pagamento anual</p>
       <ul class="checks">
-        <li>Loja criada e configurada pela nossa equipe</li>
+        <li>Até 4 lojas, criadas e configuradas pela nossa equipe</li>
         <li><strong>Um funcionário dedicado dentro da empresa</strong>, que cuida das suas contas por você</li>
         <li>Todos os marketplaces: Shopee, Mercado Livre, SHEIN, Kwai e TikTok Shop</li>
         <li>Pedido manual</li>

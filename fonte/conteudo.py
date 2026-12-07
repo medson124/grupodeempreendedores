@@ -175,7 +175,7 @@ AGENDAR_CHAMADA = CRM_FORM + "agendar-chamada-video"
 # --- Qual plano é ideal -------------------------------------------------------
 # Capital de giro recomendado por plano (dono, nov/2026) e lojas por plano.
 GIRO = {"basico": 2000, "intermediario": 5000, "premium": 12000}
-LOJAS = {"basico": 1, "intermediario": 2, "premium": 3}
+LOJAS = {"basico": 1, "intermediario": 2, "premium": 4}  # dono, 07/12/2026: Premium até 4 lojas
 
 # --- Dúvidas frequentes ---------------------------------------------------------
 # Tiradas da pesquisa com ~130 leads (set/2026), do roteiro de dúvidas da IA do CRM
@@ -206,7 +206,7 @@ DUVIDAS = [
      "Capital de giro recomendado: cerca de R$ 5 mil.",
      "rgET1oZFf7I"),
     ("O que vem no plano Premium?",
-     "É o plano para entrar na escala. A nossa equipe cria e configura as suas lojas, e você tem um "
+     "É o plano para entrar na escala, com até 4 lojas. A nossa equipe cria e configura as suas lojas, e você tem um "
      "funcionário dedicado dentro da empresa cuidando das suas contas. São 600 anúncios, subindo todos os "
      "dias em cada loja, com produtos exclusivos, IA avançada nos anúncios, análise dos mais vendidos, "
      "Full do Mercado Livre, Turbo da Shopee, pedido manual e espaço reservado no galpão (1 palete). Você é "
