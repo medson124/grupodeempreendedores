@@ -95,8 +95,8 @@ CAMINHOS = [
 # origem: o que vai em utm_source quando a pessoa chega sem etiqueta.
 HOMES = [
     {"caminho": "", "origem": "", "plataforma": "atravessadorproadesao30percentdedesconto"},
-    {"caminho": "instagram", "origem": "instagram", "plataforma": "plataforma-pro-instagram"},
-    {"caminho": "tiktok", "origem": "tiktok", "plataforma": "plataforma-pro-tiktok"},
+    {"caminho": "instagram", "origem": "instagram", "plataforma": "plataforma-pro-instagram-30off"},  # dono, 07/12/2026: bio com 30%
+    {"caminho": "tiktok", "origem": "tiktok", "plataforma": "plataforma-pro-tiktok-30off"},  # dono, 07/12/2026: bio com 30%
     {"caminho": "youtube", "origem": "youtube", "plataforma": "plataforma-pro-youtube"},
 ]
 
