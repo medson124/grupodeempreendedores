@@ -522,14 +522,18 @@ def plataforma(p: dict) -> str:
   </div>
 </section>
 
+<section class="faixa" id="investimento">
+  <h2>Antes de escolher o seu plano</h2>
+  <ul class="objecoes">{objecoes_html}</ul>
+  {giro("planos", com_video=True)}
+</section>
+
 <section class="faixa planos-faixa" id="planos">
   <div class="planos-cabeca">
     <h2>Planos</h2>
     <p class="aviso-vagas">São 200 vagas com desconto. Quando acabarem, o grupo fecha de novo.</p>
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
-  <ul class="objecoes">{objecoes_html}</ul>
-  {giro("planos", com_video=True)}
   <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
   <div class="planos">
     <article class="plano">
