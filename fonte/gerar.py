@@ -104,8 +104,8 @@ def icone(nome: str) -> str:
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{PASSOS_ICONE[nome]}</svg>')
 
 
-def topo(destino_botao: str, texto_botao: str, *, externo: bool = False) -> str:
-    b = botao(texto_botao, destino_botao, classe="pequeno", externo=externo, levar_origem=False)
+def topo(destino_botao: str = "", texto_botao: str = "", *, externo: bool = False) -> str:
+    b = botao(texto_botao, destino_botao, classe="pequeno", externo=externo, levar_origem=False) if destino_botao else ""
     return (f'<header class="topo"><a class="marca-topo" href="{link("")}" data-levar-origem>'
             f'Samuel <span>Importador</span></a>{b}</header>')
 
@@ -168,7 +168,7 @@ def home(h: dict) -> str:
                       f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história</span></a>')
     numeros = "".join(f"<li><strong>{e(n)}</strong>{e(t)}</li>" for n, t in C.NUMEROS)
     corpo = f"""
-{topo(C.SUPORTE_CLIENTE, "Suporte", externo=True)}
+{topo()}  
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
