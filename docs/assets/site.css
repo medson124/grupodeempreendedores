@@ -459,3 +459,6 @@ p { margin: 0 0 14px; color: var(--suave); }
   .faixa { padding-block: 52px; }
   .home-hero { padding-top: 24px; gap: 22px; }
 }
+/* Um vídeo só na apresentação (06/12/2026) */
+.um-video { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+@media (max-width: 960px) { .um-video { grid-template-columns: minmax(0, 1fr); } }

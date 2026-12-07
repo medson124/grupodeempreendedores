@@ -497,16 +497,12 @@ def plataforma(p: dict) -> str:
 </section>
 
 <section class="faixa faixa-clara" id="apresentacao">
-  <div class="dois">
+  <div class="um-video">
     <div>
       <h2>Veja a plataforma por dentro</h2>
-      <p>Na apresentação, o Samuel mostra os produtos por nicho, a subida automática dos anúncios e o galpão funcionando. Ao lado, conheça como funciona a plataforma por dentro.</p>
-      {video("apresentacao", "apresentação da plataforma")}
+      <p class="lead">Conheça como funciona a plataforma por dentro: os produtos por nicho, a subida automática dos anúncios e o galpão funcionando.</p>
     </div>
-    <div class="videos-lado">
-      {video("como-funciona", "como funciona")}
-      {video("live", "conheça como funciona a plataforma por dentro")}
-    </div>
+    {video("live", "conheça como funciona a plataforma por dentro")}
   </div>
 </section>
 
