@@ -200,8 +200,44 @@
     var f = a.querySelector("iframe");
     if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
   }
+  /* Só um vídeo com som por vez (07/12/2026, dono): quando a pessoa liga o som de um vídeo,
+     os outros param, voltam para o início e ficam sem som, com o botão "Toque para ouvir" de volta. */
+  var ativo = null, visiveis = [];
+  function botaoSom(a) {
+    if (a.querySelector(".som")) return;
+    var som = document.createElement("button");
+    som.type = "button";
+    som.className = "som";
+    som.textContent = "🔊 Toque para ouvir";
+    som.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      ligarSom(a);
+    });
+    a.appendChild(som);
+  }
+  function pararOutros(a) {
+    var todos = document.querySelectorAll("a.video[data-tocando]");
+    for (var i = 0; i < todos.length; i++) {
+      var b = todos[i];
+      if (b === a) continue;
+      comando(b, "pauseVideo");
+      comando(b, "seekTo", [0, true]);
+      comando(b, "mute");
+      botaoSom(b);
+    }
+  }
+  function ligarSom(a) {
+    ativo = a;
+    pararOutros(a);
+    comando(a, "unMute");
+    comando(a, "setVolume", [100]);
+    comando(a, "seekTo", [0, true]);
+    comando(a, "playVideo");
+    var s = a.querySelector(".som"); if (s) s.remove();
+  }
   function tocarVideo(a, mudo) {
-    if (a.getAttribute("data-tocando")) return;
+    if (!mudo) { ativo = a; pararOutros(a); }
+    if (a.getAttribute("data-tocando")) { if (!mudo) ligarSom(a); return; }
     a.setAttribute("data-tocando", "1");
     var id = a.getAttribute("data-yt");
     var f = document.createElement("iframe");
@@ -214,22 +250,8 @@
     f.addEventListener("load", function () {
       try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id }), "*"); } catch (e) { /* nada */ }
     });
-    if (mudo) {
-      /* Os navegadores só deixam o vídeo começar sozinho sem som: este botão liga o som e volta ao início. */
-      var som = document.createElement("button");
-      som.type = "button";
-      som.className = "som";
-      som.textContent = "🔊 Toque para ouvir";
-      som.addEventListener("click", function (ev) {
-        ev.preventDefault(); ev.stopPropagation();
-        comando(a, "unMute");
-        comando(a, "setVolume", [100]);
-        comando(a, "seekTo", [0, true]);
-        comando(a, "playVideo");
-        som.remove();
-      });
-      a.appendChild(som);
-    }
+    /* Os navegadores só deixam o vídeo começar sozinho sem som: o botão liga o som e volta ao início. */
+    if (mudo) botaoSom(a);
   }
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
@@ -245,8 +267,14 @@
     var obs = new IntersectionObserver(function (itens) {
       itens.forEach(function (it) {
         var a = it.target;
+        visiveis = visiveis.filter(function (x) { return x !== a; });
         if (it.isIntersecting) {
-          if (a.getAttribute("data-tocando")) comando(a, "playVideo"); else tocarVideo(a, true);
+          visiveis.push(a);
+          /* Enquanto um vídeo com som está na tela, os outros não começam sozinhos. */
+          if (ativo && ativo !== a && visiveis.indexOf(ativo) >= 0) return;
+          if (ativo === a) return comando(a, "playVideo");
+          if (a.getAttribute("data-tocando")) { if (!a.querySelector(".som")) return; comando(a, "playVideo"); }
+          else tocarVideo(a, true);
         } else if (a.getAttribute("data-tocando")) {
           comando(a, "pauseVideo");
         }
