@@ -146,7 +146,7 @@ PLATAFORMAS = [
      "form": "aplicacao-plataforma-pro-3-30off", "marca": "PLATAFORMA PRÓ"},
     # 06/12/2026 (dono): página do lançamento para soltar na live. Já com 30% de desconto e SEM
     # formulário: os botões vão direto para o checkout (os de 30% da empresa). Não passa pela história.
-    {"caminho": "lancamento", "oferta": "30off", "origem": "live", "form": "",
+    {"caminho": "lancamento", "oferta": "30off", "origem": "live", "form": "", "mensal_de": "197,00",
      "direto": {
          "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
          "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",

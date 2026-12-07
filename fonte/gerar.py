@@ -334,7 +334,7 @@ def giro(sufixo: str, com_video: bool = False) -> str:
 
 
 def plataforma(p: dict) -> str:
-    o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca")}}
+    o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca", "mensal_de")}}
     direto = p.get("direto") or {}
     form = C.CRM_FORM + p["form"]
     destino = {k: direto.get(k) or form for k in ("basico", "intermediario", "premium")}
@@ -556,7 +556,7 @@ def plataforma(p: dict) -> str:
       <h3>Básico</h3>
       <p class="para">Para dar o primeiro passo</p>
       <p class="preco">R$ {o['basico']}</p>
-      <p class="preco-nota">pagamento único + R$ {o['mensal']}/mês{f" (R$ {o['mensal_cupom']}/mês com o cupom de desconto)" if o.get('mensal_cupom') else ""}, só depois que a sua operação bater R$ 1.000 de lucro</p>
+      <p class="preco-nota">{f"pagamento único + mensalidade de <s>R$ {o['mensal_de']}</s> por <strong>R$ {o['mensal']}/mês</strong>, só depois dos primeiros R$ 1.000 de lucro da sua operação" if o.get('mensal_de') else f"pagamento único + R$ {o['mensal']}/mês" + (f" (R$ {o['mensal_cupom']}/mês com o cupom de desconto)" if o.get('mensal_cupom') else "") + ", só depois que a sua operação bater R$ 1.000 de lucro"}</p>
       <ul class="checks">
         <li>Conta em 1 marketplace (Shopee ou Mercado Livre)</li>
         <li>Você cria a sua loja e nós subimos os anúncios para você</li>
