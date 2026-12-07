@@ -316,7 +316,7 @@ def giro(sufixo: str, com_video: bool = False) -> str:
       <div class="giro-chips giro-margens">{"".join(f'<button type="button" data-margem="{m}" aria-pressed="{str(m == C.GIRO_MARGEM_PADRAO).lower()}">{m}%</button>' for m in C.GIRO_MARGENS)}</div>
       <ul class="giro-duas" role="status" aria-live="polite">
         <li><span><strong>Margem do produto</strong>o que você ganha em cada venda</span><b><span class="giro-m">{C.GIRO_MARGEM_PADRAO}%</span><small class="giro-por100">R$ {C.GIRO_MARGEM_PADRAO} a cada R$ 100 vendidos</small></b></li>
-        <li><span><strong>Margem do giro no mês</strong>a mesma margem repetida a cada volta do dinheiro</span><b><span class="giro-mg">—</span><small><span class="giro-lucro">—</span> de lucro no mês</small></b></li>
+        <li><span><strong>Margem do giro no mês</strong>a mesma margem repetida a cada volta do dinheiro</span><b><span class="giro-lucro">—</span><small>de lucro no mês</small></b></li>
       </ul>
     </div>
     <div class="giro-explica">
@@ -531,7 +531,7 @@ def plataforma(p: dict) -> str:
 <section class="faixa planos-faixa" id="planos">
   <div class="planos-cabeca">
     <h2>Planos</h2>
-    <p class="aviso-vagas">São 200 vagas com desconto. Quando acabarem, o grupo fecha de novo.</p>
+    <p class="aviso-vagas">As vagas são limitadas e só para quem se qualifica.</p>
     <p class="garantia"><strong>7 dias de garantia.</strong> Entrou e não era para você? Você pode desistir em até 7 dias.</p>
   </div>
   <p class="aplicacao"><strong>A entrada é por qualificação.</strong> Escolha o plano e preencha o formulário: a nossa equipe analisa as suas respostas e você descobre na hora se o seu perfil se qualifica para participar.</p>
