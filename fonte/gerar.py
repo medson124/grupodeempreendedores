@@ -320,6 +320,7 @@ def giro(sufixo: str, com_video: bool = False) -> str:
         <li><span><strong>Margem do giro no mês</strong>a mesma margem repetida a cada volta do dinheiro</span><b><span class="giro-lucro">—</span><small>de lucro no mês</small></b></li>
       </ul>
       <p class="giro-sub giro-media">Na média, os sellers da plataforma ganham cerca de 9% por venda, depois das taxas do marketplace, do frete e do custo do produto (antes do imposto e do plano).</p>
+      <p class="aviso-vendas"><strong>Importante: as vendas dependem 100% dos marketplaces.</strong> Quem traz o cliente e faz a venda acontecer são os marketplaces (Shopee, Mercado Livre, TikTok Shop e outros). A nossa empresa realiza apenas os envios e os serviços: produto, estoque, embalagem, nota fiscal e envio. Não garantimos quantidade de vendas nem lucro. Os valores acima são só uma simulação.</p>
     </div>
     <div class="giro-explica">
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
