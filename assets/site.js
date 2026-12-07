@@ -10,6 +10,29 @@
 (function () {
   var CHAVES = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
   var url = new URLSearchParams(location.search);
+
+  /* História primeiro (06/12/2026, dono): quem abre uma página da plataforma sem ter passado pela
+     página inicial da rede vai para ela; lá, "Conhecer a Plataforma Pró" devolve para a página em
+     que a pessoa ia cair (inclusive a de 30% de desconto), com os mesmos utm_*. */
+  var ehHome = !!document.querySelector(".quem-e");
+  try { if (ehHome) sessionStorage.setItem("viu_historia", "1"); } catch (e) { /* sem storage */ }
+  var historia = document.body.getAttribute("data-historia");
+  if (historia) {
+    var viu = "1";
+    try { viu = sessionStorage.getItem("viu_historia"); } catch (e) { viu = "1"; }
+    if (!viu) {
+      var alvo = new URL(historia, location.href);
+      url.forEach(function (v, k) { alvo.searchParams.set(k, v); });
+      alvo.searchParams.set("para", location.pathname);
+      location.replace(alvo.toString());
+      return;
+    }
+  }
+  var para = url.get("para");
+  if (ehHome && para && /^\/[a-z0-9\/.-]+$/.test(para) && para.indexOf("//") < 0 && para.indexOf("..") < 0) {
+    var ir = document.querySelectorAll("a.ir-plataforma");
+    for (var q = 0; q < ir.length; q++) ir[q].setAttribute("href", para);
+  }
   var origem = {};
   var veioNoLink = CHAVES.some(function (k) { return url.get(k); });
   var daPagina = document.body.getAttribute("data-origem") || "";
@@ -21,7 +44,7 @@
   } else {
     try { origem = JSON.parse(sessionStorage.getItem("origem") || "{}") || {}; } catch (e) { origem = {}; }
   }
-  if (!origem.utm_source) origem.utm_source = document.body.getAttribute("data-padrao") || "site";
+  if (!origem.utm_source) origem.utm_source = daPagina || document.body.getAttribute("data-padrao") || "site";
   try { sessionStorage.setItem("origem", JSON.stringify(origem)); } catch (e) { /* sem storage: segue */ }
 
   var botoes = document.querySelectorAll("a[data-levar-origem]");

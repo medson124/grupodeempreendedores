@@ -123,7 +123,7 @@ def rodape() -> str:
             f'</div></footer>')
 
 
-def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_social: str) -> str:
+def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_social: str, historia: str = "") -> str:
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -141,7 +141,7 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{versionado('assets/site.css')}">
 </head>
-<body data-origem="{e(origem)}" data-padrao="site">
+<body data-origem="{e(origem)}" data-padrao="site"{f' data-historia="{e(historia)}"' if historia else ""}>
 {corpo}
 <script src="{versionado('assets/site.js')}"></script>
 </body>
@@ -175,7 +175,7 @@ def home(h: dict) -> str:
     <h1>Empresário aprende vendo empresário trabalhar.</h1>
     <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
     <div class="botoes">
-      {botao("Conhecer a Plataforma Pró", plataforma)}
+      {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
     </div>
   </div>
   <figure class="home-foto">
@@ -226,7 +226,7 @@ def home(h: dict) -> str:
     <h2>Quer vender online com preço de fábrica?</h2>
     <p>Conheça a Plataforma Pró: você vende, e o nosso time faz o resto.</p>
   </div>
-  <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma)}</div>
+  <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}</div>
 </div></section>
 <section class="faixa grupo-aberto">
   <div>
@@ -617,9 +617,12 @@ def plataforma(p: dict) -> str:
 </section>
 </main>
 {rodape()}"""
+    # 06/12/2026 (dono): todo mundo vê a história primeiro. Quem abre a plataforma sem ter passado pela
+    # página inicial da rede é levado para ela (assets/site.js), e o botão devolve para esta página.
+    casa = next((h for h in C.HOMES if h["origem"] == p["origem"]), C.HOMES[0])
     return pagina(f"{nome} | Samuel Importador",
                   "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",
-                  corpo, origem=p["origem"], imagem_social=social(o["capa"]))
+                  corpo, origem=p["origem"], imagem_social=social(o["capa"]), historia=link(casa["caminho"]))
 
 
 def htaccess() -> str:
