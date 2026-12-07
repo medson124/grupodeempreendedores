@@ -328,7 +328,7 @@ FALAR_EQUIPE = ("https://wa.me/5567991990850?text=Ol%C3%A1!%20Vim%20pelo%20site%
 GIRO_VEZES = (3.5, 4.0)
 GIRO_OPCOES = (1000, 2000, 5000, 10000, 20000)
 GIRO_MARGENS = (5, 10, 15, 20)  # dono, 06/12/2026: botões de margem; começa em 15%
-GIRO_MARGEM_PADRAO = 15
+GIRO_MARGEM_PADRAO = 10
 
 # Vídeo com a história do Samuel ao lado do "Quem é o Samuel". Vazio = sem vídeo.
 # 06/12/2026: o dono vai gravar um vídeo narrando a história (pandemia, fábrica, volume).

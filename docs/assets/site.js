@@ -196,18 +196,33 @@
   });
 
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
+  function tocarVideo(a, mudo) {
+    if (a.getAttribute("data-tocando")) return;
+    a.setAttribute("data-tocando", "1");
+    var id = a.getAttribute("data-yt");
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1" + (mudo ? "&mute=1" : "");
+    f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    f.title = a.getAttribute("aria-label") || "Vídeo";
+    a.innerHTML = "";
+    a.appendChild(f);
+    a.removeAttribute("href");
+  }
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
     videos[j].addEventListener("click", function (ev) {
       ev.preventDefault();
-      var id = this.getAttribute("data-yt");
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
-      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      f.title = this.getAttribute("aria-label") || "Vídeo";
-      this.innerHTML = "";
-      this.appendChild(f);
-      this.removeAttribute("href");
+      tocarVideo(this, false);
     });
+  }
+  /* Vídeo de apresentação: começa sozinho (sem som, regra dos navegadores) quando aparece na tela. */
+  var autos = document.querySelectorAll("a.video[data-yt][data-auto]");
+  if (autos.length && "IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (itens) {
+      itens.forEach(function (it) {
+        if (it.isIntersecting) { obs.unobserve(it.target); tocarVideo(it.target, true); }
+      });
+    }, { threshold: 0.6 });
+    for (var k = 0; k < autos.length; k++) obs.observe(autos[k]);
   }
 })();

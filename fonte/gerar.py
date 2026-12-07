@@ -59,9 +59,10 @@ def social(chave: str) -> str:
     return dominio + (u if u.startswith("/") else "/" + u)
 
 
-def video(chave: str, titulo: str) -> str:
+def video(chave: str, titulo: str, auto: bool = False) -> str:
     vid = C.VIDEOS[chave]
-    return (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
+    auto_attr = ' data-auto="1"' if auto else ""
+    return (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}"{auto_attr} '
             f'aria-label="Assistir: {e(titulo)}" target="_blank" rel="noopener">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
             f'<span class="play" aria-hidden="true"></span></a>')
@@ -318,10 +319,11 @@ def giro(sufixo: str, com_video: bool = False) -> str:
         <li><span><strong>Margem do produto</strong>o que você ganha em cada venda</span><b><span class="giro-m">{C.GIRO_MARGEM_PADRAO}%</span><small class="giro-por100">R$ {C.GIRO_MARGEM_PADRAO} a cada R$ 100 vendidos</small></b></li>
         <li><span><strong>Margem do giro no mês</strong>a mesma margem repetida a cada volta do dinheiro</span><b><span class="giro-lucro">—</span><small>de lucro no mês</small></b></li>
       </ul>
+      <p class="giro-sub giro-media">Na média, os sellers da plataforma ganham cerca de 9% por venda, depois das taxas do marketplace, do frete e do custo do produto (antes do imposto e do plano).</p>
     </div>
     <div class="giro-explica">
       <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
-      <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 15% por venda pode render bem mais do que 15% sobre o seu caixa no fim do mês.</p>
+      <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 10% por venda pode render bem mais do que 10% sobre o seu caixa no fim do mês.</p>
     </div>
     <p class="miudo">Simulação a partir do segundo mês: no primeiro, a loja ainda está aquecendo e vende menos. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
   </div>
@@ -502,7 +504,7 @@ def plataforma(p: dict) -> str:
       <h2>Veja a plataforma por dentro</h2>
       <p class="lead">Conheça como funciona a plataforma por dentro: os produtos por nicho, a subida automática dos anúncios e o galpão funcionando.</p>
     </div>
-    {video("live", "conheça como funciona a plataforma por dentro")}
+    {video("live", "conheça como funciona a plataforma por dentro", auto=True)}
   </div>
 </section>
 
