@@ -196,6 +196,10 @@
   });
 
   /* Vídeo do YouTube: só carrega o player quando a pessoa clica (a página abre mais rápido). */
+  function comando(a, func, args) {
+    var f = a.querySelector("iframe");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args || [] }), "*");
+  }
   function tocarVideo(a, mudo) {
     if (a.getAttribute("data-tocando")) return;
     a.setAttribute("data-tocando", "1");
@@ -207,6 +211,25 @@
     a.innerHTML = "";
     a.appendChild(f);
     a.removeAttribute("href");
+    f.addEventListener("load", function () {
+      try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id }), "*"); } catch (e) { /* nada */ }
+    });
+    if (mudo) {
+      /* Os navegadores só deixam o vídeo começar sozinho sem som: este botão liga o som e volta ao início. */
+      var som = document.createElement("button");
+      som.type = "button";
+      som.className = "som";
+      som.textContent = "🔊 Toque para ouvir";
+      som.addEventListener("click", function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        comando(a, "unMute");
+        comando(a, "setVolume", [100]);
+        comando(a, "seekTo", [0, true]);
+        comando(a, "playVideo");
+        som.remove();
+      });
+      a.appendChild(som);
+    }
   }
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
@@ -217,10 +240,7 @@
   }
   /* Todos os vídeos começam sozinhos (sem som, regra dos navegadores) quando aparecem na tela,
      e pausam quando saem dela (só um toca por vez). */
-  function comando(a, func) {
-    var f = a.querySelector("iframe");
-    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "*");
-  }
+
   if (videos.length && "IntersectionObserver" in window) {
     var obs = new IntersectionObserver(function (itens) {
       itens.forEach(function (it) {
