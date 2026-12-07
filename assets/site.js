@@ -201,7 +201,7 @@
     a.setAttribute("data-tocando", "1");
     var id = a.getAttribute("data-yt");
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1" + (mudo ? "&mute=1" : "");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" + (mudo ? "&mute=1" : "");
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.title = a.getAttribute("aria-label") || "Vídeo";
     a.innerHTML = "";
@@ -215,14 +215,23 @@
       tocarVideo(this, false);
     });
   }
-  /* Vídeo de apresentação: começa sozinho (sem som, regra dos navegadores) quando aparece na tela. */
-  var autos = document.querySelectorAll("a.video[data-yt][data-auto]");
-  if (autos.length && "IntersectionObserver" in window) {
+  /* Todos os vídeos começam sozinhos (sem som, regra dos navegadores) quando aparecem na tela,
+     e pausam quando saem dela (só um toca por vez). */
+  function comando(a, func) {
+    var f = a.querySelector("iframe");
+    if (f && f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: [] }), "*");
+  }
+  if (videos.length && "IntersectionObserver" in window) {
     var obs = new IntersectionObserver(function (itens) {
       itens.forEach(function (it) {
-        if (it.isIntersecting) { obs.unobserve(it.target); tocarVideo(it.target, true); }
+        var a = it.target;
+        if (it.isIntersecting) {
+          if (a.getAttribute("data-tocando")) comando(a, "playVideo"); else tocarVideo(a, true);
+        } else if (a.getAttribute("data-tocando")) {
+          comando(a, "pauseVideo");
+        }
       });
     }, { threshold: 0.6 });
-    for (var k = 0; k < autos.length; k++) obs.observe(autos[k]);
+    for (var k = 0; k < videos.length; k++) obs.observe(videos[k]);
   }
 })();
