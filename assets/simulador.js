@@ -103,7 +103,7 @@
   function iniciar(raiz) {
     var st = { tela: "catalogo", calc: 15, prod: 0, canal: "shopee", margem: 15, precoManual: null, versaoTit: 0, versaoDesc: 0, versaoFoto: 0, capa: 0,
       promo: { desconto: false, relampago: false, cupom: false }, vista: "celular", menuAberto: false, publicado: false,
-      saldo: 0, valorPix: 200, extrato: [], pedidos: null, selecionados: {} };
+      saldo: 0, valorPix: 200, varOff: {}, comVar: false, extrato: [], pedidos: null, selecionados: {} };
     var N_PEDIDO = 2600417;
     function novoPedido(i, q, canal) { return { n: "#" + (N_PEDIDO++), i: i, q: q, canal: canal, status: "pagar" }; }
     st.pedidos = [novoPedido(0, 1, "shopee"), novoPedido(2, 2, "ml"), novoPedido(4, 1, "tiktok"), novoPedido(3, 3, "shein")];
@@ -177,7 +177,7 @@
     }
     function telaCatalogo() {
       var h = '<div class="sp-cab"><span class="sp-cab-ic">' + ic("sacola") + '</span><div><h3>Catálogo de produtos</h3><p>Escolha os produtos do galpão e envie para as suas lojas</p></div></div>' +
-        '<div class="sp-abas1"><button type="button" class="on">' + ic("catalogo") + ' Catálogo individual</button><button type="button" data-ir="kits">' + ic("caixa") + ' Kits do Sistema Pro</button><button type="button" data-aba>' + ic("lista") + " Catálogo com variação</button></div>" +
+        abas1("catalogo") +
         '<div class="sp-abas2"><button type="button" class="on">' + ic("catalogo") + " Catálogo de produtos</button><button type=\"button\" data-ir=\"kits\">Catálogo de kits</button>" +
         ["Meus produtos do marketplace", "Sem vínculo", "Preço competitivo ML", "Sincronizar lojas", "Reservar estoque"].map(function (t) { return '<button type="button" data-aba>' + t + "</button>"; }).join("") +
         '<button type="button" class="sp-criar-kit" data-ir="criar">' + ic("mais") + " Criar kit</button></div>" +
@@ -241,9 +241,30 @@
 
     // ---------- Kits: catálogo de kits e "Criar kit" ----------
     var FIM_CATALOGO = '<div class="sp-fim-cat">' + ic("cadeado") + '<p><strong>São mais de 1.400 produtos disponíveis no catálogo.</strong> Catálogo disponível apenas para usuários.</p></div>';
+    function abas1(ativa) {
+      var op = [["catalogo", "catalogo", "Catálogo individual"], ["kits", "caixa", "Kits do Sistema Pro"], ["variacoes", "lista", "Catálogo com variação"]];
+      return '<div class="sp-abas1">' + op.map(function (o) { return '<button type="button" data-ir="' + o[0] + '" class="' + (o[0] === ativa ? "on" : "") + '">' + ic(o[1]) + " " + o[2] + "</button>"; }).join("") + "</div>";
+    }
+    // ---------- Catálogo com variação: um anúncio com todas as variações ----------
+    var VAR_TRAVADAS = V.filter(function (v) { return /sortid|cores|cor |gel|escova de fitagem|scrunchie|lip oil|gloss/i.test(v[1]); }).slice(0, 8);
+    function telaVariacoes() {
+      var comGrade = P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return x.p.grade && x.p.grade.length; });
+      return '<div class="sp-cab"><span class="sp-cab-ic">' + ic("lista") + '</span><div><h3>Catálogo com variação</h3><p>Produtos com variações (cor, sabor, voltagem): um anúncio com todas elas</p></div></div>' + abas1("variacoes") +
+        '<div class="sp-passo-a-passo"><h4>Para que serve</h4><ol><li>Em vez de um anúncio para cada cor ou tamanho, sai <strong>um anúncio só com todas as opções</strong>.</li><li>O cliente escolhe a variação na página do anúncio.</li><li>O sistema liga cada variação ao estoque do galpão e manda a certa no pedido.</li></ol></div>' +
+        '<div class="sp-grade">' + comGrade.map(function (x) {
+          var p = x.p, custo = custoDe(p), venda = precoParaMargem(CANAIS.shopee.regra(p.peso), custo, st.calc);
+          return '<article class="sp-card"><div class="sp-card-foto"><span class="sp-estoque">' + ic("check") + " " + p.grade.length + ' variações</span><img src="' + esc(foto(p.fotos[0])) + '" alt="" loading="lazy"><span class="sp-teste">Teste agora</span></div><div class="sp-card-corpo"><h4>' + esc(p.nome) + "</h4>" +
+            '<div class="sp-var-chips">' + p.grade.map(function (g) { return "<span>" + esc(g[0]) + "</span>"; }).join("") + "</div>" +
+            '<div class="sp-valores"><div><small>Custo</small><strong>' + brl(custo) + '</strong></div><div><small>Venda sugerida</small><strong class="verde">' + (venda ? brl(venda) : "—") + "</strong></div></div>" +
+            '<button type="button" class="sp-btn sp-btn-roxo" data-cadastrar-var="' + x.i + '">' + ic("mais") + " Cadastrar com variações</button></div></article>";
+        }).join("") + VAR_TRAVADAS.map(function (v) {
+          return '<article class="sp-card sp-card-bloq"><div class="sp-card-foto"><span class="sp-estoque">' + ic("check") + ' Várias variações</span><img src="' + esc(foto(v[0])) + '" alt="" loading="lazy"></div><div class="sp-card-corpo"><h4>' + esc(v[1]) + '</h4><div class="sp-valores sp-valores-bloq">' + ic("cadeado") + "<span>Valor de produtos do catálogo disponível apenas para usuários</span></div>" +
+            '<button type="button" class="sp-btn sp-btn-roxo" data-bloq>' + ic("mais") + " Cadastrar com variações</button></div></article>";
+        }).join("") + "</div>" + FIM_CATALOGO;
+    }
     var KITS = V.filter(function (v) { return /^kit/i.test(v[1]); });
     function abasKits(ativa) {
-      return '<div class="sp-abas1"><button type="button" data-ir="catalogo">' + ic("catalogo") + ' Catálogo individual</button><button type="button" class="on">' + ic("caixa") + ' Kits do Sistema Pro</button><button type="button" data-aba>' + ic("lista") + " Catálogo com variação</button></div>";
+      return abas1("kits");
     }
     function telaKits() {
       return '<div class="sp-cab"><span class="sp-cab-ic">' + ic("caixa") + '</span><div><h3>Catálogo de kits</h3><p>Monte kits com os produtos do galpão e aumente suas vendas</p></div><button type="button" class="sp-btn sp-btn-roxo sp-cab-btn" data-ir="criar">' + ic("mais") + " Criar kit</button></div>" + abasKits() +
@@ -340,6 +361,9 @@
         '<div class="sp-lojas">' + ORDEM.map(function (k) { return '<button type="button" data-canal="' + k + '" class="' + (k === st.canal ? "on" : "") + '"><span class="sp-mk-ic" style="background:' + CANAIS[k].fundo + ";color:" + (k === "ml" ? "#2d3277" : "#fff") + '">' + CANAIS[k].letra + "</span>" + CANAIS[k].nome + "</button>"; }).join("") + "</div>" +
         '<label class="sp-rot">Título <small>' + tit.length + "/" + c.limite + '</small></label><div class="sp-linha"><input type="text" readonly value="' + esc(tit) + '" aria-label="Título"><button type="button" class="sp-ia" data-ia="titulo">✦ Otimizar IA</button></div>' +
         '<label class="sp-rot">Descrição</label><textarea readonly rows="5" aria-label="Descrição">' + esc(descricao()) + '</textarea><button type="button" class="sp-ia" data-ia="descricao">✦ Gerar com IA</button>' +
+        (st.comVar && p.grade ? '<label class="sp-rot">Variações do anúncio <small>' + p.grade.length + ' opções num anúncio só</small></label><div class="sp-var-lista">' + p.grade.map(function (g, k) {
+          return '<label class="sp-var"><input type="checkbox" data-var="' + k + '"' + (st.varOff[k] ? "" : " checked") + '><img src="' + esc(foto(g[1])) + '" alt=""><span><strong>' + esc(g[0]) + '</strong><small>Estoque do galpão · mesmo preço</small></span></label>';
+        }).join("") + "</div>" : "") +
         '<p class="sp-versao">Versão ' + (st.versaoTit % 5 + 1) + " de 5 do título · versão " + (st.versaoDesc % 5 + 1) + " de 5 da descrição</p></section>" +
         // Fotos
         '<section class="sp-bloco"><div class="sp-bloco-cab"><div><h4>Fotos que aparecem no anúncio</h4><p>Arraste para mudar a ordem. A primeira foto é a capa.</p></div><span class="sp-qtd">' + fts.length + " fotos no anúncio</span></div>" +
@@ -382,7 +406,7 @@
         (st.promo.relampago ? '<span class="sp-app-relampago">⚡ Oferta relâmpago</span>' : "") + "</div>" +
         '<div class="sp-app-bloco"><div class="sp-app-preco">' + preco + " " + riscado + (st.promo.desconto ? ' <em>-' + PROMO.desconto + "%</em>" : "") + "</div>" +
         '<div class="sp-app-tit">' + esc(tit) + '</div><div class="sp-app-frete">Frete grátis · ' + c.nome + "</div>" +
-        (st.promo.cupom ? '<div class="sp-app-cupom">Cupom de ' + PROMO.cupom + "% OFF</div>" : "") + "</div>" +
+        (st.comVar && p.grade ? '<div class="sp-app-var"><small>Escolha a opção</small><div>' + p.grade.filter(function (_, k) { return !st.varOff[k]; }).map(function (g, k) { return '<span class="' + (k === 0 ? "on" : "") + '">' + esc(g[0]) + "</span>"; }).join("") + "</div></div>" : "") + (st.promo.cupom ? '<div class="sp-app-cupom">Cupom de ' + PROMO.cupom + "% OFF</div>" : "") + "</div>" +
         '<div class="sp-app-bloco sp-app-loja"><span class="sp-app-av"></span><strong>Sua loja</strong><button type="button" tabindex="-1">Ver loja</button></div>' +
         '<div class="sp-app-bloco"><h6>Detalhes do produto</h6><dl><dt>Marca</dt><dd>Genérica</dd><dt>Peso</dt><dd>' + num(p.peso) + " kg</dd><dt>Envio</dt><dd>Do galpão, com nota fiscal</dd></dl></div>" +
         '<div class="sp-app-bloco"><h6>Descrição do produto</h6><p>' + esc(descricao()).replace(/\n/g, "<br>") + "</p></div>" +
@@ -423,7 +447,7 @@
       var yPagina = window.scrollY;
       var foco = document.activeElement && raiz.contains(document.activeElement) ? document.activeElement.getAttribute("data-preco") != null ? "preco" : document.activeElement.getAttribute("data-outro") != null ? "outro" : document.activeElement.getAttribute("data-busca-u") != null ? "busca-u" : null : null;
       raiz.innerHTML = '<div class="sp-moldura">' + lateral() + '<div class="sp-principal">' + topo() + '<div class="sp-conteudo" data-conteudo>' +
-        (st.tela === "catalogo" ? telaCatalogo() : st.tela === "kits" ? telaKits() : st.tela === "criar" ? telaCriarKit() : st.tela === "carteira" ? telaCarteira() : st.tela === "pedidos" ? telaPedidos() : telaPublicar()) + "</div></div>" + janela() + '<div class="sp-toast" hidden role="status"></div></div>';
+        (st.tela === "catalogo" ? telaCatalogo() : st.tela === "kits" ? telaKits() : st.tela === "variacoes" ? telaVariacoes() : st.tela === "criar" ? telaCriarKit() : st.tela === "carteira" ? telaCarteira() : st.tela === "pedidos" ? telaPedidos() : telaPublicar()) + "</div></div>" + janela() + '<div class="sp-toast" hidden role="status"></div></div>';
       if (foco === "preco") { var i = raiz.querySelector("[data-preco]"); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); }
       if (foco === "outro") { var o = raiz.querySelector("[data-outro]"); o.focus({ preventScroll: true }); }
       if (foco === "busca-u") { var bu = raiz.querySelector("[data-busca-u]"); bu.focus({ preventScroll: true }); bu.setSelectionRange(bu.value.length, bu.value.length); }
@@ -465,7 +489,7 @@
         if (d.menu === "catalogo") { st.tela = "catalogo"; st.zerar = true; desenhar(); aviso(INFO_MENU.catalogo); return; }
         desenhar(); aviso((INFO_MENU[d.menu] || "Esta aba abre na sua conta.") + " Neste simulador, teste o Catálogo, os Pedidos e a Carteira."); return;
       }
-      if (d.ir) { st.tela = d.ir; if (d.ir === "criar" && !st.kitItens) { st.kitItens = []; st.kitMargem = 15; st.kitCanal = "shopee"; } st.zerar = true; desenhar(); aviso(d.ir === "kits" ? "Catálogo de kits: aqui ficam os kits prontos do Sistema Pro e os que você montar. Kit vende mais porque aumenta o valor do pedido." : d.ir === "criar" ? "Criar kit: junte produtos do galpão num anúncio só. O sistema soma o custo e calcula o preço." : "Catálogo de produtos: os produtos do galpão, prontos para virar anúncio na sua loja."); return; }
+      if (d.ir) { st.tela = d.ir; if (d.ir === "criar" && !st.kitItens) { st.kitItens = []; st.kitMargem = 15; st.kitCanal = "shopee"; } st.zerar = true; desenhar(); aviso(d.ir === "variacoes" ? "Catálogo com variação: produtos com cor, tamanho ou voltagem viram um anúncio só, com todas as opções." : d.ir === "kits" ? "Catálogo de kits: aqui ficam os kits prontos do Sistema Pro e os que você montar. Kit vende mais porque aumenta o valor do pedido." : d.ir === "criar" ? "Criar kit: junte produtos do galpão num anúncio só. O sistema soma o custo e calcula o preço." : "Catálogo de produtos: os produtos do galpão, prontos para virar anúncio na sua loja."); return; }
       if (d.kitAdd) { var ia = +d.kitAdd, ach = kitItens().filter(function (x) { return x.i === ia; })[0]; if (ach) ach.q++; else st.kitItens.push({ i: ia, q: 1 }); st.kitFoto = false; desenhar(); aviso("Unidade adicionada ao kit. O custo do kit foi somado na hora."); return; }
       if (d.kitMais) { st.kitItens[+d.kitMais].q++; desenhar(); aviso("Uma unidade a mais no kit: o custo, o SKU e o preço foram atualizados."); return; }
       if (d.kitMenos) { var it = st.kitItens[+d.kitMenos]; it.q--; if (it.q <= 0) st.kitItens.splice(+d.kitMenos, 1); st.kitFoto = false; desenhar(); aviso("Uma unidade a menos no kit: o custo, o SKU e o preço foram atualizados."); return; }
@@ -475,7 +499,7 @@
       if (d.kitMargem) { st.kitMargem = +d.kitMargem; desenhar(); aviso("Lucro de " + d.kitMargem + "%: o sistema recalculou o preço de venda do kit, já descontando as taxas."); return; }
       if (d.kitSalvar != null) {
         if (!st.kitNome) st.kitNome = kitNomeIa(0);
-        st.kitProd = kitProduto(); st.prod = "kit"; st.canal = st.kitCanal || "shopee"; st.margem = st.kitMargem; st.precoManual = null;
+        st.kitProd = kitProduto(); st.prod = "kit"; st.comVar = false; st.varOff = {}; st.canal = st.kitCanal || "shopee"; st.margem = st.kitMargem; st.precoManual = null;
         st.versaoTit = 0; st.versaoDesc = 0; st.versaoFoto = 0; st.capa = 0; st.promo = { desconto: false, relampago: false, cupom: false };
         st.tela = "publicar"; st.zerar = true; desenhar(); aviso("Kit salvo. Agora é só publicar."); return;
       }
@@ -495,10 +519,11 @@
       if (d.aba != null || d.cat != null) { aviso("Na sua conta, isto abre de verdade. Aqui, clique em Cadastrar num dos 5 primeiros produtos."); return; }
       if (d.buscar != null) { aviso("Na sua conta, a busca procura em mais de 1.400 produtos do catálogo."); return; }
       if (d.calc) { st.calc = +d.calc; desenhar(); aviso("Calculadora de lucro em " + d.calc + "%: a Venda sugerida de todos os produtos foi recalculada com as taxas do marketplace."); return; }
-      if (d.cadastrar) { st.prod = +d.cadastrar; st.janela = "loja"; desenhar(); aviso("Cadastrar: escolha em qual das suas lojas o anúncio vai ser criado."); return; }
+      if (d.cadastrarVar) { st.prod = +d.cadastrarVar; st.comVarPend = true; st.janela = "loja"; desenhar(); aviso("Cadastrar com variações: escolha a loja. Todas as opções vão num anúncio só."); return; }
+      if (d.cadastrar) { st.prod = +d.cadastrar; st.comVarPend = false; st.janela = "loja"; desenhar(); aviso("Cadastrar: escolha em qual das suas lojas o anúncio vai ser criado."); return; }
       if (d.todos) { st.prod = +d.todos; st.janela = "todos"; desenhar(); aviso("Enviar para todos: o mesmo produto vai para todas as suas lojas de uma vez, cada uma com o seu preço."); return; }
       if (d.escolher) {
-        st.canal = d.escolher; st.janela = null; st.tela = "publicar"; st.margem = st.calc; st.precoManual = null;
+        st.canal = d.escolher; st.janela = null; st.tela = "publicar"; st.comVar = !!st.comVarPend; st.varOff = {}; st.margem = st.calc; st.precoManual = null;
         st.versaoTit = 0; st.versaoDesc = 0; st.versaoFoto = 0; st.capa = 0; st.promo = { desconto: false, relampago: false, cupom: false };
         st.zerar = true; desenhar(); aviso("Publicar produto " + naLoja(st.canal) + ": o sistema já preencheu título, descrição, fotos e preço. Confira e publique."); return;
       }
@@ -520,6 +545,7 @@
     function receberPix() { st.saldo = Math.round((st.saldo + st.valorPix) * 100) / 100; st.ultimoPix = st.valorPix; st.extrato.push(["Pix recebido", st.valorPix]); st.pix = "pago"; if (st.tela === "carteira") desenhar(); aviso("Pagamento recebido: " + brl(st.valorPix) + " na carteira."); }
     raiz.addEventListener("change", function (ev) {
       var t = ev.target;
+      if (t.dataset.var) { st.varOff[t.dataset.var] = !t.checked; desenhar(); aviso(t.checked ? "Variação ligada: ela aparece como opção no anúncio." : "Variação desligada: ela não aparece no anúncio."); return; }
       if (t.dataset.sel) { st.selecionados[t.dataset.sel] = t.checked; desenhar(); aviso(t.checked ? "Pedido selecionado para pagar com o saldo da carteira." : "Pedido tirado da seleção."); return; }
       if (t.dataset.selTodos != null) { st.pedidos.forEach(function (p) { if (p.status === "pagar") st.selecionados[p.n] = t.checked; }); desenhar(); aviso(t.checked ? "Todos os pedidos a pagar foram selecionados." : "Seleção limpa."); return; }
       if (t.dataset.promo) { st.promo[t.dataset.promo] = t.checked; desenhar(); aviso(INFO_PROMO[t.dataset.promo] + (t.checked ? " Ligado: o preço do anúncio subiu para o seu lucro continuar o mesmo." : " Desligado.")); }
