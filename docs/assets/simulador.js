@@ -101,14 +101,44 @@
 
   function iniciar(raiz) {
     var st = { tela: "catalogo", calc: 15, prod: 0, canal: "shopee", margem: 15, precoManual: null, versaoTit: 0, versaoDesc: 0, versaoFoto: 0, capa: 0,
-      promo: { desconto: false, relampago: false, cupom: false }, vista: "celular", menuAberto: false, publicado: false };
+      promo: { desconto: false, relampago: false, cupom: false }, vista: "celular", menuAberto: false, publicado: false,
+      saldo: 0, valorPix: 200, extrato: [], pedidos: null, selecionados: {} };
+    var N_PEDIDO = 2600417;
+    function novoPedido(i, q, canal) { return { n: "#" + (N_PEDIDO++), i: i, q: q, canal: canal, status: "pagar" }; }
+    st.pedidos = [novoPedido(0, 1, "shopee"), novoPedido(2, 2, "ml"), novoPedido(4, 1, "tiktok"), novoPedido(3, 3, "shein")];
+    function valorPedido(pd) { return Math.round(custoDe(P[pd.i]) * pd.q * 100) / 100; }
 
     function aviso(txt) {
       var t = raiz.querySelector(".sp-toast"); if (!t) return;
-      t.textContent = txt; t.hidden = false; t.classList.remove("sp-toast-on"); void t.offsetWidth; t.classList.add("sp-toast-on");
-      clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 3200);
+      t.textContent = "💡 " + txt; t.hidden = false; t.classList.remove("sp-toast-on"); void t.offsetWidth; t.classList.add("sp-toast-on");
+      clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, Math.max(3800, txt.length * 55));
     }
 
+    function menuAtivo() { return st.tela === "carteira" ? "carteira" : st.tela === "pedidos" ? "pedidos" : "catalogo"; }
+    var INFO_MENU = {
+      painel: "Painel: o resumo do dia, com as vendas, os pedidos e os avisos.",
+      clark: "Clark: o assistente de IA do sistema, que responde dúvidas e faz tarefas por você.",
+      pedidos: "Pedidos: as vendas das suas lojas chegam aqui. Você paga o custo e o galpão despacha.",
+      manuais: "Pedidos manuais: para registrar uma venda feita fora do marketplace.",
+      hoje: "Vendidos hoje: os produtos que mais venderam hoje no grupo, para você anunciar também.",
+      carteira: "Carteira: coloque saldo por Pix e pague os pedidos com um clique.",
+      catalogo: "Catálogo de produtos: os produtos do galpão, prontos para virar anúncio na sua loja.",
+      marketing: "Marketing: onde você ativa as promoções, ofertas relâmpago e cupons dos anúncios.",
+      dados: "Dados: os números da sua loja, como faturamento, lucro e produtos que mais vendem.",
+      canal: "Canal Sistema Pro: as novidades e os avisos da equipe.",
+      integracoes: "Minhas integrações: onde você conecta as suas lojas da Shopee, Mercado Livre, TikTok e SHEIN.",
+      atendimento: "Atendimento: as perguntas e mensagens dos clientes das suas lojas, num lugar só.",
+      etiqueta: "Minha etiqueta: o modelo da etiqueta e da declaração que vão no pacote.",
+      videoaulas: "Videoaulas: o passo a passo em vídeo de cada parte do sistema.",
+      chamados: "Chamados: para pedir ajuda à equipe e acompanhar a resposta.",
+      sugestoes: "Sugestões: mande ideias de melhoria para o sistema.",
+      sair: "Sair: encerra o acesso à sua conta."
+    };
+    var INFO_PROMO = {
+      desconto: "Desconto: o preço riscado que aparece no anúncio todo dia.",
+      relampago: "Oferta relâmpago: um desconto a mais por poucas horas, que puxa visitas.",
+      cupom: "Cupom: o cliente aplica no carrinho e ganha um desconto por cima de tudo."
+    };
     // ---------- Partes fixas: menu ao lado e topo ----------
     function lateral() {
       var h = '<aside class="sp-lateral' + (st.menuAberto ? " aberto" : "") + '"><div class="sp-logo"><span class="sp-logo-ic">' + ic("caixa") + '</span>SISTEMA PRO</div>' +
@@ -117,13 +147,13 @@
         if (m[0] === "#") { h += '<div class="sp-grupo">' + m[1] + "</div>"; return; }
         var icone = m[0] === "clark" ? '<span class="sp-clark"></span>' : ic(m[0]);
         var extra = m[0] === "canal" ? '<span class="sp-badge">13</span>' : "";
-        h += '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === "catalogo" ? "ativo" : "") + '">' + icone + "<span>" + m[1] + "</span>" + extra + "</button>";
+        h += '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === menuAtivo() ? "ativo" : "") + '">' + icone + "<span>" + m[1] + "</span>" + extra + "</button>";
       });
       return h + '</nav><button type="button" class="sp-sair" data-menu="sair">' + ic("sair") + "<span>Sair</span></button></aside>";
     }
     function topo() {
       return '<header class="sp-topo"><button type="button" class="sp-hamb" data-hamb aria-label="Abrir o menu">' + ic("menu") + '</button>' +
-        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><span class="sp-saldo">Saldo <strong>R$ 0,00</strong></span>' +
+        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
         '<span class="sp-bandeira">🇧🇷</span><span class="sp-tema">' + ic("sol") + "</span></span></header>";
     }
 
@@ -146,21 +176,131 @@
     }
     function telaCatalogo() {
       var h = '<div class="sp-cab"><span class="sp-cab-ic">' + ic("sacola") + '</span><div><h3>Catálogo de produtos</h3><p>Escolha os produtos do galpão e envie para as suas lojas</p></div></div>' +
-        '<div class="sp-abas1"><button type="button" class="on">' + ic("catalogo") + ' Catálogo individual</button><button type="button" data-aba>' + ic("caixa") + ' Kits do Sistema Pro</button><button type="button" data-aba>' + ic("lista") + " Catálogo com variação</button></div>" +
-        '<div class="sp-abas2"><button type="button" class="on">' + ic("catalogo") + " Catálogo de produtos</button>" +
-        ["Catálogo de kits", "Meus produtos do marketplace", "Sem vínculo", "Preço competitivo ML", "Sincronizar lojas", "Reservar estoque"].map(function (t) { return '<button type="button" data-aba>' + t + "</button>"; }).join("") +
-        '<button type="button" class="sp-criar-kit" data-aba>' + ic("mais") + " Criar kit</button></div>" +
+        '<div class="sp-abas1"><button type="button" class="on">' + ic("catalogo") + ' Catálogo individual</button><button type="button" data-ir="kits">' + ic("caixa") + ' Kits do Sistema Pro</button><button type="button" data-aba>' + ic("lista") + " Catálogo com variação</button></div>" +
+        '<div class="sp-abas2"><button type="button" class="on">' + ic("catalogo") + " Catálogo de produtos</button><button type=\"button\" data-ir=\"kits\">Catálogo de kits</button>" +
+        ["Meus produtos do marketplace", "Sem vínculo", "Preço competitivo ML", "Sincronizar lojas", "Reservar estoque"].map(function (t) { return '<button type="button" data-aba>' + t + "</button>"; }).join("") +
+        '<button type="button" class="sp-criar-kit" data-ir="criar">' + ic("mais") + " Criar kit</button></div>" +
         '<div class="sp-busca"><span>' + ic("busca") + '<input type="search" placeholder="Buscar por nome, SKU, marca ou EAN" data-busca aria-label="Buscar produto"></span><button type="button" class="sp-btn-buscar" data-buscar>Buscar</button><button type="button" class="sp-filtros" data-aba>' + ic("filtro") + " Filtros</button></div>" +
         '<div class="sp-cats">' + CATEGORIAS.map(function (c, k) { return '<button type="button" data-cat class="' + (k ? "" : "on") + '">' + c + "</button>"; }).join("") + "</div>" +
         '<div class="sp-calc"><span>' + ic("calc") + ' Calculadora de lucro</span>' + PCTS.map(function (p) { return '<button type="button" data-calc="' + p + '" class="' + (p === st.calc ? "on" : "") + '">' + p + "%</button>"; }).join("") + "</div>" +
         '<p class="sp-dica">Os 5 primeiros produtos estão liberados para o teste: clique em <strong>Cadastrar</strong>.</p>' +
-        '<div class="sp-grade">' + P.map(cartaoTestavel).join("") + V.map(cartaoBloqueado).join("") + "</div>";
+        '<div class="sp-grade">' + P.map(cartaoTestavel).join("") + V.map(cartaoBloqueado).join("") + "</div>" + FIM_CATALOGO;
+      return h;
+    }
+
+    // ---------- Carteira: colocar saldo por Pix ----------
+    function qrFalso() {
+      // Desenho de QR só ilustrativo (não é cobrança nem código Pix).
+      var n = 25, h = "", sem = 7;
+      function r() { sem = (sem * 9301 + 49297) % 233280; return sem / 233280; }
+      function canto(x, y) { return '<rect x="' + x + '" y="' + y + '" width="7" height="7" fill="#111"/><rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="5" height="5" fill="#fff"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" fill="#111"/>'; }
+      for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) { var noCanto = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9); if (!noCanto && r() > 0.52) h += '<rect x="' + x + '" y="' + y + '" width="1" height="1" fill="#111"/>'; }
+      return '<svg class="sp-qr" viewBox="-2 -2 29 29" role="img" aria-label="QR Code ilustrativo"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/>' + h + canto(0, 0) + canto(n - 7, 0) + canto(0, n - 7) + "</svg>";
+    }
+    function telaCarteira() {
+      var h = '<div class="sp-cab"><span class="sp-cab-ic">' + ic("carteira") + '</span><div><h3>Carteira</h3><p>Coloque saldo por Pix e pague os pedidos com um clique</p></div></div>' +
+        '<div class="sp-cart"><section class="sp-bloco sp-saldo-box"><small>Saldo disponível</small><strong>' + brl(st.saldo) + '</strong><p>O saldo paga o custo dos pedidos. Pagou, o galpão separa e despacha.</p><button type="button" class="sp-btn sp-btn-contorno" data-menu="pedidos">' + ic("pedidos") + " Ir para Pedidos</button></section>" +
+        '<section class="sp-bloco"><h4>Colocar saldo</h4>';
+      if (st.pix === "gerado") {
+        h += '<div class="sp-pix"><div class="sp-pix-qr">' + qrFalso() + '<span class="sp-pix-sim">SIMULAÇÃO</span></div><div><p class="sp-pix-valor">' + brl(st.valorPix) + '</p><p>Escaneie o QR Code no app do seu banco ou use o Pix copia e cola.</p><div class="sp-select sp-mono">Código de exemplo: não é uma cobrança</div><p class="sp-pix-espera"><span class="sp-gira"></span> Aguardando o pagamento…</p><button type="button" class="sp-btn sp-btn-roxo" data-pix-pago>Já paguei (simular)</button><button type="button" class="sp-btn-cinza" data-pix-cancelar>Cancelar</button></div></div>';
+      } else if (st.pix === "pago") {
+        h += '<div class="sp-pix-ok"><span>' + ic("check") + '</span><h4>Pagamento recebido!</h4><p><strong>' + brl(st.ultimoPix) + "</strong> caiu na sua carteira.</p><div class=\"sp-linha-btn\"><button type=\"button\" class=\"sp-btn sp-btn-roxo\" data-menu=\"pedidos\">Pagar meus pedidos</button><button type=\"button\" class=\"sp-btn-cinza\" data-pix-novo>Colocar mais saldo</button></div></div>";
+      } else {
+        h += '<label class="sp-rot">Quanto você quer colocar?</label><div class="sp-pcts sp-valores-pix">' + [50, 100, 200, 500, 1000].map(function (v) { return '<button type="button" data-pix-valor="' + v + '" class="' + (v === st.valorPix ? "on" : "") + '">' + brl(v) + "</button>"; }).join("") +
+          '<label class="sp-outro">outro R$ <input type="number" min="10" max="50000" data-pix-outro value="' + ([50, 100, 200, 500, 1000].indexOf(st.valorPix) < 0 ? st.valorPix : "") + '" aria-label="Outro valor"></label></div>' +
+          '<button type="button" class="sp-btn sp-btn-roxo" data-pix-gerar>Gerar QR Code Pix de ' + brl(st.valorPix) + "</button>";
+      }
+      h += "</section></div>" +
+        '<section class="sp-bloco"><h4>Extrato</h4>' + (st.extrato.length ? '<div class="sp-rolar"><table class="sp-tab sp-extrato"><tbody>' + st.extrato.slice().reverse().map(function (e) { return "<tr><th>" + esc(e[0]) + '</th><td class="' + (e[1] < 0 ? "neg" : "pos") + '">' + (e[1] < 0 ? "− " : "+ ") + brl(Math.abs(e[1])) + "</td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="sp-vazio">Nenhuma movimentação ainda.</p>') + "</section>";
+      return h;
+    }
+
+    // ---------- Pedidos: pagar e despachar ----------
+    var STATUS = { pagar: ["Aguardando pagamento", "amarelo"], pago: ["Pago · separando no galpão", "roxo"], embalado: ["Embalado · nota fiscal emitida", "roxo"], despachado: ["Despachado", "verde"] };
+    function telaPedidos() {
+      var aPagar = st.pedidos.filter(function (p) { return p.status === "pagar"; });
+      var sel = aPagar.filter(function (p) { return st.selecionados[p.n]; }), total = sel.reduce(function (s2, p) { return s2 + valorPedido(p); }, 0);
+      var h = '<div class="sp-cab"><span class="sp-cab-ic">' + ic("pedidos") + '</span><div><h3>Pedidos</h3><p>As vendas das suas lojas chegam aqui. Pague o custo e o galpão despacha.</p></div></div>' +
+        (aPagar.length ? '<div class="sp-aviso-ped"><strong>' + aPagar.length + (aPagar.length > 1 ? " pedidos aguardam" : " pedido aguarda") + " pagamento</strong><span>Selecione e pague com o saldo da carteira.</span></div>" : "") +
+        '<div class="sp-ped-barra"><label class="sp-check"><input type="checkbox" data-sel-todos' + (aPagar.length && sel.length === aPagar.length ? " checked" : "") + '> Selecionar todos a pagar</label><span>Saldo: <strong>' + brl(st.saldo) + "</strong></span>" +
+        '<button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-pagar' + (sel.length ? "" : " disabled") + ">Pagar " + (sel.length ? sel.length + (sel.length > 1 ? " pedidos" : " pedido") + " · " + brl(total) : "pedidos") + "</button></div>" +
+        '<div class="sp-pedidos">' + st.pedidos.slice().reverse().map(function (pd) {
+          var p = P[pd.i], stt = STATUS[pd.status], c = CANAIS[pd.canal];
+          return '<article class="sp-ped"><label class="sp-check">' + (pd.status === "pagar" ? '<input type="checkbox" data-sel="' + pd.n + '"' + (st.selecionados[pd.n] ? " checked" : "") + ' aria-label="Selecionar pedido ' + pd.n + '">' : "") + '</label><img src="' + esc(foto(p.fotos[0])) + '" alt="" loading="lazy"><div class="sp-ped-txt"><strong>' + esc(p.nome) + '</strong><small><span class="sp-mk-ic" style="background:' + c.fundo + ";color:" + (pd.canal === "ml" ? "#2d3277" : "#fff") + '">' + c.letra + "</span> " + c.nome + " · pedido " + pd.n + " · " + pd.q + (pd.q > 1 ? " unidades" : " unidade") + "</small>" +
+            (pd.status === "despachado" ? '<small class="sp-rastreio">🚚 Saiu do galpão · código de rastreio enviado ao comprador</small>' : "") + '</div><div class="sp-ped-dir"><b>' + brl(valorPedido(pd)) + '</b><span class="sp-status ' + stt[1] + '">' + stt[0] + "</span></div></article>";
+        }).join("") + "</div>" +
+        '<p class="sp-dica">Pedidos de exemplo, sem dados de comprador. Na sua conta, as vendas das suas lojas entram aqui sozinhas.</p>';
+      return h;
+    }
+    function despachar(lista) {
+      lista.forEach(function (pd) { pd.status = "pago"; });
+      setTimeout(function () { lista.forEach(function (pd) { pd.status = "embalado"; }); if (st.tela === "pedidos") desenhar(); }, 1600);
+      setTimeout(function () { lista.forEach(function (pd) { pd.status = "despachado"; }); if (st.tela === "pedidos") desenhar(); aviso(lista.length > 1 ? "Pedidos despachados!" : "Pedido despachado!"); }, 3400);
+    }
+
+    // ---------- Kits: catálogo de kits e "Criar kit" ----------
+    var FIM_CATALOGO = '<div class="sp-fim-cat">' + ic("cadeado") + '<p><strong>São mais de 1.400 produtos disponíveis no catálogo.</strong> Catálogo disponível apenas para usuários.</p></div>';
+    var KITS = V.filter(function (v) { return /^kit/i.test(v[1]); });
+    function abasKits(ativa) {
+      return '<div class="sp-abas1"><button type="button" data-ir="catalogo">' + ic("catalogo") + ' Catálogo individual</button><button type="button" class="on">' + ic("caixa") + ' Kits do Sistema Pro</button><button type="button" data-aba>' + ic("lista") + " Catálogo com variação</button></div>";
+    }
+    function telaKits() {
+      return '<div class="sp-cab"><span class="sp-cab-ic">' + ic("caixa") + '</span><div><h3>Catálogo de kits</h3><p>Monte kits com os produtos do galpão e aumente suas vendas</p></div><button type="button" class="sp-btn sp-btn-roxo sp-cab-btn" data-ir="criar">' + ic("mais") + " Criar kit</button></div>" + abasKits() +
+        '<div class="sp-busca"><span>' + ic("busca") + '<input type="search" placeholder="Kit, SKU ou unidade" aria-label="Buscar kit"></span><button type="button" class="sp-btn-buscar" data-buscar>Buscar</button></div>' +
+        '<div class="sp-passo-a-passo"><h4>Como se monta um kit no sistema</h4><ol>' +
+        ["Clique em <strong>Criar kit</strong>", "Escolha as unidades do galpão e a quantidade de cada uma", "O sistema soma o custo e o estoque do kit", "A IA cria o nome, a foto e a descrição", "O sistema calcula o preço de venda com a sua margem", "Salve e publique nas suas lojas"].map(function (t) { return "<li>" + t + "</li>"; }).join("") +
+        '</ol><button type="button" class="sp-btn sp-btn-roxo" data-ir="criar">' + ic("mais") + " Montar um kit agora</button></div>" +
+        '<div class="sp-grade">' + KITS.map(function (v) {
+          return '<article class="sp-card sp-card-bloq"><div class="sp-card-foto"><span class="sp-estoque">' + ic("check") + ' Ativo</span><img src="' + esc(foto(v[0])) + '" alt="" loading="lazy"></div><div class="sp-card-corpo"><h4>' + esc(v[1]) + '</h4><span class="sp-chip-q">Kit do Sistema Pro</span><div class="sp-valores sp-valores-bloq">' + ic("cadeado") + "<span>Valor de produtos do catálogo disponível apenas para usuários</span></div>" +
+            '<button type="button" class="sp-btn sp-btn-roxo" data-bloq>' + ic("mais") + " Cadastrar</button></div></article>";
+        }).join("") + "</div>" + FIM_CATALOGO;
+    }
+    function kitItens() { return st.kitItens || []; }
+    function kitCusto() { return kitItens().reduce(function (s, it) { return s + custoDe(P[it.i]) * it.q; }, 0); }
+    function kitPeso() { return kitItens().reduce(function (s, it) { return s + (P[it.i].peso || 0.3) * it.q; }, 0); }
+    var CURTOS = ["CAPABATERIA", "3POCOMPACTO", "GARRAFA800", "GARRAFALED", "KITCHALEIRA"];
+    var NOMES_CURTOS = ["Capa de Bateria", "Kit 3 Pó Compacto", "Garrafa Térmica 800 ml", "Garrafa Térmica LED", "Kit Chaleira"];
+    function kitSku() { var t = kitItens(); return t.length ? ("KIT-" + t.map(function (it) { return it.q + CURTOS[it.i]; }).join("+")).slice(0, 60) : "KIT-"; }
+    function kitNomeIa(versao) {
+      var t = kitItens(); if (!t.length) return "";
+      var partes = t.map(function (it) { return (it.q > 1 ? it.q + " " : "") + NOMES_CURTOS[it.i]; });
+      var base = "Kit " + partes.join(" + ");
+      return [base, base + " Pronto para Presente", "Kit Completo: " + partes.join(", "), base + " Envio Rápido", "Combo " + partes.join(" e ")][versao % 5];
+    }
+    function kitProduto() {
+      var t = kitItens(), nome = st.kitNome || kitNomeIa(0);
+      return { id: "kit", nome: nome, custo: kitCusto() / FATOR, peso: Math.max(0.3, kitPeso()), fotos: t.map(function (it) { return P[it.i].fotos[0]; }), colagem: t.map(function (it) { return P[it.i].fotos[0]; }),
+        titulos: [0, 1, 2, 3, 4].map(kitNomeIa), pontos: t.map(function (it) { return it.q + "× " + P[it.i].nome; }).concat(["Tudo num só pedido, com uma nota fiscal", "Sai do galpão já montado"]), variacoes: "" };
+    }
+    function telaCriarKit() {
+      var t = kitItens(), busca = (st.buscaU || "").toLowerCase(), c = CANAIS[st.kitCanal || "shopee"];
+      var custo = kitCusto(), venda = t.length ? precoParaMargem(c.regra(Math.max(0.3, kitPeso())), custo, st.kitMargem) : null;
+      var unidades = P.map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return !busca || x.p.nome.toLowerCase().indexOf(busca) >= 0; });
+      var travadas = V.filter(function (v) { return !/^kit/i.test(v[1]) && (!busca || v[1].toLowerCase().indexOf(busca) >= 0); }).slice(0, 12);
+      var h = '<div class="sp-migalha"><button type="button" data-ir="kits">← Catálogo de kits</button></div><div class="sp-pub-topo"><h3>Criar kit</h3><span class="sp-hoje">' + (t.length ? t.length + (t.length > 1 ? " unidades diferentes" : " unidade") : "Composição a definir") + "</span></div>" +
+        '<p class="sp-sub">Escolha as unidades do galpão. O sistema soma o custo, o estoque e calcula o preço.</p><div class="sp-kit">' +
+        '<section class="sp-bloco sp-unidades"><h4>Unidades do galpão</h4><span class="sp-busca-u">' + ic("busca") + '<input type="search" data-busca-u value="' + esc(st.buscaU || "") + '" placeholder="Nome, SKU ou EAN" aria-label="Buscar unidade"></span><div class="sp-unidades-lista">' +
+        unidades.map(function (x) { return '<div class="sp-un"><img src="' + esc(foto(x.p.fotos[0])) + '" alt="" loading="lazy"><span><strong>' + esc(x.p.nome) + "</strong><small>Custo " + brl(custoDe(x.p)) + '</small></span><button type="button" data-kit-add="' + x.i + '" aria-label="Adicionar ao kit">' + ic("mais") + "</button></div>"; }).join("") +
+        travadas.map(function (v) { return '<div class="sp-un sp-un-bloq"><img src="' + esc(foto(v[0])) + '" alt="" loading="lazy"><span><strong>' + esc(v[1]) + "</strong><small>" + ic("cadeado") + ' Só para usuários</small></span><button type="button" data-bloq aria-label="Disponível só para usuários">' + ic("cadeado") + "</button></div>"; }).join("") +
+        (unidades.length + travadas.length ? "" : '<p class="sp-vazio">Nenhuma unidade encontrada.</p>') + "</div></section>" +
+        '<section class="sp-bloco sp-nokit"><h4>No kit</h4>' + (t.length ? '<div class="sp-itens">' + t.map(function (it, k) {
+          var p = P[it.i]; return '<div class="sp-item"><img src="' + esc(foto(p.fotos[0])) + '" alt=""><span><strong>' + esc(p.nome) + "</strong><small>" + brl(custoDe(p)) + ' cada</small></span><span class="sp-qtd-ctl"><button type="button" data-kit-menos="' + k + '" aria-label="Uma a menos">−</button><b>' + it.q + '</b><button type="button" data-kit-mais="' + k + '" aria-label="Uma a mais">+</button></span></div>';
+        }).join("") + "</div>" : '<p class="sp-vazio">Nenhuma unidade no kit. Clique em <strong>+</strong> numa unidade ao lado.</p>') +
+        '<dl class="sp-kit-num"><div><dt>Custo do kit</dt><dd>' + brl(custo) + '</dd></div><div><dt>Estoque do kit</dt><dd>' + (t.length ? "Disponível no galpão" : "—") + "</dd></div></dl>" +
+        '<label class="sp-rot">Foto do kit</label><div class="sp-kit-foto">' + (t.length && st.kitFoto ? ftHtml({ colagem: t.map(function (it) { return P[it.i].fotos[0]; }) }) : '<span class="sp-ft sp-ft-vazia">Foto do kit</span>') +
+        '<span class="sp-linha-btn"><button type="button" class="sp-ia" data-kit-foto' + (t.length ? "" : " disabled") + '>✦ Montar com as fotos</button><button type="button" class="sp-ia" data-aba>Enviar foto</button></span></div>' +
+        '<label class="sp-rot">Nome do kit</label><div class="sp-linha"><input type="text" readonly value="' + esc(st.kitNome || "") + '" placeholder="Kit 10 escovas + 2 toucas" aria-label="Nome do kit"><button type="button" class="sp-ia" data-kit-ia' + (t.length ? "" : " disabled") + '>✦ Gerar com IA</button></div>' +
+        '<label class="sp-rot">Preço para</label><div class="sp-lojas">' + ORDEM.map(function (k) { return '<button type="button" data-kit-canal="' + k + '" class="' + (k === (st.kitCanal || "shopee") ? "on" : "") + '"><span class="sp-mk-ic" style="background:' + CANAIS[k].fundo + ";color:" + (k === "ml" ? "#2d3277" : "#fff") + '">' + CANAIS[k].letra + "</span>" + CANAIS[k].nome + "</button>"; }).join("") + "</div>" +
+        '<label class="sp-rot">Lucro <small>sobre o preço de venda, depois das taxas do marketplace</small></label><div class="sp-pcts">' + PCTS.map(function (q) { return '<button type="button" data-kit-margem="' + q + '" class="' + (q === st.kitMargem ? "on" : "") + '">' + q + "%</button>"; }).join("") + "</div>" +
+        '<div class="sp-dois"><div><label class="sp-rot">SKU do kit</label><div class="sp-select sp-mono">' + esc(kitSku()) + '</div></div><div><label class="sp-rot">Preço de venda</label><div class="sp-select sp-mono sp-forte">' + (venda ? brl(venda) : "0,00") + "</div></div></div>" +
+        '<div class="sp-rodape"><button type="button" class="sp-btn-cinza" data-ir="kits">Voltar sem criar</button><span><button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-kit-salvar' + (t.length ? "" : " disabled") + ">Salvar kit</button></span></div></section></div>";
       return h;
     }
 
     // ---------- Tela 2: Publicar produto ----------
-    function custoAtual() { return custoDe(P[st.prod]); }
-    function regraAtual() { return CANAIS[st.canal].regra(P[st.prod].peso); }
+    function prodAtual() { return st.prod === "kit" ? st.kitProd : P[st.prod]; }
+    function custoAtual() { return custoDe(prodAtual()); }
+    function regraAtual() { return CANAIS[st.canal].regra(prodAtual().peso); }
     var PROMO = { desconto: 20, relampago: 10, cupom: 5 };
     function fatorPromo() { var f = 1; Object.keys(PROMO).forEach(function (k) { if (st.promo[k]) f *= 1 - PROMO[k] / 100; }); return f; }
     function calcular() {
@@ -173,19 +313,23 @@
       Object.keys(PROMO).forEach(function (k) { if (st.promo[k]) { var d = atual * PROMO[k] / 100; linhas.push([k, PROMO[k], d]); atual -= d; } });
       return { anuncio: anuncio, paga: paga, linhas: linhas, c: c, custo: custo };
     }
-    function titulo() { var p = P[st.prod], t = p.titulos[st.versaoTit % p.titulos.length], lim = CANAIS[st.canal].limite; return t.length > lim ? t.slice(0, lim).replace(/\s+\S*$/, "") : t; }
+    function titulo() { var p = prodAtual(), t = p.titulos[st.versaoTit % p.titulos.length], lim = CANAIS[st.canal].limite; return t.length > lim ? t.slice(0, lim).replace(/\s+\S*$/, "") : t; }
     function descricao() {
-      var p = P[st.prod], n = st.versaoDesc % p.pontos.length, pts = p.pontos.slice(n).concat(p.pontos.slice(0, n));
+      var p = prodAtual(), n = st.versaoDesc % p.pontos.length, pts = p.pontos.slice(n).concat(p.pontos.slice(0, n));
       var abre = [p.nome + ": praticidade para o seu dia a dia.", "Mais vendido da categoria, com envio rápido e nota fiscal.", "Qualidade que você sente no primeiro uso.", "Perfeito para presentear.", "Oferta especial enquanto durar o estoque."][st.versaoDesc % 5];
       return abre + "\n\nDESTAQUES\n" + pts.map(function (x) { return "• " + x; }).join("\n") + (p.variacoes ? "\n\nOPÇÕES\n" + p.variacoes : "") + "\n\nCOMO USAR\nPronto para usar. Acompanha o produto na embalagem do galpão.";
     }
+    function ftHtml(f, classe) {
+      if (f.colagem) return '<span class="sp-ft sp-colagem sp-col-' + Math.min(f.colagem.length, 4) + " " + (classe || "") + '">' + f.colagem.slice(0, 4).map(function (id) { return '<img src="' + esc(foto(id)) + '" alt="" loading="lazy">'; }).join("") + "</span>";
+      return '<span class="sp-ft ' + (f.estilo || "") + " " + (classe || "") + '"><img src="' + esc(foto(f.id)) + '" alt="" loading="lazy"></span>';
+    }
     var ESTILOS = ["", "sp-f-fundo", "sp-f-zoom", "sp-f-ambiente", "sp-f-destaque"];
-    function fotosDoAnuncio() { var p = P[st.prod], r = []; for (var k = 0; k < (st.versaoFoto ? 5 : p.fotos.length); k++) r.push({ id: p.fotos[k % p.fotos.length], estilo: st.versaoFoto ? ESTILOS[k] : "" }); return r; }
+    function fotosDoAnuncio() { var p = prodAtual(), r = []; if (p.colagem) r.push({ colagem: p.colagem }); for (var k = 0; k < (st.versaoFoto ? 5 : p.fotos.length); k++) r.push({ id: p.fotos[k % p.fotos.length], estilo: st.versaoFoto ? ESTILOS[k] : "" }); return p.colagem ? r.slice(0, st.versaoFoto ? 5 : r.length) : r; }
     function passos(ativo) {
       return '<ol class="sp-passos">' + ["Informações", "Fotos", "Preço", "Detalhes"].map(function (t, k) { return '<li class="' + (k === ativo ? "on" : "") + '"><span>' + (k + 1) + "</span>" + t + "</li>"; }).join("") + "</ol>";
     }
     function telaPublicar() {
-      var p = P[st.prod], c = CANAIS[st.canal], r = calcular(), tit = titulo(), fts = fotosDoAnuncio();
+      var p = prodAtual(), c = CANAIS[st.canal], r = calcular(), tit = titulo(), fts = fotosDoAnuncio();
       var h = '<div class="sp-migalha"><button type="button" data-voltar>← Produtos</button> / <strong>' + esc(p.nome) + "</strong></div>" +
         '<div class="sp-pub-topo"><h3>Publicar produto <span class="sp-mk" style="background:' + c.cor + '">' + c.nome + '</span></h3><span class="sp-hoje">hoje: 0/10 ' + naLoja(st.canal) + "</span></div>" +
         '<p class="sp-sub">Organize os detalhes e acompanhe a prévia do anúncio.</p>' + passos(0) +
@@ -198,7 +342,7 @@
         '<p class="sp-versao">Versão ' + (st.versaoTit % 5 + 1) + " de 5 do título · versão " + (st.versaoDesc % 5 + 1) + " de 5 da descrição</p></section>" +
         // Fotos
         '<section class="sp-bloco"><div class="sp-bloco-cab"><div><h4>Fotos que aparecem no anúncio</h4><p>Arraste para mudar a ordem. A primeira foto é a capa.</p></div><span class="sp-qtd">' + fts.length + " fotos no anúncio</span></div>" +
-        '<div class="sp-fotos">' + fts.map(function (f, k) { return '<figure class="' + (k === st.capa ? "capa" : "") + '"><span class="sp-ft ' + f.estilo + '"><img src="' + esc(foto(f.id)) + '" alt="" loading="lazy"></span>' + (k === st.capa ? '<b>CAPA</b>' : "") + "<figcaption>" + (f.estilo ? "Criada com IA" : "Foto enviada pela equipe") + "</figcaption>" + (k === st.capa ? "" : '<button type="button" data-capa="' + k + '">✦ Usar como capa</button>') + "</figure>"; }).join("") +
+        '<div class="sp-fotos">' + fts.map(function (f, k) { return '<figure class="' + (k === st.capa ? "capa" : "") + '">' + ftHtml(f) + (k === st.capa ? '<b>CAPA</b>' : "") + "<figcaption>" + (f.colagem ? "Foto do kit (montada)" : f.estilo ? "Criada com IA" : "Foto enviada pela equipe") + "</figcaption>" + (k === st.capa ? "" : '<button type="button" data-capa="' + k + '">✦ Usar como capa</button>') + "</figure>"; }).join("") +
         '<button type="button" class="sp-add" data-aba>' + ic("mais") + "Adicionar fotos</button></div>" +
         '<div class="sp-linha-btn"><button type="button" class="sp-ia" data-ia="melhorar">✦ Melhorar uma foto</button><button type="button" class="sp-ia sp-ia-cheio" data-ia="fotos">✦ Criar 5 fotos com IA</button></div></section>' +
         // Preço
@@ -230,10 +374,10 @@
       return h;
     }
     function previa(r, tit, fts) {
-      var c = CANAIS[st.canal], p = P[st.prod], capa = fts[st.capa] || fts[0];
+      var c = CANAIS[st.canal], p = prodAtual(), capa = fts[st.capa] || fts[0];
       var preco = r ? brl(r.paga) : "—", riscado = r && r.anuncio > r.paga + 0.004 ? '<s>' + brl(r.anuncio) + "</s>" : "";
       var tela = '<div class="sp-app-mk" style="--mk:' + c.cor + '"><div class="sp-app-barra"><span>←</span><span>⤴ 🛒 ⋯</span></div>' +
-        '<div class="sp-app-foto"><span class="sp-ft ' + capa.estilo + '"><img src="' + esc(foto(capa.id)) + '" alt=""></span><span class="sp-app-cont">' + (st.capa + 1) + "/" + fts.length + "</span>" +
+        '<div class="sp-app-foto">' + ftHtml(capa) + '<span class="sp-app-cont">' + (st.capa + 1) + "/" + fts.length + "</span>" +
         (st.promo.relampago ? '<span class="sp-app-relampago">⚡ Oferta relâmpago</span>' : "") + "</div>" +
         '<div class="sp-app-bloco"><div class="sp-app-preco">' + preco + " " + riscado + (st.promo.desconto ? ' <em>-' + PROMO.desconto + "%</em>" : "") + "</div>" +
         '<div class="sp-app-tit">' + esc(tit) + '</div><div class="sp-app-frete">Frete grátis · ' + c.nome + "</div>" +
@@ -257,7 +401,7 @@
         h += '<button type="button" class="sp-x" data-fechar aria-label="Fechar">×</button><h4>Em qual loja cadastrar?</h4><p>Escolha o marketplace conectado.</p>' +
           ORDEM.map(function (k) { return '<button type="button" class="sp-op" data-escolher="' + k + '"><span class="sp-mk-ic" style="background:' + CANAIS[k].fundo + ";color:" + (k === "ml" ? "#2d3277" : "#fff") + '">' + CANAIS[k].letra + "</span>" + CANAIS[k].nome + "<i>→</i></button>"; }).join("");
       } else if (st.janela === "todos") {
-        var p = P[st.prod], custo = custoDe(p);
+        var p = prodAtual(), custo = custoDe(p);
         h += '<button type="button" class="sp-x" data-fechar aria-label="Fechar">×</button><h4>Enviar para todos</h4><p>' + esc(p.nome) + ": o sistema monta o anúncio de cada loja, com o preço certo de cada uma (margem " + st.calc + "%).</p>" +
           '<div class="sp-rolar"><table class="sp-tab"><thead><tr><th>Loja</th><th>Preço</th><th>Você recebe</th><th>Lucro</th></tr></thead><tbody>' +
           ORDEM.map(function (k) { var rg = CANAIS[k].regra(p.peso), pr = precoParaMargem(rg, custo, st.calc), cc = pr ? conta(rg, pr, custo) : null; return "<tr><th>" + CANAIS[k].nome + "</th><td>" + (pr ? brl(pr) : "—") + "</td><td>" + (cc ? brl(cc.recebe) : "—") + "</td><td>" + (cc ? brl(cc.lucro) : "—") + "</td></tr>"; }).join("") +
@@ -272,14 +416,26 @@
 
     // ---------- Desenho ----------
     function desenhar() {
-      var foco = document.activeElement && raiz.contains(document.activeElement) ? document.activeElement.getAttribute("data-preco") != null ? "preco" : document.activeElement.getAttribute("data-outro") != null ? "outro" : null : null;
+      var antes = raiz.querySelector("[data-conteudo]"), rolagem = antes ? antes.scrollTop : 0;
+      var lat = raiz.querySelector(".sp-lateral"), rolLat = lat ? lat.scrollTop : 0;
+      var listaU = raiz.querySelector(".sp-unidades-lista"), rolU = listaU ? listaU.scrollTop : 0;
+      var yPagina = window.scrollY;
+      var foco = document.activeElement && raiz.contains(document.activeElement) ? document.activeElement.getAttribute("data-preco") != null ? "preco" : document.activeElement.getAttribute("data-outro") != null ? "outro" : document.activeElement.getAttribute("data-busca-u") != null ? "busca-u" : null : null;
       raiz.innerHTML = '<div class="sp-moldura">' + lateral() + '<div class="sp-principal">' + topo() + '<div class="sp-conteudo" data-conteudo>' +
-        (st.tela === "catalogo" ? telaCatalogo() : telaPublicar()) + "</div></div>" + janela() + '<div class="sp-toast" hidden role="status"></div></div>';
-      if (foco === "preco") { var i = raiz.querySelector("[data-preco]"); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
-      if (foco === "outro") { var o = raiz.querySelector("[data-outro]"); o.focus(); }
+        (st.tela === "catalogo" ? telaCatalogo() : st.tela === "kits" ? telaKits() : st.tela === "criar" ? telaCriarKit() : st.tela === "carteira" ? telaCarteira() : st.tela === "pedidos" ? telaPedidos() : telaPublicar()) + "</div></div>" + janela() + '<div class="sp-toast" hidden role="status"></div></div>';
+      if (foco === "preco") { var i = raiz.querySelector("[data-preco]"); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); }
+      if (foco === "outro") { var o = raiz.querySelector("[data-outro]"); o.focus({ preventScroll: true }); }
+      if (foco === "busca-u") { var bu = raiz.querySelector("[data-busca-u]"); bu.focus({ preventScroll: true }); bu.setSelectionRange(bu.value.length, bu.value.length); }
+      var depois = raiz.querySelector("[data-conteudo]");
+      if (depois) depois.scrollTop = st.zerar ? 0 : rolagem;
+      var lat2 = raiz.querySelector(".sp-lateral"); if (lat2) lat2.scrollTop = rolLat;
+      var lu = raiz.querySelector(".sp-unidades-lista"); if (lu && !st.zerar) lu.scrollTop = rolU;
+      st.zerar = false;
+      if (Math.abs(window.scrollY - yPagina) > 1) window.scrollTo(window.scrollX, yPagina);
       raiz.querySelectorAll("img").forEach(function (im) { im.addEventListener("error", function () { im.classList.add("sp-sem-foto"); }); });
     }
-    function rolarTopo() { var c = raiz.querySelector("[data-conteudo]"); if (c) c.scrollTop = 0; var m = raiz.querySelector(".sp-moldura"); if (m && m.getBoundingClientRect().top < 0) m.scrollIntoView({ block: "start" }); }
+    // Troca de tela: a tela de dentro volta para o topo; a página do site fica parada.
+    function rolarTopo() { var c = raiz.querySelector("[data-conteudo]"); if (c) c.scrollTop = 0; }
 
     var timer = null;
     function subir(todos) {
@@ -291,7 +447,7 @@
         seg = Math.min(total, seg + (reduz ? 60 : 6));
         st.relogio = Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0");
         st.etapa = Math.floor(seg / total * 7);
-        if (seg >= total) { clearInterval(timer); st.etapa = 7; st.subindoFim = true; }
+        if (seg >= total) { clearInterval(timer); st.etapa = 7; st.subindoFim = true; if (st.prod !== "kit") { st.pedidos.push(novoPedido(st.prod, 1, st.todos ? "shopee" : st.canal)); setTimeout(function () { aviso("Vendeu! Um pedido novo chegou em Pedidos."); }, 1200); } }
         var j = raiz.querySelector(".sp-janela");
         if (j) { var tmp = document.createElement("div"); tmp.innerHTML = janela(); var nova = tmp.querySelector(".sp-janela"); j.replaceWith(nova); }
       }, 100);
@@ -300,44 +456,77 @@
     raiz.addEventListener("click", function (ev) {
       var b = ev.target.closest("button, [data-fechar]"); if (!b || !raiz.contains(b)) return;
       var d = b.dataset;
-      if (d.hamb != null) { st.menuAberto = !st.menuAberto; desenhar(); return; }
+      if (d.hamb != null) { st.menuAberto = !st.menuAberto; desenhar(); if (st.menuAberto) aviso("Menu: aqui ficam todas as abas do sistema."); return; }
       if (d.menu) {
         st.menuAberto = false;
-        if (d.menu === "catalogo") { st.tela = "catalogo"; desenhar(); rolarTopo(); return; }
-        desenhar(); aviso("Na sua conta, esta aba abre de verdade. Neste simulador, teste o Catálogo de produtos."); return;
+        if (d.menu === "carteira" || d.menu === "pedidos") { st.tela = d.menu; if (d.menu === "carteira" && st.pix === "pago") st.pix = null; st.zerar = true; desenhar(); aviso(INFO_MENU[d.menu]); return; }
+        if (d.menu === "catalogo") { st.tela = "catalogo"; st.zerar = true; desenhar(); aviso(INFO_MENU.catalogo); return; }
+        desenhar(); aviso((INFO_MENU[d.menu] || "Esta aba abre na sua conta.") + " Neste simulador, teste o Catálogo, os Pedidos e a Carteira."); return;
+      }
+      if (d.ir) { st.tela = d.ir; if (d.ir === "criar" && !st.kitItens) { st.kitItens = []; st.kitMargem = 15; st.kitCanal = "shopee"; } st.zerar = true; desenhar(); aviso(d.ir === "kits" ? "Catálogo de kits: aqui ficam os kits prontos do Sistema Pro e os que você montar. Kit vende mais porque aumenta o valor do pedido." : d.ir === "criar" ? "Criar kit: junte produtos do galpão num anúncio só. O sistema soma o custo e calcula o preço." : "Catálogo de produtos: os produtos do galpão, prontos para virar anúncio na sua loja."); return; }
+      if (d.kitAdd) { var ia = +d.kitAdd, ach = kitItens().filter(function (x) { return x.i === ia; })[0]; if (ach) ach.q++; else st.kitItens.push({ i: ia, q: 1 }); st.kitFoto = false; desenhar(); aviso("Unidade adicionada ao kit. O custo do kit foi somado na hora."); return; }
+      if (d.kitMais) { st.kitItens[+d.kitMais].q++; desenhar(); aviso("Uma unidade a mais no kit: o custo, o SKU e o preço foram atualizados."); return; }
+      if (d.kitMenos) { var it = st.kitItens[+d.kitMenos]; it.q--; if (it.q <= 0) st.kitItens.splice(+d.kitMenos, 1); st.kitFoto = false; desenhar(); aviso("Uma unidade a menos no kit: o custo, o SKU e o preço foram atualizados."); return; }
+      if (d.kitFoto != null) { st.kitFoto = true; desenhar(); aviso("Foto do kit montada com as fotos das unidades."); return; }
+      if (d.kitIa != null) { st.kitNomeV = (st.kitNomeV || 0) + (st.kitNome ? 1 : 0); st.kitNome = kitNomeIa(st.kitNomeV); st.kitFoto = true; desenhar(); aviso("A IA criou o nome, o SKU e a foto do kit."); return; }
+      if (d.kitCanal) { st.kitCanal = d.kitCanal; desenhar(); aviso("Preço calculado para " + CANAIS[d.kitCanal].nome + ", com as taxas dessa loja."); return; }
+      if (d.kitMargem) { st.kitMargem = +d.kitMargem; desenhar(); aviso("Lucro de " + d.kitMargem + "%: o sistema recalculou o preço de venda do kit, já descontando as taxas."); return; }
+      if (d.kitSalvar != null) {
+        if (!st.kitNome) st.kitNome = kitNomeIa(0);
+        st.kitProd = kitProduto(); st.prod = "kit"; st.canal = st.kitCanal || "shopee"; st.margem = st.kitMargem; st.precoManual = null;
+        st.versaoTit = 0; st.versaoDesc = 0; st.versaoFoto = 0; st.capa = 0; st.promo = { desconto: false, relampago: false, cupom: false };
+        st.tela = "publicar"; st.zerar = true; desenhar(); aviso("Kit salvo. Agora é só publicar."); return;
+      }
+      if (d.pixValor) { st.valorPix = +d.pixValor; desenhar(); aviso("Valor escolhido: " + brl(st.valorPix) + ". Agora gere o QR Code Pix."); return; }
+      if (d.pixGerar != null) { if (!(st.valorPix >= 10)) { aviso("Escolha um valor a partir de R$ 10."); return; } st.pix = "gerado"; desenhar(); aviso("QR Code gerado: pague no app do seu banco e o saldo cai na carteira na hora."); clearTimeout(st.pixT); st.pixT = setTimeout(function () { if (st.pix === "gerado") receberPix(); }, 6000); return; }
+      if (d.pixPago != null) { clearTimeout(st.pixT); receberPix(); return; }
+      if (d.pixCancelar != null) { clearTimeout(st.pixT); st.pix = null; desenhar(); aviso("Pix cancelado. Nada foi cobrado."); return; }
+      if (d.pixNovo != null) { st.pix = null; desenhar(); aviso("Escolha quanto quer colocar na carteira."); return; }
+      if (d.pagar != null) {
+        var sel = st.pedidos.filter(function (p) { return p.status === "pagar" && st.selecionados[p.n]; }), tot = sel.reduce(function (a, p) { return a + valorPedido(p); }, 0);
+        if (!sel.length) return;
+        if (tot > st.saldo + 0.001) { aviso("Saldo insuficiente: faltam " + brl(tot - st.saldo) + ". Coloque saldo na Carteira."); return; }
+        st.saldo = Math.round((st.saldo - tot) * 100) / 100; st.extrato.push(["Pagamento de " + sel.length + (sel.length > 1 ? " pedidos" : " pedido"), -tot]);
+        sel.forEach(function (p) { delete st.selecionados[p.n]; }); despachar(sel); desenhar(); aviso("Pago! O galpão já está separando."); return;
       }
       if (d.bloq != null) { aviso("Valor de produtos do catálogo disponível apenas para usuários. Teste um dos 5 primeiros."); return; }
       if (d.aba != null || d.cat != null) { aviso("Na sua conta, isto abre de verdade. Aqui, clique em Cadastrar num dos 5 primeiros produtos."); return; }
-      if (d.buscar != null) { aviso("Na sua conta, a busca procura em mais de 1.300 produtos do catálogo."); return; }
-      if (d.calc) { st.calc = +d.calc; desenhar(); return; }
-      if (d.cadastrar) { st.prod = +d.cadastrar; st.janela = "loja"; desenhar(); return; }
-      if (d.todos) { st.prod = +d.todos; st.janela = "todos"; desenhar(); return; }
+      if (d.buscar != null) { aviso("Na sua conta, a busca procura em mais de 1.400 produtos do catálogo."); return; }
+      if (d.calc) { st.calc = +d.calc; desenhar(); aviso("Calculadora de lucro em " + d.calc + "%: a Venda sugerida de todos os produtos foi recalculada com as taxas do marketplace."); return; }
+      if (d.cadastrar) { st.prod = +d.cadastrar; st.janela = "loja"; desenhar(); aviso("Cadastrar: escolha em qual das suas lojas o anúncio vai ser criado."); return; }
+      if (d.todos) { st.prod = +d.todos; st.janela = "todos"; desenhar(); aviso("Enviar para todos: o mesmo produto vai para todas as suas lojas de uma vez, cada uma com o seu preço."); return; }
       if (d.escolher) {
         st.canal = d.escolher; st.janela = null; st.tela = "publicar"; st.margem = st.calc; st.precoManual = null;
         st.versaoTit = 0; st.versaoDesc = 0; st.versaoFoto = 0; st.capa = 0; st.promo = { desconto: false, relampago: false, cupom: false };
-        desenhar(); rolarTopo(); return;
+        st.zerar = true; desenhar(); aviso("Publicar produto " + naLoja(st.canal) + ": o sistema já preencheu título, descrição, fotos e preço. Confira e publique."); return;
       }
-      if (d.fechar != null) { clearInterval(timer); st.janela = null; if (st.subindoFim) { st.tela = "catalogo"; st.subindoFim = false; desenhar(); rolarTopo(); } else desenhar(); return; }
-      if (d.voltar != null) { st.tela = "catalogo"; desenhar(); rolarTopo(); return; }
-      if (d.canal) { st.canal = d.canal; desenhar(); return; }
+      if (d.fechar != null) { clearInterval(timer); st.janela = null; if (st.subindoFim) { st.tela = "catalogo"; st.subindoFim = false; st.zerar = true; desenhar(); } else desenhar(); return; }
+      if (d.voltar != null) { st.tela = st.prod === "kit" ? "criar" : "catalogo"; st.zerar = true; desenhar(); aviso("Voltou sem publicar. Nada foi enviado para a loja."); return; }
+      if (d.canal) { st.canal = d.canal; desenhar(); aviso("Loja trocada para " + CANAIS[d.canal].nome + ": o título, o preço e a prévia mudaram para as regras dessa loja."); return; }
       if (d.ia === "titulo") { st.versaoTit++; desenhar(); aviso("A IA reescreveu o título (versão " + (st.versaoTit % 5 + 1) + " de 5)."); return; }
       if (d.ia === "descricao") { st.versaoDesc++; desenhar(); aviso("A IA gerou outra descrição (versão " + (st.versaoDesc % 5 + 1) + " de 5)."); return; }
       if (d.ia === "fotos") { st.versaoFoto = 1; st.capa = 0; desenhar(); aviso("Pronto: 5 fotos no anúncio. Na sua conta, a IA cria fotos novas a partir da foto do catálogo."); return; }
       if (d.ia === "melhorar") { aviso("Na sua conta, a IA melhora a luz, o fundo e o recorte da foto escolhida."); return; }
-      if (d.capa) { st.capa = +d.capa; desenhar(); return; }
-      if (d.margem) { st.margem = +d.margem; st.precoManual = null; desenhar(); return; }
+      if (d.capa) { st.capa = +d.capa; desenhar(); aviso("Capa trocada: é a primeira foto que o cliente vê na busca."); return; }
+      if (d.margem) { st.margem = +d.margem; st.precoManual = null; desenhar(); aviso("Margem de " + d.margem + "%: o sistema calculou o preço que deixa esse lucro depois das taxas " + (st.canal === "ml" ? "do " : "da ") + CANAIS[st.canal].nome + "."); return; }
       if (d.sugestao != null) { st.promo = { desconto: true, relampago: true, cupom: true }; desenhar(); aviso("O sistema ligou desconto, oferta relâmpago e cupom, e subiu o preço do anúncio para o seu lucro continuar o mesmo."); return; }
-      if (d.vista) { st.vista = d.vista; desenhar(); return; }
-      if (d.rascunho != null) { aviso("Rascunho salvo (simulação)."); return; }
+      if (d.vista) { st.vista = d.vista; desenhar(); aviso(d.vista === "pc" ? "Prévia no computador: como o cliente vê o anúncio pelo site." : "Prévia no celular: como o cliente vê o anúncio no aplicativo."); return; }
+      if (d.rascunho != null) { aviso("Salvar rascunho: guarda o anúncio para terminar depois, sem publicar."); return; }
       if (d.publicar != null) { subir(false); return; }
       if (d.publicarTodos != null) { subir(true); return; }
     });
+    function receberPix() { st.saldo = Math.round((st.saldo + st.valorPix) * 100) / 100; st.ultimoPix = st.valorPix; st.extrato.push(["Pix recebido", st.valorPix]); st.pix = "pago"; if (st.tela === "carteira") desenhar(); aviso("Pagamento recebido: " + brl(st.valorPix) + " na carteira."); }
     raiz.addEventListener("change", function (ev) {
       var t = ev.target;
-      if (t.dataset.promo) { st.promo[t.dataset.promo] = t.checked; desenhar(); }
+      if (t.dataset.sel) { st.selecionados[t.dataset.sel] = t.checked; desenhar(); aviso(t.checked ? "Pedido selecionado para pagar com o saldo da carteira." : "Pedido tirado da seleção."); return; }
+      if (t.dataset.selTodos != null) { st.pedidos.forEach(function (p) { if (p.status === "pagar") st.selecionados[p.n] = t.checked; }); desenhar(); aviso(t.checked ? "Todos os pedidos a pagar foram selecionados." : "Seleção limpa."); return; }
+      if (t.dataset.promo) { st.promo[t.dataset.promo] = t.checked; desenhar(); aviso(INFO_PROMO[t.dataset.promo] + (t.checked ? " Ligado: o preço do anúncio subiu para o seu lucro continuar o mesmo." : " Desligado.")); }
+      if (t.dataset.preco != null) aviso("Preço digitado: o sistema mostra na hora quanto você recebe e quanto lucra.");
     });
     raiz.addEventListener("input", function (ev) {
       var t = ev.target;
+      if (t.dataset.pixOutro != null) { var vv = parseFloat(t.value); if (vv >= 10) { st.valorPix = Math.round(vv * 100) / 100; var b = raiz.querySelector("[data-pix-gerar]"); if (b) b.textContent = "Gerar QR Code Pix de " + brl(st.valorPix); raiz.querySelectorAll("[data-pix-valor]").forEach(function (x) { x.classList.remove("on"); }); } return; }
+      if (t.dataset.buscaU != null) { st.buscaU = t.value; desenhar(); return; }
       if (t.dataset.preco != null) {
         var v = parseFloat(t.value.replace(/\./g, "").replace(",", "."));
         if (v > 0) { st.precoManual = v; atualizarParcial(); }
