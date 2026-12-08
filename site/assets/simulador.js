@@ -85,6 +85,7 @@
     pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     estrela: '<path d="M12 3l2.6 6 6.4.5-4.9 4.2 1.5 6.3L12 16.8 6.4 20l1.5-6.3L3 9.5 9.4 9z"/>',
+    lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   function ic(n, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + ">" + I[n] + "</svg>"; }
@@ -154,7 +155,7 @@
     function topo() {
       return '<header class="sp-topo"><button type="button" class="sp-hamb" data-hamb aria-label="Abrir o menu">' + ic("menu") + '</button>' +
         '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
-        '<span class="sp-bandeira">🇧🇷</span><span class="sp-tema">' + ic("sol") + "</span></span></header>";
+        '<span class="sp-bandeira">🇧🇷</span><button type="button" class="sp-tema" data-tema aria-label="' + (st.claro ? "Usar o tema escuro" : "Usar o tema claro") + '">' + ic(st.claro ? "lua" : "sol") + "</button></span></header>";
     }
 
     // ---------- Tela 1: Catálogo de produtos ----------
@@ -456,6 +457,7 @@
     raiz.addEventListener("click", function (ev) {
       var b = ev.target.closest("button, [data-fechar]"); if (!b || !raiz.contains(b)) return;
       var d = b.dataset;
+      if (d.tema != null) { st.claro = !st.claro; raiz.classList.toggle("sp-claro", st.claro); desenhar(); aviso(st.claro ? "Tema claro ligado: o sistema fica com fundo branco, bom para usar de dia." : "Tema escuro ligado: o sistema fica com fundo escuro, que cansa menos a vista."); return; }
       if (d.hamb != null) { st.menuAberto = !st.menuAberto; desenhar(); if (st.menuAberto) aviso("Menu: aqui ficam todas as abas do sistema."); return; }
       if (d.menu) {
         st.menuAberto = false;
