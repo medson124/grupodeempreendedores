@@ -369,6 +369,7 @@ def simulador(sufixo: str = "") -> str:
     </div>
     <p class="lead">Em <strong>até 3 minutos</strong> o seu anúncio está no ar. O Sistema Pró é uma ferramenta completa, feita para marketplace por um grupo de <strong>mais de 6.600 lojas</strong>. Título, fotos, descrição, preço, oferta relâmpago e cupom: <strong>todo o trabalho de precificação e de desconto é do sistema</strong>. Você só escolhe o produto.</p>
   </div>
+  <p class="sim-missao">Esse sistema foi criado para <strong>quem nunca vendeu online</strong> conseguir realizar todas as etapas de forma simples e funcional. <span>Um sistema que simplifica a sua vida.</span></p>
   <ol class="sim-produtos">{prods}</ol>
   <p class="sim-aviso" data-s="sim-aviso" hidden>Neste simulador você testa os 5 primeiros produtos. O valor dos demais produtos do catálogo fica disponível apenas para usuários.</p>
   <p class="miudo sim-nota-preco">{len(C.SIMULADOR) + len(C.SIMULADOR_VITRINE)} produtos como aparecem dentro do sistema. Os {len(C.SIMULADOR)} primeiros estão liberados para testar: preço riscado é o preço de fábrica; em destaque, o que o <strong>cliente novo</strong> paga ({C.DESCONTO_NOVO}% abaixo, nos primeiros 30 dias).</p>
