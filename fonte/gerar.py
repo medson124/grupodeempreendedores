@@ -339,27 +339,10 @@ def giro(sufixo: str, com_video: bool = False) -> str:
 
 
 def simulador(sufixo: str = "") -> str:
-    """Simulador de subida de anúncios (08/12/2026, dono): produtos reais do sistema, preço do
-    cliente novo (20% abaixo) e as contas de cada marketplace iguais às do Sistema Pró."""
-    prods = "".join(
-        f'<li><button type="button" data-prod="{i}" aria-pressed="false">'
-        f'<img src="{e(C.MIDIA_SISTEMA + x["fotos"][0])}" alt="" width="96" height="96" loading="lazy">'
-        f'<span class="sim-teste">Teste agora</span><span class="sim-p-nome">{e(x["nome"])}</span>'
-        f'<span class="sim-p-preco"><s>{fmt_rs(x["custo"])}</s> <strong>{fmt_rs(x["custo"] * (100 - C.DESCONTO_NOVO) / 100)}</strong></span>'
-        f'</button></li>' for i, x in enumerate(C.SIMULADOR))
-    prods += "".join(
-        f'<li><button type="button" class="sim-bloq" data-bloq aria-disabled="true">'
-        f'<img src="{e(C.MIDIA_SISTEMA + fid)}" alt="" width="96" height="96" loading="lazy">'
-        f'<span class="sim-p-nome">{e(nome)}</span>'
-        f'<span class="sim-p-bloq">Valor de produtos do catálogo disponível apenas para usuários</span>'
-        f'</button></li>' for fid, nome in C.SIMULADOR_VITRINE)
-    canais = "".join(f'<button type="button" data-canal="{k}" aria-pressed="false">{n}</button>'
-                     for k, n in (("shopee", "Shopee"), ("ml", "Mercado Livre"), ("tiktok", "TikTok Shop"), ("shein", "SHEIN")))
-    varias = "".join(f'<button type="button" data-varia="{i}" aria-pressed="false">{i + 1}<span> · {n}</span></button>'
-                     for i, n in enumerate(("Principal", "Relâmpago", "Cupom", "Kit 2", "Entrada")))
-    passos = "".join(f"<li>{t}</li>" for t in (
-        "Escolheu o produto", "IA escreve 5 títulos", "IA monta 5 descrições", "Fotos do catálogo em 5 versões",
-        "Preço certo em cada marketplace", "Oferta relâmpago e cupom", "Anúncios publicados"))
+    """Simulador de subida de anúncios (08/12/2026, dono): a tela do Sistema Pró por dentro
+    (menu ao lado, catálogo, "Publicar produto" com a prévia no celular), com produtos reais do
+    catálogo e as contas de cada marketplace iguais às do sistema. A tela é montada por
+    assets/simulador.js; os dados vão em #simulador-dados."""
     return f"""
 <section class="faixa simulador" id="simule-anuncio{sufixo}" data-simulador aria-labelledby="sim-h{sufixo}">
   <div class="sim-cabeca">
@@ -370,60 +353,19 @@ def simulador(sufixo: str = "") -> str:
     <p class="lead">Em <strong>até 3 minutos</strong> o seu anúncio está no ar. O Sistema Pró é uma ferramenta completa, feita para marketplace por um grupo de <strong>mais de 6.600 lojas</strong>. Título, fotos, descrição, preço, oferta relâmpago e cupom: <strong>todo o trabalho de precificação e de desconto é do sistema</strong>. Você só escolhe o produto.</p>
   </div>
   <p class="sim-missao">Esse sistema foi criado para <strong>quem nunca vendeu online</strong> conseguir realizar todas as etapas de forma simples e funcional. <span>Um sistema que simplifica a sua vida.</span></p>
-  <ol class="sim-produtos">{prods}</ol>
-  <p class="sim-aviso" data-s="sim-aviso" hidden>Neste simulador você testa os 5 primeiros produtos. O valor dos demais produtos do catálogo fica disponível apenas para usuários.</p>
-  <p class="miudo sim-nota-preco">{len(C.SIMULADOR) + len(C.SIMULADOR_VITRINE)} produtos como aparecem dentro do sistema. Os {len(C.SIMULADOR)} primeiros estão liberados para testar: preço riscado é o preço de fábrica; em destaque, o que o <strong>cliente novo</strong> paga ({C.DESCONTO_NOVO}% abaixo, nos primeiros 30 dias).</p>
-  <div class="sim-painel" data-s="sim-painel">
-    <div class="sim-maquina">
-      <div class="sim-relogio-caixa"><span class="miudo">Tempo para subir</span><strong data-s="sim-relogio">0:00</strong></div>
-      <ol class="sim-passos">{passos}</ol>
-      <p class="sim-comparar"><span>Sozinho</span><strong>horas por anúncio</strong><span>No Sistema Pró</span><strong class="ciano">até 3 minutos</strong></p>
-    </div>
-    <div class="sim-controles">
-      <div class="sim-canais" role="group" aria-label="Marketplace">{canais}</div>
-      <label class="sim-margem" for="sim-margem{sufixo}">Sua margem de lucro <strong data-s="sim-margem-valor">{C.SIMULADOR_MARGEM_PADRAO}%</strong>
-        <input type="range" id="sim-margem{sufixo}" data-s="sim-margem" min="10" max="80" step="5" value="{C.SIMULADOR_MARGEM_PADRAO}"></label>
-      <div class="sim-varias" role="group" aria-label="Versões do anúncio">{varias}</div>
-    </div>
-    <article class="sim-anuncio">
-      <div class="sim-molde" data-s="sim-molde">
-        <img data-s="sim-foto" src="" alt="" width="480" height="480">
-        <span class="sim-selo" data-s="sim-selo" hidden></span>
-        <span class="sim-canal-nome" data-s="sim-canal-nome"></span>
-      </div>
-      <div class="sim-texto">
-        <h3 data-s="sim-titulo"></h3>
-        <p class="sim-precos"><s data-s="sim-de" hidden></s> <strong data-s="sim-preco"></strong> <span data-s="sim-cupom" hidden></span></p>
-        <p class="sim-estrategia" data-s="sim-estrategia"></p>
-        <div class="sim-desc"><p data-s="sim-desc-abre"></p><ul data-s="sim-desc-pontos"></ul><p data-s="sim-desc-fim"></p></div>
-      </div>
-    </article>
-    <div class="sim-numeros">
-      <dl class="sim-conta" data-s="sim-conta">
-        <div><dt>Preço de venda</dt><dd data-c="preco"></dd></div>
-        <div><dt>Comissão e taxa do marketplace</dt><dd data-c="taxa"></dd></div>
-        <div><dt>Frete pago por você</dt><dd data-c="frete"></dd></div>
-        <div class="forte"><dt>Você recebe</dt><dd data-c="recebe"></dd></div>
-        <div><dt>Você paga o produto (cliente novo)</dt><dd data-c="custo"></dd></div>
-        <div class="lucro"><dt>Seu lucro</dt><dd><span data-c="lucro"></span><small data-c="margem"></small></dd></div>
-      </dl>
-      <div class="tabela-rolar">
-        <table class="sim-tabela"><caption>O mesmo produto, anúncio principal em cada marketplace</caption>
-          <thead><tr><th scope="col">Marketplace</th><th scope="col">Preço</th><th scope="col">Você recebe</th><th scope="col">Lucro</th></tr></thead>
-          <tbody data-s="sim-todos"></tbody></table>
-      </div>
-      <p class="miudo">Fábrica: <span data-s="sim-fabrica"></span> · cliente novo paga <span data-s="sim-paga"></span>. Simulação com as tabelas de taxas que o sistema usa (loja CNPJ, Mercado Livre Clássico). Fotos e produtos do catálogo real. A taxa de serviço do galpão por pedido não entra nesta conta.</p>
-    </div>
+  <div class="sp-app" data-app>
+    <noscript><p class="sp-sem-js">Abra esta página com o JavaScript ligado para usar o simulador.</p></noscript>
   </div>
+  <p class="miudo sim-nota">Simulação: a tela é igual à do Sistema Pró, com produtos e fotos do catálogo real. Os 5 primeiros produtos estão liberados para testar; o valor dos demais fica disponível apenas para usuários. As contas usam as tabelas de taxas que o sistema usa (loja CNPJ, Mercado Livre Clássico). Nada é publicado de verdade.</p>
   <div class="botoes sim-fim">{botao("Quero o sistema trabalhando para mim", "#planos", levar_origem=False)}</div>
-  
 </section>
 """
 
 
 def simulador_dados() -> str:
     import json
-    return json.dumps({"produtos": C.SIMULADOR, "midia": C.MIDIA_SISTEMA, "desconto": C.DESCONTO_NOVO,
+    return json.dumps({"produtos": C.SIMULADOR, "vitrine": C.SIMULADOR_VITRINE, "midia": C.MIDIA_SISTEMA,
+                       "desconto": C.DESCONTO_NOVO,
                        "margem": C.SIMULADOR_MARGEM_PADRAO}, ensure_ascii=False).replace("</", "<\\/")
 
 
