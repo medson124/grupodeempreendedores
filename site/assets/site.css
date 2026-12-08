@@ -467,3 +467,130 @@ section[id] { scroll-margin-top: 84px; }
 .video .som { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 2; border: 0; border-radius: 999px; padding: 10px 18px; background: var(--ciano); color: #061014; font: 700 15px/1 Inter, sans-serif; box-shadow: 0 4px 16px rgba(0,0,0,.45); cursor: pointer; white-space: nowrap; }
 .aviso-vendas { margin: 14px 0 0; padding: 12px 14px; border: 1px solid #e0a43a; border-left-width: 4px; border-radius: 8px; background: rgba(224,164,58,.10); color: var(--texto); font-size: 14.5px; line-height: 1.5; }
 .aviso-vendas strong { color: #f0b54a; display: block; margin-bottom: 2px; }
+
+/* --- Simulador de subida de anúncios --- */
+.simulador .sim-cabeca { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px 48px; align-items: end; margin-bottom: 28px; }
+.simulador .sim-cabeca h2 { margin: 0; }
+.simulador .sim-cabeca .lead { margin: 0; }
+.sim-produtos { list-style: none; margin: 0; padding: 4px 6px 4px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; max-height: 620px; overflow-y: auto; overscroll-behavior: contain; }
+.sim-produtos button {
+  width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr auto; gap: 8px; padding: 10px;
+  background: var(--sup); border: 2px solid var(--linha); border-radius: var(--raio); color: var(--texto);
+  font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s;
+}
+.sim-produtos button:hover { border-color: var(--suave); }
+.sim-produtos button[aria-pressed="true"] { border-color: var(--ciano); box-shadow: 0 0 0 3px rgba(34, 211, 211, .18); }
+.sim-produtos img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff; border-radius: 8px; }
+.sim-p-nome { font-size: 14px; line-height: 1.3; font-weight: 600; }
+.sim-p-preco { font-size: 13px; color: var(--suave); }
+.sim-p-preco strong { font: 600 20px/1 Oswald, Inter, sans-serif; color: var(--ciano); }
+.sim-nota-preco { margin: 10px 0 24px; }
+.sim-painel {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px;
+  grid-template-areas: "maq ctl ctl" "maq anu num";
+  background: var(--sup); border: 1px solid var(--linha); border-radius: 16px; padding: clamp(14px, 2vw, 24px);
+}
+.sim-maquina { grid-area: maq; }
+.sim-controles { grid-area: ctl; display: grid; gap: 14px; }
+.sim-anuncio { grid-area: anu; }
+.sim-numeros { grid-area: num; display: grid; gap: 14px; align-content: start; }
+.sim-relogio-caixa { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--linha); margin-bottom: 12px; }
+.sim-relogio-caixa strong { font: 600 44px/1 Oswald, Inter, sans-serif; color: var(--ciano); font-variant-numeric: tabular-nums; }
+.sim-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: p; }
+.sim-passos li { counter-increment: p; display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--suave); font-size: 15px; background: var(--sup-2); transition: background .2s, color .2s; }
+.sim-passos li::before { content: counter(p); flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; border: 1px solid var(--linha); }
+.sim-passos li.agora { color: var(--texto); background: rgba(34, 211, 211, .12); }
+.sim-passos li.agora::before { border-color: var(--ciano); animation: sim-pulsa .6s infinite alternate; }
+.sim-passos li.feito { color: var(--texto); }
+.sim-passos li.feito::before { content: "✓"; background: var(--ciano); border-color: var(--ciano); color: var(--sobre-ciano); }
+@keyframes sim-pulsa { to { box-shadow: 0 0 0 5px rgba(34, 211, 211, .25); } }
+.sim-canais, .sim-varias { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-canais button, .sim-varias button {
+  min-height: 42px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--sup-2);
+  color: var(--texto); font: 600 15px/1 Inter, sans-serif; cursor: pointer;
+}
+.sim-varias button span { font-weight: 400; color: var(--suave); }
+.sim-canais button[aria-pressed="true"], .sim-varias button[aria-pressed="true"] { background: var(--ciano); border-color: var(--ciano); color: var(--sobre-ciano); }
+.sim-varias button[aria-pressed="true"] span { color: var(--sobre-ciano); }
+.sim-margem { display: grid; grid-template-columns: auto auto; justify-content: space-between; align-items: center; gap: 6px 12px; font-weight: 600; }
+.sim-margem strong { font: 600 26px/1 Oswald, Inter, sans-serif; color: var(--ciano); }
+.sim-margem input { grid-column: 1 / -1; width: 100%; accent-color: var(--ciano); height: 28px; }
+.sim-anuncio { background: #fff; color: #1d1d1f; border-radius: 12px; overflow: hidden; display: grid; align-content: start; }
+.sim-molde { position: relative; aspect-ratio: 1; background: #fff; overflow: hidden; border-bottom: 4px solid var(--cor-canal, var(--ciano)); }
+.sim-molde img { width: 100%; height: 100%; object-fit: contain; transition: transform .3s; }
+.sim-molde[data-estilo="1"] { background: radial-gradient(circle at 50% 60%, #fff 40%, #ffe4dc); }
+.sim-molde[data-estilo="2"] { background: linear-gradient(160deg, #f4f7fb, #dfe8f3); }
+.sim-molde[data-estilo="2"] img { transform: scale(.86); }
+.sim-molde[data-estilo="3"] img { transform: scale(1.25); }
+.sim-molde[data-estilo="4"] { background: linear-gradient(180deg, #fff 70%, #f1f1f1); }
+.sim-selo { position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 6px; background: #e3262f; color: #fff; font: 700 13px/1 Inter, sans-serif; }
+.sim-canal-nome { position: absolute; right: 10px; bottom: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(0, 0, 0, .72); color: #fff; font: 600 12px/1.2 Inter, sans-serif; }
+.sim-texto { padding: 14px 16px 16px; }
+.sim-texto h3 { font: 500 17px/1.35 Inter, sans-serif; text-transform: none; color: #1d1d1f; margin: 0 0 8px; }
+.sim-precos { margin: 0 0 6px; color: #1d1d1f; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.sim-precos s { color: #8a8a8e; font-size: 15px; }
+.sim-precos strong { font: 600 30px/1 Inter, sans-serif; }
+[data-s="sim-cupom"] { font-size: 14px; color: #0a7f4f; font-weight: 600; }
+.sim-estrategia { font-size: 14px; color: #0b5d6b; background: #e6f7f7; padding: 8px 10px; border-radius: 8px; margin: 0 0 10px; }
+.sim-desc { font-size: 14px; color: #3a3a3c; }
+.sim-desc p { color: #3a3a3c; margin: 0 0 6px; }
+.sim-desc ul { margin: 0 0 6px; padding-left: 18px; }
+.sim-conta { margin: 0; display: grid; gap: 0; }
+.sim-conta div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--linha); font-size: 15px; }
+.sim-conta dt { color: var(--suave); }
+.sim-conta dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+.sim-conta .forte dt, .sim-conta .forte dd { color: var(--texto); font-weight: 700; }
+.sim-conta .lucro { border-bottom: 0; align-items: baseline; }
+.sim-conta .lucro dt { color: var(--texto); font-weight: 700; }
+.sim-conta .lucro dd span { display: block; font: 600 34px/1 Oswald, Inter, sans-serif; color: var(--ciano); }
+.sim-conta .lucro small { font-size: 13px; color: var(--suave); }
+.sim-tabela { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.sim-tabela caption { text-align: left; color: var(--suave); font-size: 13px; padding-bottom: 6px; }
+.sim-tabela th, .sim-tabela td { padding: 7px 6px; white-space: nowrap; border-bottom: 1px solid var(--linha); text-align: right; }
+.sim-tabela th:first-child { text-align: left; font-weight: 500; }
+.sim-tabela thead th { color: var(--suave); font-weight: 500; font-size: 13px; }
+.sim-tabela tr.atual th, .sim-tabela tr.atual td { color: var(--ciano); font-weight: 700; }
+.sim-fim { margin-top: 24px; }
+@media (max-width: 1100px) {
+  .sim-painel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ctl ctl" "anu num" "maq maq"; }
+  .sim-passos { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+}
+@media (max-width: 960px) {
+  .simulador .sim-cabeca { grid-template-columns: minmax(0, 1fr); }
+  .sim-produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); max-height: 520px; }
+}
+@media (max-width: 720px) {
+  .sim-painel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "maq" "ctl" "anu" "num"; }
+  .sim-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-passos li { font-size: 13px; padding: 6px 8px; }
+  .sim-varias button span { display: none; }
+}
+.topo-acoes { display: flex; align-items: center; gap: 18px; }
+.topo-link { color: var(--texto); font-weight: 600; font-size: 15px; text-decoration: none; border-bottom: 2px solid var(--ciano); padding-bottom: 2px; }
+@media (max-width: 480px) { .topo-acoes { gap: 12px; } .topo-link { font-size: 14px; } }
+.simulador-dentro { margin-top: 16px; }
+.simulador-dentro .sim-cabeca { display: none; }
+.simulador-dentro .sim-produtos { max-height: 420px; }
+.simulador-dentro .sim-painel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "ctl ctl" "anu num" "maq maq"; }
+.simulador-dentro .sim-passos { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+@media (max-width: 720px) { .simulador-dentro .sim-painel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "maq" "ctl" "anu" "num"; } .simulador-dentro .sim-passos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sim-produtos button { position: relative; }
+.sim-teste { position: absolute; left: 16px; top: 16px; padding: 3px 8px; border-radius: 999px; background: var(--ciano); color: var(--sobre-ciano); font-size: 12px; font-weight: 700; }
+.sim-bloq { cursor: not-allowed; }
+.sim-bloq img { filter: saturate(.85); }
+.sim-p-bloq { font-size: 12px; line-height: 1.35; color: var(--suave); padding-left: 18px; position: relative; }
+.sim-p-bloq::before { content: ""; position: absolute; left: 0; top: 2px; width: 11px; height: 8px; border: 1.5px solid var(--suave); border-radius: 2px; margin-top: 5px; }
+.sim-p-bloq::after { content: ""; position: absolute; left: 2px; top: 1px; width: 5px; height: 6px; border: 1.5px solid var(--suave); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.sim-aviso { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: rgba(34, 211, 211, .12); border: 1px solid var(--ciano); color: var(--texto); font-weight: 600; }
+.sim-aviso.pisca { animation: sim-aviso .5s 2; }
+@keyframes sim-aviso { 50% { background: rgba(34, 211, 211, .3); } }
+.sim-comparar { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: baseline; padding: 14px; border-radius: 10px; background: var(--sup-2); }
+.sim-comparar span { color: var(--suave); font-size: 14px; }
+.sim-comparar strong { font: 600 22px/1.1 Oswald, Inter, sans-serif; text-transform: uppercase; color: var(--texto); }
+.sim-comparar strong.ciano { color: var(--ciano); }
+.sim-p-preco strong, .sim-p-preco s { white-space: nowrap; }
+.topo-link .so-cel { display: none; }
+@media (max-width: 560px) { .topo-link .so-pc { display: none; } .topo-link .so-cel { display: inline; } .topo-link { white-space: nowrap; } }
+.topo-acoes { flex: none; }
+.topo-acoes > * { flex: none; }
+@media (max-width: 420px) { .topo-acoes .botao.pequeno { padding: 8px 12px; font-size: 14px; } .topo-acoes { gap: 10px; } }
