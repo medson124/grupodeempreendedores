@@ -356,7 +356,7 @@ def simulador(sufixo: str = "") -> str:
   <div class="sp-app" data-app>
     <noscript><p class="sp-sem-js">Abra esta página com o JavaScript ligado para usar o simulador.</p></noscript>
   </div>
-  <p class="miudo sim-nota">Simulação: a tela é igual à do Sistema Pró, com produtos e fotos do catálogo real. Os 5 primeiros produtos estão liberados para testar; o valor dos demais fica disponível apenas para usuários. As contas usam as tabelas de taxas que o sistema usa (loja CNPJ, Mercado Livre Clássico). Nada é publicado de verdade.</p>
+  <p class="miudo sim-nota">Simulação: a tela é igual à do Sistema Pró, com produtos e fotos do catálogo real. Os custos e preços são ilustrativos; os valores reais aparecem dentro do sistema. Os 5 primeiros produtos estão liberados para testar; o valor dos demais fica disponível apenas para usuários. As contas usam as tabelas de taxas que o sistema usa (loja CNPJ, Mercado Livre Clássico). Nada é publicado de verdade.</p>
   <div class="botoes sim-fim">{botao("Quero o sistema trabalhando para mim", "#planos", levar_origem=False)}</div>
 </section>
 """
@@ -364,8 +364,10 @@ def simulador(sufixo: str = "") -> str:
 
 def simulador_dados() -> str:
     import json
-    return json.dumps({"produtos": C.SIMULADOR, "vitrine": C.SIMULADOR_VITRINE, "midia": C.MIDIA_SISTEMA,
-                       "desconto": C.DESCONTO_NOVO,
+    # O custo real nunca vai para a página: cada produto leva só o custo ilustrativo.
+    produtos = [{**x, "custo": C.SIMULADOR_CUSTO_EXEMPLO[x["id"]]} for x in C.SIMULADOR]
+    return json.dumps({"produtos": produtos, "vitrine": C.SIMULADOR_VITRINE, "midia": C.MIDIA_SISTEMA,
+                       "desconto": 0,
                        "margem": C.SIMULADOR_MARGEM_PADRAO}, ensure_ascii=False).replace("</", "<\\/")
 
 

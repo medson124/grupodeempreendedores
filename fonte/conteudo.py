@@ -385,15 +385,13 @@ GIRO_MARGEM_PADRAO = 10
 REELS_HISTORIA = ""
 
 # --- Simulador de subida de anúncios (08/12/2026, dono) ------------------------
-# Produtos reais do catálogo do Sistema Pró. "custo" = o valor que o seller paga (campo
-# "Valor que o seller paga" no cadastro). O cliente novo paga 20% abaixo disso nos primeiros
-# 30 dias. Fotos vêm direto do sistema (/midia/site/<id>, aberta só para foto de produto ativo). Peso em kg (frete do ML).
-# Se o custo mudar no sistema, atualize aqui.
+# Produtos reais do catálogo do Sistema Pró (nome, foto e peso). O custo real NÃO fica aqui (o repositório é
+# público): o simulador usa SIMULADOR_CUSTO_EXEMPLO, lá embaixo.
 MIDIA_SISTEMA = "https://nfe.intermediacaologistica.com.br/midia/site/"  # foto do produto ativo, sem login
 DESCONTO_NOVO = 20  # %
 SIMULADOR_MARGEM_PADRAO = 30
 SIMULADOR = [
-    {"id": "bateria", "nome": "Capa Isolante para Bateria Automotiva", "custo": 30.00, "peso": 0.99,
+    {"id": "bateria", "nome": "Capa Isolante para Bateria Automotiva", "peso": 0.99,
      "fotos": ["a132414b-6bc4-4a8d-8350-56d97e1b7680", "19b4e6b4-d9ae-41fb-a05a-5b9e63b80de1",
                "157e1abe-c51e-4a9c-b6d2-c24b72624e4c"],
      "variacoes": "45 AH e 60 AH",
@@ -409,8 +407,8 @@ SIMULADOR = [
      "pontos": ["Protege a bateria do calor do motor", "Ajuda a aumentar a vida útil da bateria",
                 "Modelos para baterias de 45 AH e 60 AH", "Material isolante resistente",
                 "Encaixe universal, instala em minutos"]},
-    # 08/12/2026 (dono): no lugar da sapateira, o kit de 3 pós compactos (3 x R$ 3,60 = R$ 10,80).
-    {"id": "po3", "nome": "Kit 3 Pó Compacto Pêssego Isis Makeup", "custo": 10.80, "peso": 0.2,
+    # 08/12/2026 (dono): no lugar da sapateira, o kit de 3 pós compactos.
+    {"id": "po3", "nome": "Kit 3 Pó Compacto Pêssego Isis Makeup", "peso": 0.2,
      "fotos": ["5677bcb9-330b-4c69-9466-677a4fdce5d5"],
      "variacoes": "",
      "titulos": [
@@ -423,7 +421,7 @@ SIMULADOR = [
      "pontos": ["3 pós compactos na cor pêssego", "Acabamento natural e aveludado",
                 "Ajuda a controlar o brilho da pele", "Estojo com espelho, cabe na bolsa",
                 "Ótimo para uso diário ou para revender"]},
-    {"id": "garrafa800", "nome": "Garrafa Térmica Inox 800 ml Quente e Frio", "custo": 20.00, "peso": 0.6,
+    {"id": "garrafa800", "nome": "Garrafa Térmica Inox 800 ml Quente e Frio", "peso": 0.6,
      "fotos": ["d4a46778-a742-4d46-9f63-00c3d6811dae", "aeb7ff1a-2361-412e-ac01-c7defbfcd3a2"],
      "variacoes": "Bege, Vermelha, Preta e Rosa",
      "grade": [["Bege", "d4a46778-a742-4d46-9f63-00c3d6811dae"], ["Vermelha", "aeb7ff1a-2361-412e-ac01-c7defbfcd3a2"],
@@ -438,7 +436,7 @@ SIMULADOR = [
      "pontos": ["Mantém quente e gelado por horas", "Aço inox com parede dupla",
                 "800 ml: cabe o dia todo", "Cores bege, vermelha, preta e rosa",
                 "Tampa que não vaza"]},
-    {"id": "garrafaled", "nome": "Garrafa Térmica Inox 500 ml com Termômetro LED", "custo": 14.50, "peso": 0.463,
+    {"id": "garrafaled", "nome": "Garrafa Térmica Inox 500 ml com Termômetro LED", "peso": 0.463,
      "fotos": ["5ac43772-a5b9-47dd-bd19-b1b7726b5e4c"],
      "variacoes": "",
      "titulos": [
@@ -451,7 +449,7 @@ SIMULADOR = [
      "pontos": ["Toque na tampa e veja a temperatura", "Aço inox com isolamento a vácuo",
                 "500 ml, cabe na bolsa e na mochila", "Mantém quente e gelado",
                 "Ótima ideia de presente"]},
-    {"id": "kit", "nome": "Kit Chaleira Elétrica Inox + Garrafa Térmica 500 ml com 2 Xícaras", "custo": 60.30, "peso": 0.845,
+    {"id": "kit", "nome": "Kit Chaleira Elétrica Inox + Garrafa Térmica 500 ml com 2 Xícaras", "peso": 0.845,
      "fotos": ["46e5e925-2073-4d11-b7ad-fc6aa5cd00f1"],
      "variacoes": "",
      "titulos": [
@@ -505,3 +503,7 @@ SIMULADOR_VITRINE = [
     ('ce292da1-543f-4a0d-bf85-d132223ff607', 'Lápis Delineador Metálico'),
     ('96a9f85b-fac3-4ead-9b3d-210a92788c48', 'Kit 12 Toucas de Cetim Pretas'),
 ]
+
+# 08/12/2026 (dono): o site NÃO mostra o custo real (concorrente copiaria). O simulador usa estes
+# custos ilustrativos, arredondados. O custo real fica só no sistema.
+SIMULADOR_CUSTO_EXEMPLO = {"bateria": 25.00, "po3": 9.00, "garrafa800": 17.00, "garrafaled": 12.00, "kit": 50.00}
