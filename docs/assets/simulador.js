@@ -165,7 +165,7 @@
         (p.fotos.length > 1 ? '<span class="sp-pontos">' + p.fotos.map(function (_, k) { return "<i" + (k ? "" : ' class="on"') + "></i>"; }).join("") + "</span>" : "") +
         '<span class="sp-teste">Teste agora</span></div><div class="sp-card-corpo"><h4>' + esc(p.nome) + "</h4>" +
         (p.variacoes ? '<span class="sp-chip-q">Variações: ' + esc(p.variacoes) + "</span>" : '<span class="sp-chip-q">Quantidade: 1 unidade</span>') +
-        '<div class="sp-valores"><div><small>Custo</small><strong>' + brl(custo) + '</strong></div><div><small>Venda sugerida</small><strong class="verde">' + (venda ? brl(venda) : "—") + "</strong></div></div>" +
+        '<div class="sp-valores"><div><small>Custo (exemplo)</small><strong>' + brl(custo) + '</strong></div><div><small>Venda sugerida</small><strong class="verde">' + (venda ? brl(venda) : "—") + "</strong></div></div>" +
         '<button type="button" class="sp-btn sp-btn-roxo" data-cadastrar="' + i + '">' + ic("mais") + " Cadastrar</button>" +
         '<button type="button" class="sp-btn sp-btn-contorno" data-todos="' + i + '">' + ic("enviar") + " Enviar para todos</button></div></article>";
     }
@@ -266,7 +266,7 @@
           var p = x.p, custo = custoDe(p), venda = precoParaMargem(CANAIS.shopee.regra(p.peso), custo, st.calc);
           return '<article class="sp-card"><div class="sp-card-foto"><span class="sp-estoque">' + ic("check") + " " + p.grade.length + ' variações</span><img src="' + esc(foto(p.fotos[0])) + '" alt="" loading="lazy"><span class="sp-teste">Teste agora</span></div><div class="sp-card-corpo"><h4>' + esc(p.nome) + "</h4>" +
             '<div class="sp-var-chips">' + p.grade.map(function (g) { return "<span>" + esc(g[0]) + "</span>"; }).join("") + "</div>" +
-            '<div class="sp-valores"><div><small>Custo</small><strong>' + brl(custo) + '</strong></div><div><small>Venda sugerida</small><strong class="verde">' + (venda ? brl(venda) : "—") + "</strong></div></div>" +
+            '<div class="sp-valores"><div><small>Custo (exemplo)</small><strong>' + brl(custo) + '</strong></div><div><small>Venda sugerida</small><strong class="verde">' + (venda ? brl(venda) : "—") + "</strong></div></div>" +
             '<button type="button" class="sp-btn sp-btn-roxo" data-cadastrar-var="' + x.i + '">' + ic("mais") + " Cadastrar com variações</button></div></article>";
         }).join("") + VAR_TRAVADAS.map(function (v) {
           return '<article class="sp-card sp-card-bloq"><div class="sp-card-foto"><span class="sp-estoque">' + ic("check") + ' Várias variações</span><img src="' + esc(foto(v[0])) + '" alt="" loading="lazy"></div><div class="sp-card-corpo"><h4>' + esc(v[1]) + '</h4><div class="sp-valores sp-valores-bloq">' + ic("cadeado") + "<span>Valor de produtos do catálogo disponível apenas para usuários</span></div>" +
@@ -319,7 +319,7 @@
         '<section class="sp-bloco sp-nokit"><h4>No kit</h4>' + (t.length ? '<div class="sp-itens">' + t.map(function (it, k) {
           var p = P[it.i]; return '<div class="sp-item"><img src="' + esc(foto(p.fotos[0])) + '" alt=""><span><strong>' + esc(p.nome) + "</strong><small>" + brl(custoDe(p)) + ' cada</small></span><span class="sp-qtd-ctl"><button type="button" data-kit-menos="' + k + '" aria-label="Uma a menos">−</button><b>' + it.q + '</b><button type="button" data-kit-mais="' + k + '" aria-label="Uma a mais">+</button></span></div>';
         }).join("") + "</div>" : '<p class="sp-vazio">Nenhuma unidade no kit. Clique em <strong>+</strong> numa unidade ao lado.</p>') +
-        '<dl class="sp-kit-num"><div><dt>Custo do kit</dt><dd>' + brl(custo) + '</dd></div><div><dt>Estoque do kit</dt><dd>' + (t.length ? "Disponível no galpão" : "—") + "</dd></div></dl>" +
+        '<dl class="sp-kit-num"><div><dt>Custo do kit (exemplo)</dt><dd>' + brl(custo) + '</dd></div><div><dt>Estoque do kit</dt><dd>' + (t.length ? "Disponível no galpão" : "—") + "</dd></div></dl>" +
         '<label class="sp-rot">Foto do kit</label><div class="sp-kit-foto">' + (t.length && st.kitFoto ? ftHtml({ colagem: t.map(function (it) { return P[it.i].fotos[0]; }) }) : '<span class="sp-ft sp-ft-vazia">Foto do kit</span>') +
         '<span class="sp-linha-btn"><button type="button" class="sp-ia" data-kit-foto' + (t.length ? "" : " disabled") + '>✦ Montar com as fotos</button><button type="button" class="sp-ia" data-aba>Enviar foto</button></span></div>' +
         '<label class="sp-rot">Nome do kit</label><div class="sp-linha"><input type="text" readonly value="' + esc(st.kitNome || "") + '" placeholder="Kit 10 escovas + 2 toucas" aria-label="Nome do kit"><button type="button" class="sp-ia" data-kit-ia' + (t.length ? "" : " disabled") + '>✦ Gerar com IA</button></div>' +
@@ -401,7 +401,7 @@
           "<p><span>Comissão e taxa " + (st.canal === "ml" ? "do " : "da ") + c.nome + "</span><b>− " + brl(r.c.taxa) + "</b></p>" +
           (r.c.frete ? "<p><span>Frete pago por você</span><b>− " + brl(r.c.frete) + "</b></p>" : "") +
           '<p class="forte"><span>Você recebe</span><b>' + brl(r.c.recebe) + "</b></p>" +
-          "<p><span>Custo do produto</span><b>− " + brl(r.custo) + "</b></p>" +
+          "<p><span>Custo do produto (exemplo)</span><b>− " + brl(r.custo) + "</b></p>" +
           '<div class="sp-lucro ' + (r.c.lucro < 0 ? "neg" : "") + '"><span>Seu lucro</span><b>' + brl(r.c.lucro) + "</b><small>" + r.c.margem.toFixed(0) + "% do preço</small></div>"
         ) : "<p>Preço sem margem possível.</p>") + "</div></div>" +
         '<p class="sp-info">ⓘ As promoções ficam em rascunho até a ativação em Marketing.</p></section>' +
