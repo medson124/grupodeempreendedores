@@ -397,6 +397,8 @@ SIMULADOR = [
      "fotos": ["a132414b-6bc4-4a8d-8350-56d97e1b7680", "19b4e6b4-d9ae-41fb-a05a-5b9e63b80de1",
                "157e1abe-c51e-4a9c-b6d2-c24b72624e4c"],
      "variacoes": "45 AH e 60 AH",
+     # Grade (Catálogo com variação): nome da variação e a foto dela no sistema.
+     "grade": [["45 AH", "157e1abe-c51e-4a9c-b6d2-c24b72624e4c"], ["60 AH", "19b4e6b4-d9ae-41fb-a05a-5b9e63b80de1"]],
      "titulos": [
          "Capa Isolante para Bateria Automotiva Proteção Térmica Universal 45Ah 60Ah",
          "Capa Térmica para Bateria de Carro Isolante Protege do Calor do Motor",
@@ -424,6 +426,8 @@ SIMULADOR = [
     {"id": "garrafa800", "nome": "Garrafa Térmica Inox 800 ml Quente e Frio", "custo": 20.00, "peso": 0.6,
      "fotos": ["d4a46778-a742-4d46-9f63-00c3d6811dae", "aeb7ff1a-2361-412e-ac01-c7defbfcd3a2"],
      "variacoes": "Bege, Vermelha, Preta e Rosa",
+     "grade": [["Bege", "d4a46778-a742-4d46-9f63-00c3d6811dae"], ["Vermelha", "aeb7ff1a-2361-412e-ac01-c7defbfcd3a2"],
+               ["Preta", "d4a46778-a742-4d46-9f63-00c3d6811dae"], ["Rosa", "d4a46778-a742-4d46-9f63-00c3d6811dae"]],
      "titulos": [
          "Garrafa Térmica Inox 800ml Quente e Frio Isolamento Térmico",
          "Garrafa Térmica 800ml Aço Inox Conserva Bebidas Quentes e Geladas",

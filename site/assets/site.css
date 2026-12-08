@@ -907,3 +907,16 @@ button.sp-saldo { background: none; }
 button.sp-tema { background: none; cursor: pointer; }
 .sp-app-relampago, .sp-app-preco em, .sp-app-comprar b, .sp-app-cont, .sp-btn-roxo, .sp-paga, .sp-abas1 button.on, .sp-calc button.on, .sp-pcts button.on,
 .sp-btn-buscar, .sp-ia-cheio, .sp-teste, .sp-mk, .sp-avatar, .sp-un button, .sp-fotos figure b, .sp-pix-sim, .sp-badge, .sp-passos li.on span, .sp-toast { color: #fff !important; }
+.sp-var-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-var-chips span { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(124, 77, 255, .45); font-size: 12px; font-weight: 600; }
+.sp-var-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.sp-var { display: grid; grid-template-columns: auto 40px minmax(0, 1fr); gap: 8px; align-items: center; padding: 8px; border-radius: 10px; border: 1px solid var(--sp-linha); background: var(--sp-sup2); cursor: pointer; }
+.sp-var input { width: 18px; height: 18px; accent-color: #7c4dff; }
+.sp-var img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 6px; }
+.sp-var strong { display: block; font-size: 13px; }
+.sp-var small { color: var(--sp-suave); font-size: 11px; }
+.sp-app-var { margin-top: 8px; }
+.sp-app-var small { color: #666; font-size: 11px; }
+.sp-app-var div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.sp-app-var span { padding: 3px 9px; border: 1px solid #ddd; border-radius: 4px; font-size: 11.5px; color: #333; }
+.sp-app-var span.on { border-color: var(--mk); color: var(--mk); font-weight: 700; }
