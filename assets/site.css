@@ -594,3 +594,5 @@ section[id] { scroll-margin-top: 84px; }
 .topo-acoes { flex: none; }
 .topo-acoes > * { flex: none; }
 @media (max-width: 420px) { .topo-acoes .botao.pequeno { padding: 8px 12px; font-size: 14px; } .topo-acoes { gap: 10px; } }
+.sim-missao { margin: -8px 0 24px; padding: 14px 18px; border-left: 4px solid var(--ciano); background: var(--sup); border-radius: 0 10px 10px 0; color: var(--texto); font-size: 18px; }
+.sim-missao span { color: var(--ciano); font-weight: 700; }

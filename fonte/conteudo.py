@@ -233,7 +233,9 @@ DUVIDAS = [
      "descrição, calcular as taxas de cada marketplace, decidir o preço, criar oferta relâmpago e cupom. "
      "No Sistema Pró, tudo isso é feito pelo sistema e o anúncio fica pronto em até 3 minutos. É uma "
      "ferramenta completa, feita para marketplace por um grupo de mais de 6.600 lojas. Você só escolhe o "
-     "produto. Simule abaixo e veja o sistema trabalhando.",
+     "produto. Esse sistema foi criado para quem nunca vendeu online conseguir realizar todas as etapas "
+     "de forma simples e funcional: um sistema que simplifica a sua vida. Simule abaixo e veja o sistema "
+     "trabalhando.",
      "", ("__simulador__", "")),
     ("Preciso ter estoque ou comprar produto antes?",
      "Não. O estoque fica nos nossos galpões. Você só paga o custo de fábrica do produto quando sai "
@@ -385,9 +387,9 @@ REELS_HISTORIA = ""
 # --- Simulador de subida de anúncios (08/12/2026, dono) ------------------------
 # Produtos reais do catálogo do Sistema Pró. "custo" = o valor que o seller paga (campo
 # "Valor que o seller paga" no cadastro). O cliente novo paga 20% abaixo disso nos primeiros
-# 30 dias. Fotos vêm direto do sistema (/midia/produtos/<id>). Peso em kg (frete do ML).
+# 30 dias. Fotos vêm direto do sistema (/midia/site/<id>, aberta só para foto de produto ativo). Peso em kg (frete do ML).
 # Se o custo mudar no sistema, atualize aqui.
-MIDIA_SISTEMA = "https://nfe.intermediacaologistica.com.br/midia/produtos/"
+MIDIA_SISTEMA = "https://nfe.intermediacaologistica.com.br/midia/site/"  # foto do produto ativo, sem login
 DESCONTO_NOVO = 20  # %
 SIMULADOR_MARGEM_PADRAO = 30
 SIMULADOR = [
