@@ -107,6 +107,8 @@
     var N_PEDIDO = 2600417;
     function novoPedido(i, q, canal) { return { n: "#" + (N_PEDIDO++), i: i, q: q, canal: canal, status: "pagar" }; }
     st.pedidos = [novoPedido(0, 1, "shopee"), novoPedido(2, 2, "ml"), novoPedido(4, 1, "tiktok"), novoPedido(3, 3, "shein")];
+    // Toda movimentação da carteira guarda o saldo antes e o saldo depois (extrato).
+    function mov(desc, valor) { var antes = st.saldo; st.saldo = Math.round((st.saldo + valor) * 100) / 100; st.extrato.push({ d: desc, v: valor, antes: antes, depois: st.saldo }); }
     function valorPedido(pd) { return Math.round(custoDe(P[pd.i]) * pd.q * 100) / 100; }
 
     function aviso(txt) {
@@ -205,7 +207,7 @@
       if (st.pix === "gerado") {
         h += '<div class="sp-pix"><div class="sp-pix-qr">' + qrFalso() + '<span class="sp-pix-sim">SIMULAÇÃO</span></div><div><p class="sp-pix-valor">' + brl(st.valorPix) + '</p><p>Escaneie o QR Code no app do seu banco ou use o Pix copia e cola.</p><div class="sp-select sp-mono">Código de exemplo: não é uma cobrança</div><p class="sp-pix-espera"><span class="sp-gira"></span> Aguardando o pagamento…</p><button type="button" class="sp-btn sp-btn-roxo" data-pix-pago>Já paguei (simular)</button><button type="button" class="sp-btn-cinza" data-pix-cancelar>Cancelar</button></div></div>';
       } else if (st.pix === "pago") {
-        h += '<div class="sp-pix-ok"><span>' + ic("check") + '</span><h4>Pagamento recebido!</h4><p><strong>' + brl(st.ultimoPix) + "</strong> caiu na sua carteira.</p><div class=\"sp-linha-btn\"><button type=\"button\" class=\"sp-btn sp-btn-roxo\" data-menu=\"pedidos\">" + (st.pedidos.some(function (p) { return p.status === "pagar"; }) ? "Pagar meus pedidos" : "Ver meus pedidos") + "</button><button type=\"button\" class=\"sp-btn-cinza\" data-pix-novo>Colocar mais saldo</button></div></div>";
+        h += '<div class="sp-pix-ok"><span>' + ic("check") + '</span><h4>Pagamento recebido!</h4><p><strong>' + brl(st.ultimoPix) + "</strong> caiu na sua carteira.</p>" + recibo(st.reciboPix) + "<div class=\"sp-linha-btn\"><button type=\"button\" class=\"sp-btn sp-btn-roxo\" data-menu=\"pedidos\">" + (st.pedidos.some(function (p) { return p.status === "pagar"; }) ? "Pagar meus pedidos" : "Ver meus pedidos") + "</button><button type=\"button\" class=\"sp-btn-cinza\" data-pix-novo>Colocar mais saldo</button></div></div>";
       } else {
         h += '<label class="sp-rot">Quanto você quer colocar?</label><div class="sp-pcts sp-valores-pix">' + [50, 100, 200, 500, 1000].map(function (v) { return '<button type="button" data-pix-valor="' + v + '" class="' + (v === st.valorPix ? "on" : "") + '">' + brl(v) + "</button>"; }).join("") +
           '<label class="sp-outro">outro R$ <input type="number" min="10" max="50000" data-pix-outro value="' + ([50, 100, 200, 500, 1000].indexOf(st.valorPix) < 0 ? st.valorPix : "") + '" aria-label="Outro valor"></label></div>' +
@@ -214,7 +216,7 @@
       h += "</section></div>" +
         '<section class="sp-bloco sp-auto' + (st.autoPag ? " on" : "") + '"><div class="sp-bloco-cab"><div><h4>Pagamento automático ' + (st.autoPag ? "ligado" : "desligado") + "</h4><p>" + (st.autoPag ? "Cada pedido é pago sozinho quando chega, se houver saldo." : "Ligado, cada pedido é pago sozinho quando chega, se houver saldo.") + '</p></div><button type="button" class="sp-btn ' + (st.autoPag ? "sp-btn-contorno" : "sp-btn-roxo") + ' sp-publicar" data-auto>' + (st.autoPag ? "Desligar" : "Ligar") + "</button></div>" +
         '<p class="sp-auto-dica">Com o pagamento automático, você não precisa entrar no sistema para pagar: a venda chega, o saldo paga e o galpão já despacha.</p></section>' +
-        '<section class="sp-bloco"><h4>Extrato</h4>' + (st.extrato.length ? '<div class="sp-rolar"><table class="sp-tab sp-extrato"><tbody>' + st.extrato.slice().reverse().map(function (e) { return "<tr><th>" + esc(e[0]) + '</th><td class="' + (e[1] < 0 ? "neg" : "pos") + '">' + (e[1] < 0 ? "− " : "+ ") + brl(Math.abs(e[1])) + "</td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="sp-vazio">Nenhuma movimentação ainda.</p>') + "</section>";
+        '<section class="sp-bloco"><h4>Extrato</h4>' + (st.extrato.length ? '<div class="sp-rolar"><table class="sp-tab sp-extrato"><thead><tr><th>Movimentação</th><th>Saldo antes</th><th>Valor</th><th>Saldo depois</th></tr></thead><tbody>' + st.extrato.slice().reverse().map(function (e) { return "<tr><th>" + esc(e.d) + "</th><td>" + brl(e.antes) + '</td><td class="' + (e.v < 0 ? "neg" : "pos") + '">' + (e.v < 0 ? "− " : "+ ") + brl(Math.abs(e.v)) + '</td><td class="sp-depois">' + brl(e.depois) + "</td></tr>"; }).join("") + "</tbody></table></div>" : '<p class="sp-vazio">Nenhuma movimentação ainda.</p>') + "</section>";
       return h;
     }
 
@@ -228,6 +230,7 @@
         (aPagar.length ? '<div class="sp-aviso-ped"><strong>' + aPagar.length + (aPagar.length > 1 ? " pedidos aguardam" : " pedido aguarda") + " pagamento</strong><span>Selecione e pague com o saldo da carteira.</span></div>" : "") +
         '<div class="sp-ped-barra"><label class="sp-check"><input type="checkbox" data-sel-todos' + (aPagar.length && sel.length === aPagar.length ? " checked" : "") + '> Selecionar todos a pagar</label><span>Saldo: <strong>' + brl(st.saldo) + "</strong></span>" +
         '<button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-pagar' + (sel.length ? "" : " disabled") + ">Pagar " + (sel.length ? sel.length + (sel.length > 1 ? " pedidos" : " pedido") + " · " + brl(total) : "pedidos") + "</button></div>" +
+        (st.reciboPed ? '<div class="sp-recibo-box"><h5>Último pagamento</h5>' + recibo(st.reciboPed) + "</div>" : "") +
         '<div class="sp-pedidos">' + st.pedidos.slice().reverse().map(function (pd) {
           var p = P[pd.i], stt = STATUS[pd.status], c = CANAIS[pd.canal];
           return '<article class="sp-ped"><label class="sp-check">' + (pd.status === "pagar" ? '<input type="checkbox" data-sel="' + pd.n + '"' + (st.selecionados[pd.n] ? " checked" : "") + ' aria-label="Selecionar pedido ' + pd.n + '">' : "") + '</label><img src="' + esc(foto(p.fotos[0])) + '" alt="" loading="lazy"><div class="sp-ped-txt"><strong>' + esc(p.nome) + '</strong><small><span class="sp-mk-ic" style="background:' + c.fundo + ";color:" + (pd.canal === "ml" ? "#2d3277" : "#fff") + '">' + c.letra + "</span> " + c.nome + " · pedido " + pd.n + " · " + pd.q + (pd.q > 1 ? " unidades" : " unidade") + "</small>" +
@@ -240,9 +243,18 @@
     function pagarSozinho() {
       if (!st.autoPag) return 0;
       var pagos = [];
-      st.pedidos.forEach(function (pd) { if (pd.status === "pagar" && valorPedido(pd) <= st.saldo + 0.001) { st.saldo = Math.round((st.saldo - valorPedido(pd)) * 100) / 100; st.extrato.push(["Pagamento automático do pedido " + pd.n, -valorPedido(pd)]); delete st.selecionados[pd.n]; pagos.push(pd); } });
-      if (pagos.length) despachar(pagos);
+      st.pedidos.forEach(function (pd) { if (pd.status === "pagar" && valorPedido(pd) <= st.saldo + 0.001) { mov("Pagamento automático do pedido " + pd.n + " (" + P[pd.i].nome + ")", -valorPedido(pd)); delete st.selecionados[pd.n]; pagos.push(pd); } });
+      if (pagos.length) { var tot2 = pagos.reduce(function (a, p) { return a + valorPedido(p); }, 0); st.reciboPed = [["Saldo antes", Math.round((st.saldo + tot2) * 100) / 100]].concat(pagos.map(function (p) { return ["Pedido " + p.n + " · " + P[p.i].nome + " (automático)", -valorPedido(p)]; })).concat([["Total pago", -tot2, 2], ["Saldo agora", st.saldo, 1]]); despachar(pagos); }
       return pagos.length;
+    }
+    // Recibo: linhas [texto, valor, tipo] (tipo 1 = saldo final, 2 = total).
+    function recibo(linhas) {
+      if (!linhas) return "";
+      return '<dl class="sp-recibo">' + linhas.map(function (l) {
+        var cls = l[2] === 1 ? "final" : l[2] === 2 ? "total" : l[1] < 0 ? "neg" : "";
+        var val = l[2] === 1 || l[0] === "Saldo antes" ? brl(l[1]) : (l[1] < 0 ? "− " : "+ ") + brl(Math.abs(l[1]));
+        return '<div class="' + cls + '"><dt>' + esc(l[0]) + "</dt><dd>" + val + "</dd></div>";
+      }).join("") + "</dl>";
     }
     function despachar(lista) {
       lista.forEach(function (pd) { pd.status = "pago"; });
@@ -528,8 +540,9 @@
         var sel = st.pedidos.filter(function (p) { return p.status === "pagar" && st.selecionados[p.n]; }), tot = sel.reduce(function (a, p) { return a + valorPedido(p); }, 0);
         if (!sel.length) return;
         if (tot > st.saldo + 0.001) { aviso("Saldo insuficiente: faltam " + brl(tot - st.saldo) + ". Coloque saldo na Carteira."); return; }
-        st.saldo = Math.round((st.saldo - tot) * 100) / 100; st.extrato.push(["Pagamento de " + sel.length + (sel.length > 1 ? " pedidos" : " pedido"), -tot]);
-        sel.forEach(function (p) { delete st.selecionados[p.n]; }); despachar(sel); desenhar(); aviso("Pago! O galpão já está separando."); return;
+        st.reciboPed = [["Saldo antes", st.saldo]].concat(sel.map(function (p) { return ["Pedido " + p.n + " · " + P[p.i].nome, -valorPedido(p)]; }));
+        mov("Pagamento de " + sel.length + (sel.length > 1 ? " pedidos: " : " pedido: ") + sel.map(function (p) { return p.n; }).join(", "), -tot);
+        st.reciboPed.push(["Total pago", -tot, 2]); st.reciboPed.push(["Saldo agora", st.saldo, 1]); sel.forEach(function (p) { delete st.selecionados[p.n]; }); despachar(sel); desenhar(); aviso("Pago " + brl(tot) + ". Saldo antes: " + brl(st.reciboPed[0][1]) + " → saldo agora: " + brl(st.saldo) + ". O galpão já está separando."); return;
       }
       if (d.bloq != null) { aviso("Valor de produtos do catálogo disponível apenas para usuários. Teste um dos 5 primeiros."); return; }
       if (d.aba != null || d.cat != null) { aviso("Na sua conta, isto abre de verdade. Aqui, clique em Cadastrar num dos 5 primeiros produtos."); return; }
@@ -558,7 +571,7 @@
       if (d.publicar != null) { subir(false); return; }
       if (d.publicarTodos != null) { subir(true); return; }
     });
-    function receberPix() { st.saldo = Math.round((st.saldo + st.valorPix) * 100) / 100; st.ultimoPix = st.valorPix; st.extrato.push(["Pix recebido", st.valorPix]); st.pix = "pago"; var auto = pagarSozinho(); if (st.tela === "carteira") desenhar(); aviso("Pagamento recebido: " + brl(st.valorPix) + " na carteira." + (auto ? " O pagamento automático já pagou " + auto + (auto > 1 ? " pedidos." : " pedido.") : "")); }
+    function receberPix() { var antesPix = st.saldo; mov("Pix recebido", st.valorPix); st.ultimoPix = st.valorPix; st.reciboPix = [["Saldo antes", antesPix], ["Pix recebido", st.valorPix]]; st.pix = "pago"; var saldoPix = st.saldo, auto = pagarSozinho(); if (auto) st.reciboPix.push(["Pagamento automático de " + auto + (auto > 1 ? " pedidos" : " pedido"), -(Math.round((saldoPix - st.saldo) * 100) / 100)]); st.reciboPix.push(["Saldo agora", st.saldo, 1]); if (st.tela === "carteira") desenhar(); aviso("Pagamento recebido: " + brl(st.valorPix) + " na carteira." + (auto ? " O pagamento automático já pagou " + auto + (auto > 1 ? " pedidos." : " pedido.") : "")); }
     raiz.addEventListener("change", function (ev) {
       var t = ev.target;
       if (t.dataset.var) { st.varOff[t.dataset.var] = !t.checked; desenhar(); aviso(t.checked ? "Variação ligada: ela aparece como opção no anúncio." : "Variação desligada: ela não aparece no anúncio."); return; }
