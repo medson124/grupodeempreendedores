@@ -1092,3 +1092,12 @@ select.sp-envio option { color: #111; }
 .sp-ult-i strong { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sp-ult-i small { color: var(--sp-suave); font-size: 12px; }
 .sp-ult-i em { font-style: normal; }
+
+/* Planos na primeira tela das instruções do simulador (09/12/2026) */
+.sp-planos { display: grid; gap: 8px; margin-top: 12px; }
+.sp-plano { border: 1px solid var(--sp-linha); border-radius: 12px; padding: 10px 12px; text-align: left; }
+.sp-plano b { font-size: 15px; color: var(--sp-texto); }
+.sp-plano-n { float: right; font-size: 11.5px; font-weight: 700; color: #fff; background: #7c4dff; border-radius: 999px; padding: 2px 8px; margin-left: 6px; }
+.sp-plano p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--sp-texto); }
+.sp-plano-voce { opacity: .75; font-size: 12.5px !important; }
+.sp-plano-top { border-color: rgba(124, 77, 255, .7); background: rgba(124, 77, 255, .08); }

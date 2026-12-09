@@ -179,13 +179,21 @@
     };
     // Instruções de uso (08/12/2026, dono): aparecem na primeira vez; o "?" do topo abre de novo.
     var TOUR = [
+      // 09/12/2026 (dono): antes do passo a passo, o que a equipe faz em cada plano
+      ["Este é o simulador da Plataforma Pró", "Por ele você sobe os produtos nas suas lojas. Mas você não faz isso sozinho: <strong>nossa equipe sobe os anúncios para você, automaticamente</strong>." +
+        '<div class="sp-planos">' +
+        '<div class="sp-plano"><b>Básico</b><span class="sp-plano-n">200 anúncios</span><p>Nossa equipe sobe <strong>200 anúncios</strong> na sua loja, com títulos, fotos e descrições exclusivas e a <strong>logomarca da sua loja</strong>.</p><p class="sp-plano-voce">Você cria a loja, integra no sistema e cuida de subir e baixar os preços e as ofertas.</p></div>' +
+        '<div class="sp-plano"><b>Intermediário</b><span class="sp-plano-n">400 por loja · 2 lojas</span><p>Nas <strong>duas lojas que você escolher</strong>, nossa equipe sobe <strong>400 anúncios em cada uma</strong>, exclusivos e com a sua logomarca.</p><p class="sp-plano-voce">Você cria as lojas, integra no sistema e cuida dos preços e das ofertas.</p></div>' +
+        '<div class="sp-plano sp-plano-top"><b>Premium</b><span class="sp-plano-n">600 por loja · todos os marketplaces</span><p>Nossa equipe <strong>cria a sua loja em todos os marketplaces</strong>, sobe <strong>600 anúncios em cada uma</strong> e faz as operações de margem, oferta relâmpago e descontos.</p><p class="sp-plano-voce">Você tem um <strong>funcionário dentro da empresa</strong> à sua disposição para cuidar de tudo na sua loja.</p></div>' +
+        "</div>"],
       ["Bem-vindo ao Sistema Pró", "Esta é uma simulação do sistema por dentro, igual ao que o seller usa. Pode clicar à vontade: nada é publicado de verdade."],
       ["1. Escolha um produto", "No <strong>Catálogo de produtos</strong>, os 5 primeiros estão liberados para o teste. Clique em <strong>Cadastrar</strong> em um deles."],
       ["2. Escolha a loja", "Escolha Shopee, Mercado Livre, TikTok Shop ou SHEIN. O sistema já preenche título, descrição, fotos e preço."],
       ["3. Mexa e veja o preço mudar", "Troque a <strong>margem</strong>, o <strong>envio</strong> e as <strong>promoções</strong>: o preço, o lucro e a prévia no celular mudam na hora."],
       ["4. Publique", "Clique em <strong>Publicar</strong> e veja o anúncio subir em até 3 minutos. Depois, chega uma venda em <strong>Pedidos</strong>."],
       ["5. Carteira e Pedidos", "No menu ao lado: em <strong>Carteira</strong> você coloca saldo por Pix; em <strong>Pedidos</strong> você paga e o galpão despacha."],
-      ["Dica", "Cada botão mostra uma mensagem 💡 explicando o que ele faz. Para ver estas instruções de novo, toque no <strong>?</strong> lá em cima."]
+      ["Dica", "Cada botão mostra uma mensagem 💡 explicando o que ele faz. Para ver estas instruções de novo, toque no <strong>?</strong> lá em cima."],
+      ["Você também pode subir os seus", "Além dos anúncios que a nossa equipe sobe automaticamente, <strong>você também pode subir anúncios manualmente</strong>, por dentro do sistema, quando quiser: escolhe o produto, a loja e a margem e publica, como neste simulador."]
     ];
     function abrirTour() { st.tourPasso = 0; st.janela = "tour"; desenhar(); }
     function fecharTour() { st.janela = null; try { localStorage.setItem("sp_tour_visto", "1"); } catch (e) {} desenhar(); }
