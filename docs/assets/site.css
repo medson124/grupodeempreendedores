@@ -1022,3 +1022,26 @@ select.sp-envio option { color: #111; }
   .sp-palco-direto .sp-moldura { height: calc(100dvh - 64px); border-radius: 0; border-left: 0; border-right: 0; }
   .simulador-direto .sim-nota { padding: 0 16px; }
 }
+/* Instruções de uso do simulador */
+.sp-ajuda-btn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(124, 77, 255, .6); background: rgba(124, 77, 255, .18); font: 800 15px system-ui, sans-serif; cursor: pointer; }
+.sp-tour-n { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--sp-lilas) !important; text-transform: uppercase; }
+.sp-tour-txt { font-size: 15px; line-height: 1.5; color: var(--sp-texto) !important; }
+.sp-tour-txt strong { color: var(--sp-lilas); }
+.sp-tour-pontos { display: flex; gap: 6px; justify-content: center; margin: 4px 0; }
+.sp-tour-pontos i { width: 8px; height: 8px; border-radius: 50%; background: var(--sp-trilho); }
+.sp-tour-pontos i.on { background: #7c4dff; width: 20px; border-radius: 999px; }
+.sp-tour-botoes { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.sp-tour-botoes > span { display: flex; gap: 8px; }
+
+/* Simulador de margens no computador: perguntas à esquerda, resultado à direita */
+.so-margens { max-width: 1240px; }
+.so-margens .giro { max-width: none; width: 100%; }
+@media (min-width: 900px) {
+  .so-margens .giro-caixa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 48px; align-content: start; }
+  .so-margens .giro-caixa > * { grid-column: 1; }
+  .so-margens .giro-caixa > .giro-lucros { grid-column: 2; grid-row: 1 / span 6; margin-top: 0; padding-top: 0; border-top: 0; }
+  .so-margens .giro-caixa > .giro-explica, .so-margens .giro-caixa > .miudo { grid-column: 1 / -1; }
+}
+.so-margens .giro-caixa { max-width: none; padding: clamp(18px, 3vw, 32px); }
+.so-margens .giro-corpo { display: block; }
+@media (min-width: 900px) { .so-margens .giro-caixa { column-gap: 56px; } }
