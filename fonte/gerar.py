@@ -353,8 +353,21 @@ def simulador(sufixo: str = "") -> str:
     <p class="lead">Em <strong>até 3 minutos</strong> o seu anúncio está no ar. O Sistema Pró é uma ferramenta completa, feita para marketplace por um grupo de <strong>mais de 6.600 lojas</strong>. Título, fotos, descrição, preço, oferta relâmpago e cupom: <strong>todo o trabalho de precificação e de desconto é do sistema</strong>. Você só escolhe o produto.</p>
   </div>
   <p class="sim-missao">Esse sistema foi criado para <strong>quem nunca vendeu online</strong> conseguir realizar todas as etapas de forma simples e funcional. <span>Um sistema que simplifica a sua vida.</span></p>
-  <div class="sp-app" data-app>
-    <noscript><p class="sp-sem-js">Abra esta página com o JavaScript ligado para usar o simulador.</p></noscript>
+  <div class="sp-entrada" data-entrada>
+    <div class="sp-entrada-txt">
+      <p class="sp-entrada-selo">Simulação do Sistema Pró</p>
+      <h3>Veja o sistema por dentro, do jeito que o seller vê no celular</h3>
+      <p>Escolha um produto, publique o anúncio, coloque saldo e pague pedidos. Nada é publicado de verdade.</p>
+      <button type="button" class="botao" data-entrar>Entrar na simulação</button>
+    </div>
+    <div class="sp-entrada-tela" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div class="sp-palco" data-palco hidden>
+    <div class="sp-palco-topo"><span>Simulação do Sistema Pró</span><button type="button" data-sair>Sair da simulação ✕</button></div>
+    <div class="sp-app" data-app>
+      <noscript><p class="sp-sem-js">Abra esta página com o JavaScript ligado para usar o simulador.</p></noscript>
+    </div>
+    <div class="sp-palco-fim"><button type="button" class="botao" data-sair>Sair da simulação</button></div>
   </div>
   <p class="miudo sim-nota">Simulação: a tela é igual à do Sistema Pró, com produtos e fotos do catálogo real. Os custos e preços são ilustrativos; os valores reais aparecem dentro do sistema. Os 5 primeiros produtos estão liberados para testar; o valor dos demais fica disponível apenas para usuários. As contas usam as tabelas de taxas que o sistema usa (loja CNPJ, Mercado Livre Clássico). Nada é publicado de verdade.</p>
   <div class="botoes sim-fim">{botao("Quero o sistema trabalhando para mim", "#planos", levar_origem=False)}</div>
