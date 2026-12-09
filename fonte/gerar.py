@@ -698,6 +698,50 @@ def plataforma(p: dict) -> str:
                   historia="" if (direto or p["oferta"] == "30off") else link(casa["caminho"]))
 
 
+# --- Links só dos simuladores (08/12/2026, dono: "um link de cada parte para mandar ao cliente") ---
+SIMULADOR_SISTEMA = "simulador"
+SIMULADOR_MARGENS = "simulador-de-margens"
+
+
+def topo_simples() -> str:
+    return '<header class="topo topo-simples"><span class="marca-topo">Samuel <span>Importador</span></span></header>'
+
+
+def pagina_simulador_sistema() -> str:
+    corpo = f"""
+{topo_simples()}
+<main class="so-simulador">
+<section class="simulador simulador-direto" id="simule-anuncio" data-simulador aria-label="Simulação do Sistema Pró">
+  <div class="sp-palco sp-palco-direto" data-palco>
+    <div class="sp-app" data-app>
+      <noscript><p class="sp-sem-js">Abra esta página com o JavaScript ligado para usar o simulador.</p></noscript>
+    </div>
+  </div>
+  <p class="miudo sim-nota">Simulação: a tela é igual à do Sistema Pró, com produtos e fotos do catálogo real. Os custos e preços são ilustrativos; os valores reais aparecem dentro do sistema. Nada é publicado de verdade.</p>
+</section>
+<script type="application/json" id="simulador-dados">{simulador_dados()}</script>
+</main>"""
+    return pagina("Simulador do Sistema Pró | Samuel Importador",
+                  "Veja o Sistema Pró por dentro: escolha um produto, publique o anúncio, coloque saldo e pague pedidos.",
+                  corpo, origem="", imagem_social=social("samuel"))
+
+
+def pagina_simulador_margens() -> str:
+    calc = giro("link").replace("<details ", "<details open ", 1)
+    corpo = f"""
+{topo_simples()}
+<main class="so-simulador">
+<section class="faixa so-margens">
+  <h1 class="so-titulo">Simulador de giro e de margem</h1>
+  <p class="lead">Veja quanto o seu caixa para produtos gira em vendas no mês e quanto sobra de lucro.</p>
+  {calc}
+</section>
+</main>"""
+    return pagina("Simulador de margens | Samuel Importador",
+                  "Simule quanto o seu caixa gira em vendas no mês e quanto sobra de lucro.",
+                  corpo, origem="", imagem_social=social("samuel"))
+
+
 def htaccess() -> str:
     linhas = ["# Gerado por fonte/gerar.py", "Options -Indexes", "DirectoryIndex index.html",
               "RewriteEngine On", "RewriteCond %{HTTPS} off",
@@ -710,7 +754,8 @@ def htaccess() -> str:
     linhas.append("# Maiúsculas e minúsculas: /TikTok, /Instagram... vão para o endereço certo")
     for velho, novo in C.REDIRECIONAR.items():
         linhas.append(f"RewriteRule ^{re.escape(velho)}/?$ /{novo} [NC,R=301,L]")
-    caminhos = [h["caminho"] for h in C.HOMES if h["caminho"]] + [p["caminho"] for p in C.PLATAFORMAS]
+    caminhos = ([h["caminho"] for h in C.HOMES if h["caminho"]] + [p["caminho"] for p in C.PLATAFORMAS]
+                + [SIMULADOR_SISTEMA, SIMULADOR_MARGENS])
     for c in caminhos:
         linhas.append(f"RewriteCond %{{REQUEST_URI}} !^/{re.escape(c)}(/.*)?$")
         linhas.append(f"RewriteRule ^{re.escape(c)}(/.*)?$ /{c}/ [NC,R=301,L]")
@@ -753,6 +798,8 @@ def main() -> None:
         escrever(h["caminho"], home(h))
     for p in C.PLATAFORMAS:
         escrever(p["caminho"], plataforma(p))
+    escrever(SIMULADOR_SISTEMA, pagina_simulador_sistema())
+    escrever(SIMULADOR_MARGENS, pagina_simulador_margens())
     if TESTE:
         (SAIDA / ".nojekyll").write_text("")
     if not PREVIA and not TESTE:

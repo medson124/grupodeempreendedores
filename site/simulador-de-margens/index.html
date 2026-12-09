@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Simulador de margens | Samuel Importador</title>
+<meta name="description" content="Simule quanto o seu caixa gira em vendas no mês e quanto sobra de lucro.">
+<meta name="theme-color" content="#0b0f14">
+<meta property="og:title" content="Simulador de margens | Samuel Importador">
+<meta property="og:description" content="Simule quanto o seu caixa gira em vendas no mês e quanto sobra de lucro.">
+<meta property="og:image" content="https://grupodeempreendedores.com.br/assets/img/samuel-helicoptero-2.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=98048627">
+</head>
+<body data-origem="" data-padrao="site">
+
+<header class="topo topo-simples"><span class="marca-topo">Samuel <span>Importador</span></span></header>
+<main class="so-simulador">
+<section class="faixa so-margens">
+  <h1 class="so-titulo">Simulador de giro e de margem</h1>
+  <p class="lead">Veja quanto o seu caixa para produtos gira em vendas no mês e quanto sobra de lucro.</p>
+  <details open class="giro" data-calc-giro data-lo="3.5" data-hi="4.0">
+  <summary><span class="botao contorno">Simular o meu giro e o meu lucro</span><span class="giro-dica">Veja quanto o seu caixa para produtos gira em vendas no mês, quanto sobra de lucro e por que margem de lucro é diferente de giro.</span></summary>
+  <div class="giro-corpo">
+  <div class="giro-caixa">
+    <p class="giro-pergunta">Quanto você tem de caixa para comprar produtos?</p>
+    <div class="giro-chips"><button type="button" data-giro-v="1000">R$ 1 mil</button><button type="button" data-giro-v="2000" aria-pressed="true">R$ 2 mil</button><button type="button" data-giro-v="5000">R$ 5 mil</button><button type="button" data-giro-v="10000">R$ 10 mil</button><button type="button" data-giro-v="20000">R$ 20 mil</button></div>
+    <label class="giro-outro" for="giro-valor-link">Outro valor: R$ <input id="giro-valor-link" type="number" min="100" step="100" inputmode="numeric" value="2000"></label>
+    <div class="giro-barras" aria-hidden="true">
+      <div><span>Seu caixa</span><i class="giro-b-caixa"></i></div>
+      <div><span>Giro no mês</span><i class="giro-b-mes"></i></div>
+    </div>
+    <p class="giro-resultado" role="status" aria-live="polite">Com <strong>R$ 2.000</strong> de caixa, você gira de <strong>R$ 7.000 a R$ 8.000</strong> em vendas por mês, com a loja em processo de escala.</p>
+    <div class="giro-lucros">
+      <p class="giro-pergunta">E quanto sobra de lucro no fim do mês?</p>
+      <p class="giro-sub">Escolha a sua margem de lucro por venda:</p>
+      <div class="giro-chips giro-margens"><button type="button" data-margem="5" aria-pressed="false">5%</button><button type="button" data-margem="10" aria-pressed="true">10%</button><button type="button" data-margem="15" aria-pressed="false">15%</button><button type="button" data-margem="20" aria-pressed="false">20%</button></div>
+      <ul class="giro-duas" role="status" aria-live="polite">
+        <li><span><strong>Margem do produto</strong>o que você ganha em cada venda</span><b><span class="giro-m">10%</span><small class="giro-por100">R$ 10 a cada R$ 100 vendidos</small></b></li>
+        <li><span><strong>Margem do giro no mês</strong>a mesma margem repetida a cada volta do dinheiro</span><b><span class="giro-lucro">—</span><small>de lucro no mês</small></b></li>
+      </ul>
+      <p class="giro-sub giro-media">Na média, os sellers da plataforma ganham cerca de 9% por venda, depois das taxas do marketplace, do frete e do custo do produto (antes do imposto e do plano).</p>
+      <p class="aviso-vendas"><strong>Importante: as vendas dependem 100% dos marketplaces.</strong> Quem traz o cliente e faz a venda acontecer são os marketplaces (Shopee, Mercado Livre, TikTok Shop e outros). A nossa empresa realiza apenas os envios e os serviços: produto, estoque, embalagem, nota fiscal e envio. Não garantimos quantidade de vendas nem lucro. Os valores acima são só uma simulação.</p>
+    </div>
+    <div class="giro-explica">
+      <p><strong>Margem de lucro não é a mesma coisa que giro.</strong> A margem de lucro é quanto você ganha em cada venda. O giro é quantas vezes o mesmo dinheiro volta para o seu caixa no mês.</p>
+      <p>Como o mesmo dinheiro gira cerca de 3 vezes ou mais no mês, a margem de cada venda se repete a cada volta. Por isso uma margem de 10% por venda pode render bem mais do que 10% sobre o seu caixa no fim do mês.</p>
+    </div>
+    <p class="miudo">Simulação com a loja em processo de escala, e não no primeiro mês de loja nova. No começo, a loja nova tende a vender menos, até as plataformas conhecerem a sua loja e terem confiança de que você trabalha corretamente. Quando a loja é trabalhada do jeito certo, os marketplaces tendem a aumentar as vendas mês a mês, e muitas vezes elas chegam a dobrar de um mês para o outro, até a loja escalar. Quanto tempo isso leva depende de quantas lojas você tem e de quais marketplaces usa, porque cada um funciona de um jeito. O marketplace libera o dinheiro em cerca de 10 dias depois da venda (na Shopee, cerca de 8; no Mercado Livre, cerca de 13), e o mesmo dinheiro volta para comprar produtos várias vezes no mês. As vendas dependem da demanda dos marketplaces: são eles que trazem os clientes. A nossa empresa é responsável pelo produto e pelo envio, não pela quantidade de vendas. Não é promessa de ganho.</p>
+  </div>
+  
+  </div>
+</details>
+</section>
+</main>
+<script src="/assets/site.js?v=0f07d8cc"></script>
+
+</body>
+</html>

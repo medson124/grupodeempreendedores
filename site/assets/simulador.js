@@ -111,6 +111,8 @@
   document.querySelectorAll("[data-simulador]").forEach(function (sec) {
     var r = sec.querySelector("[data-app]"), palco = sec.querySelector("[data-palco]"), entrada = sec.querySelector("[data-entrada]");
     if (!r) return;
+    // Página só do simulador (/simulador): abre direto, sem "Entrar" e sem "Sair".
+    if (!entrada) { iniciar(r); return; }
     var iniciado = false;
     // "Entrar na simulação" abre o sistema em tela cheia, como no celular do seller; "Sair" volta à página.
     function entrar() {

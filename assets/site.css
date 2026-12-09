@@ -1008,3 +1008,17 @@ html.sp-travado, html.sp-travado body { overflow: hidden; }
 select.sp-envio { appearance: auto; -webkit-appearance: menulist; color: var(--sp-texto); font: inherit; cursor: pointer; }
 select.sp-envio option { color: #111; }
 .sp-app-parc { color: #16a34a; font-size: 11.5px; margin-top: 4px; }
+/* Páginas só dos simuladores (/simulador e /simulador-de-margens) */
+.topo-simples { justify-content: center; }
+.so-simulador { min-height: 70vh; }
+.simulador-direto { padding: 10px max(2vw, 8px) 24px; max-width: 1440px; margin: 0 auto; }
+.sp-palco-direto { position: static !important; display: block; background: none; padding: 0; }
+.sp-palco-direto .sp-app { padding: 0; max-width: none; }
+.sp-palco-direto .sp-moldura { height: calc(100dvh - 90px); min-height: 560px; }
+.so-titulo { font-size: clamp(32px, 5vw, 52px); }
+.so-margens .giro > summary { display: none; }
+@media (max-width: 860px) {
+  .simulador-direto { padding: 0 0 16px; }
+  .sp-palco-direto .sp-moldura { height: calc(100dvh - 64px); border-radius: 0; border-left: 0; border-right: 0; }
+  .simulador-direto .sim-nota { padding: 0 16px; }
+}
