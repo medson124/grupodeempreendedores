@@ -176,6 +176,18 @@
       relampago: "Oferta relâmpago: um desconto a mais por poucas horas, que puxa visitas.",
       cupom: "Cupom: o cliente aplica no carrinho e ganha um desconto por cima de tudo."
     };
+    // Instruções de uso (08/12/2026, dono): aparecem na primeira vez; o "?" do topo abre de novo.
+    var TOUR = [
+      ["Bem-vindo ao Sistema Pró", "Esta é uma simulação do sistema por dentro, igual ao que o seller usa. Pode clicar à vontade: nada é publicado de verdade."],
+      ["1. Escolha um produto", "No <strong>Catálogo de produtos</strong>, os 5 primeiros estão liberados para o teste. Clique em <strong>Cadastrar</strong> em um deles."],
+      ["2. Escolha a loja", "Escolha Shopee, Mercado Livre, TikTok Shop ou SHEIN. O sistema já preenche título, descrição, fotos e preço."],
+      ["3. Mexa e veja o preço mudar", "Troque a <strong>margem</strong>, o <strong>envio</strong> e as <strong>promoções</strong>: o preço, o lucro e a prévia no celular mudam na hora."],
+      ["4. Publique", "Clique em <strong>Publicar</strong> e veja o anúncio subir em até 3 minutos. Depois, chega uma venda em <strong>Pedidos</strong>."],
+      ["5. Carteira e Pedidos", "No menu ao lado: em <strong>Carteira</strong> você coloca saldo por Pix; em <strong>Pedidos</strong> você paga e o galpão despacha."],
+      ["Dica", "Cada botão mostra uma mensagem 💡 explicando o que ele faz. Para ver estas instruções de novo, toque no <strong>?</strong> lá em cima."]
+    ];
+    function abrirTour() { st.tourPasso = 0; st.janela = "tour"; desenhar(); }
+    function fecharTour() { st.janela = null; try { localStorage.setItem("sp_tour_visto", "1"); } catch (e) {} desenhar(); }
     // ---------- Partes fixas: menu ao lado e topo ----------
     function lateral() {
       var h = '<aside class="sp-lateral' + (st.menuAberto ? " aberto" : "") + '"><div class="sp-logo"><span class="sp-logo-ic">' + ic("caixa") + '</span>SISTEMA PRO</div>' +
@@ -190,7 +202,7 @@
     }
     function topo() {
       return '<header class="sp-topo"><button type="button" class="sp-hamb" data-hamb aria-label="Abrir o menu">' + ic("menu") + '</button>' +
-        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
+        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-ajuda-btn" data-tour aria-label="Como usar o simulador">?</button><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
         '<span class="sp-bandeira">🇧🇷</span><button type="button" class="sp-tema" data-tema aria-label="' + (st.claro ? "Usar o tema escuro" : "Usar o tema claro") + '">' + ic(st.claro ? "lua" : "sol") + "</button></span></header>";
     }
 
@@ -480,7 +492,13 @@
     function janela() {
       if (!st.janela) return "";
       var h = '<div class="sp-veu" data-fechar></div><div class="sp-janela" role="dialog" aria-modal="true">';
-      if (st.janela === "loja") {
+      if (st.janela === "tour") {
+        var pt = TOUR[st.tourPasso];
+        h += '<button type="button" class="sp-x" data-tour-fim aria-label="Fechar">×</button><p class="sp-tour-n">Como usar · ' + (st.tourPasso + 1) + " de " + TOUR.length + "</p><h4>" + pt[0] + '</h4><p class="sp-tour-txt">' + pt[1] + "</p>" +
+          '<div class="sp-tour-pontos">' + TOUR.map(function (_, k) { return "<i" + (k === st.tourPasso ? ' class="on"' : "") + "></i>"; }).join("") + "</div>" +
+          '<div class="sp-tour-botoes"><button type="button" class="sp-btn-cinza" data-tour-fim>Pular</button><span>' + (st.tourPasso ? '<button type="button" class="sp-btn-cinza" data-tour-voltar>Voltar</button>' : "") +
+          '<button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-tour-prox>' + (st.tourPasso === TOUR.length - 1 ? "Começar" : "Próximo") + "</button></span></div>";
+      } else if (st.janela === "loja") {
         h += '<button type="button" class="sp-x" data-fechar aria-label="Fechar">×</button><h4>Em qual loja cadastrar?</h4><p>Escolha o marketplace conectado.</p>' +
           ORDEM.map(function (k) { return '<button type="button" class="sp-op" data-escolher="' + k + '"><span class="sp-mk-ic" style="background:' + CANAIS[k].fundo + ";color:" + (k === "ml" ? "#2d3277" : "#fff") + '">' + CANAIS[k].letra + "</span>" + CANAIS[k].nome + "<i>→</i></button>"; }).join("");
       } else if (st.janela === "todos") {
@@ -539,6 +557,10 @@
     raiz.addEventListener("click", function (ev) {
       var b = ev.target.closest("button, [data-fechar]"); if (!b || !raiz.contains(b)) return;
       var d = b.dataset;
+      if (d.tour != null) { abrirTour(); return; }
+      if (d.tourProx != null) { if (st.tourPasso >= TOUR.length - 1) fecharTour(); else { st.tourPasso++; desenhar(); } return; }
+      if (d.tourVoltar != null) { st.tourPasso = Math.max(0, st.tourPasso - 1); desenhar(); return; }
+      if (d.tourFim != null) { fecharTour(); return; }
       if (d.tema != null) { st.claro = !st.claro; raiz.classList.toggle("sp-claro", st.claro); desenhar(); aviso(st.claro ? "Tema claro ligado: o sistema fica com fundo branco, bom para usar de dia." : "Tema escuro ligado: o sistema fica com fundo escuro, que cansa menos a vista."); return; }
       if (d.hamb != null) { st.menuAberto = !st.menuAberto; desenhar(); if (st.menuAberto) aviso("Menu: aqui ficam todas as abas do sistema."); return; }
       if (d.menu) {
@@ -591,6 +613,7 @@
         st.versaoTit = 0; st.versaoDesc = 0; st.versaoFoto = 0; st.capa = 0; st.promo = { desconto: false, relampago: false, cupom: false };
         st.zerar = true; desenhar(); aviso("Publicar produto " + naLoja(st.canal) + ": o sistema já preencheu título, descrição, fotos e preço. Confira e publique."); return;
       }
+      if (d.fechar != null && st.janela === "tour") { fecharTour(); return; }
       if (d.fechar != null) { clearInterval(timer); st.janela = null; if (st.subindoFim) { st.tela = "catalogo"; st.subindoFim = false; st.zerar = true; desenhar(); } else desenhar(); return; }
       if (d.voltar != null) { st.tela = st.prod === "kit" ? "criar" : "catalogo"; st.zerar = true; desenhar(); aviso("Voltou sem publicar. Nada foi enviado para a loja."); return; }
       if (d.canal) { st.canal = d.canal; desenhar(); aviso("Loja trocada para " + CANAIS[d.canal].nome + ": o título, o preço e a prévia mudaram para as regras dessa loja."); return; }
@@ -644,7 +667,9 @@
       if (r && st.precoManual == null) { var i = raiz.querySelector("[data-preco]"); if (i && document.activeElement !== i) i.value = num(r.paga); }
       void tit; void fts;
     }
-    raiz.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && st.janela && st.janela !== "subindo") { st.janela = null; desenhar(); } });
+    raiz.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && st.janela === "tour") { fecharTour(); return; } if (ev.key === "Escape" && st.janela && st.janela !== "subindo") { st.janela = null; desenhar(); } });
     desenhar();
+    var visto = false; try { visto = localStorage.getItem("sp_tour_visto") === "1"; } catch (e) {}
+    if (!visto) abrirTour();
   }
 })();
