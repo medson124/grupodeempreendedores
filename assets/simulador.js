@@ -11,16 +11,26 @@
   function faixa(de, ate, pct, o) { o = o || {}; return { de: de, ate: ate, pct: pct, fixa: o.fixa || 0, metade: !!o.metade, ateMetade: !!o.ateMetade, freteFixo: o.freteFixo || 0, fretePct: o.fretePct || 0, freteTeto: o.freteTeto }; }
   function pesoEm(tab, peso) { peso = peso > 0 ? peso : 0.3; for (var i = 0; i < tab.length; i++) if (peso <= tab[i][0]) return tab[i][1]; return tab[tab.length - 1][1]; }
   var FRETE_ML = [[0.3, 14.95], [0.5, 16.15], [1, 16.85], [2, 17.65], [5, 22.85], [9, 35.25], [1e9, 52.95]];
+  var FRETE_ML_ABAIXO_79 = [[0.3, 8.15], [0.5, 8.25], [1, 8.45], [2, 8.75], [5, 10.25], [9, 10.65], [1e9, 11.65]];
   var CUSTO_UN_ML = [[0.3, [5.65, 6.85, 8.15]], [1.5, [6.15, 7.35, 8.65]], [1e9, [6.55, 8.85, 10.25]]];
   var CANAIS = {
-    tiktok: { nome: "TikTok Shop", cor: "#fe2c55", letra: "♪", fundo: "#111", limite: 100, envio: "Envio da TikTok (frete grátis do programa)",
-      regra: function () { return [faixa(0, 50, 10, { fixa: 4, fretePct: 6, freteTeto: 50 }), faixa(50, null, 6, { fixa: 6, fretePct: 6, freteTeto: 50 })]; } },
-    shopee: { nome: "Shopee", cor: "#ee4d2d", letra: "S", fundo: "#ee4d2d", limite: 120, envio: "Shopee Envios (frete grátis incluído na comissão)",
-      regra: function () { return [faixa(0, 9, 20, { metade: true }), faixa(9, 80, 20, { fixa: 4.5 }), faixa(80, 100, 14, { fixa: 16 }), faixa(100, 200, 14, { fixa: 20 }), faixa(200, null, 14, { fixa: 26 })]; } },
-    shein: { nome: "SHEIN", cor: "#222", letra: "S", fundo: "#000", limite: 100, envio: "Envio da SHEIN",
+    tiktok: { nome: "TikTok Shop", cor: "#fe2c55", letra: "♪", fundo: "#111", limite: 100,
+      envios: [["programa", "Envio da TikTok (programa de frete grátis: + 6%, até R$ 50)"], ["vendedor", "Envio pelo vendedor (sem o programa de frete grátis)"]],
+      regra: function (peso, envio) { var fr = envio === "vendedor" ? {} : { fretePct: 6, freteTeto: 50 }; return [faixa(0, 50, 10, Object.assign({ fixa: 4 }, fr)), faixa(50, null, 6, Object.assign({ fixa: 6 }, fr))]; } },
+    shopee: { nome: "Shopee", cor: "#ee4d2d", letra: "S", fundo: "#ee4d2d", limite: 120,
+      envios: [["cnpj", "Shopee Envios · loja CNPJ (frete grátis incluído na comissão)"], ["cpf450", "Shopee Envios · loja CPF com mais de 450 pedidos em 90 dias (+ R$ 3 por item)"]],
+      regra: function (peso, envio) { if (envio === "cpf450") return [faixa(0, 9, 20, { metade: true }), faixa(9, 80, 20, { fixa: 7.5 }), faixa(80, 100, 14, { fixa: 19 }), faixa(100, 200, 14, { fixa: 23 }), faixa(200, null, 14, { fixa: 29 })]; return [faixa(0, 9, 20, { metade: true }), faixa(9, 80, 20, { fixa: 4.5 }), faixa(80, 100, 14, { fixa: 16 }), faixa(100, 200, 14, { fixa: 20 }), faixa(200, null, 14, { fixa: 26 })]; } },
+    shein: { nome: "SHEIN", cor: "#222", letra: "S", fundo: "#000", limite: 100,
+      envios: [["shein", "Envio da SHEIN (comissão de 16%)"]],
       regra: function () { return [faixa(0, null, 16)]; } },
-    ml: { nome: "Mercado Livre", cor: "#3483fa", letra: "ML", fundo: "#ffe600", limite: 60, envio: "Mercado Envios (Clássico)",
-      regra: function (peso) { var c = pesoEm(CUSTO_UN_ML, peso); return [faixa(0, 19, 13, { fixa: c[0], ateMetade: true }), faixa(19, 49, 13, { fixa: c[1] }), faixa(49, 79, 13, { fixa: c[2] }), faixa(79, null, 13, { freteFixo: pesoEm(FRETE_ML, peso) })]; } }
+    ml: { nome: "Mercado Livre", cor: "#3483fa", letra: "ML", fundo: "#ffe600", limite: 60,
+      envios: [["classico", "Mercado Envios · anúncio Clássico (13%)"], ["premium", "Mercado Envios · anúncio Premium (18%, parcelado sem juros)"],
+               ["classico_gratis", "Frete grátis em tudo · anúncio Clássico (13%)"], ["premium_gratis", "Frete grátis em tudo · anúncio Premium (18%)"]],
+      regra: function (peso, envio) {
+        envio = envio || "classico";
+        var pct = envio.indexOf("premium") === 0 ? 18 : 13, gratis = /gratis/.test(envio), c = pesoEm(CUSTO_UN_ML, peso), fa = gratis ? pesoEm(FRETE_ML_ABAIXO_79, peso) : 0;
+        return [faixa(0, 19, pct, { fixa: c[0], ateMetade: true, freteFixo: fa }), faixa(19, 49, pct, { fixa: c[1], freteFixo: fa }), faixa(49, 79, pct, { fixa: c[2], freteFixo: fa }), faixa(79, null, pct, { freteFixo: pesoEm(FRETE_ML, peso) })];
+      } }
   };
   var ORDEM = ["tiktok", "shopee", "shein", "ml"];
   function naLoja(k) { return (k === "ml" ? "no " : "na ") + CANAIS[k].nome; }
@@ -367,7 +377,8 @@
     // ---------- Tela 2: Publicar produto ----------
     function prodAtual() { return st.prod === "kit" ? st.kitProd : P[st.prod]; }
     function custoAtual() { return custoDe(prodAtual()); }
-    function regraAtual() { return CANAIS[st.canal].regra(prodAtual().peso); }
+    function envioAtual() { var e = (st.envio || {})[st.canal]; return e || CANAIS[st.canal].envios[0][0]; }
+    function regraAtual() { return CANAIS[st.canal].regra(prodAtual().peso, envioAtual()); }
     var PROMO = { desconto: 20, relampago: 10, cupom: 5 };
     function fatorPromo() { var f = 1; Object.keys(PROMO).forEach(function (k) { if (st.promo[k]) f *= 1 - PROMO[k] / 100; }); return f; }
     function calcular() {
@@ -420,7 +431,7 @@
         '<input class="sp-preco" type="text" inputmode="decimal" data-preco value="' + (r ? num(r.paga) : "") + '" aria-label="Preço de venda"><small class="sp-ajuda">Preço que o cliente verá no anúncio.</small>' +
         '<label class="sp-rot">💰 Margem de lucro desejada</label><div class="sp-pcts">' + PCTS.map(function (q) { return '<button type="button" data-margem="' + q + '" class="' + (st.precoManual == null && q === st.margem ? "on" : "") + '">' + q + "%</button>"; }).join("") +
         '<label class="sp-outro">outro <input type="number" min="0" max="80" data-outro value="' + (PCTS.indexOf(st.margem) < 0 ? st.margem : "") + '" aria-label="Outra margem"> %</label></div><small class="sp-ajuda">Percentual sobre o preço de venda.</small>' +
-        '<label class="sp-rot">🚚 Como será o envio?</label><div class="sp-select">' + c.envio + "</div></section>" +
+        '<label class="sp-rot" for="sp-envio">🚚 Como será o envio?</label><select class="sp-select sp-envio" id="sp-envio" data-envio>' + c.envios.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === envioAtual() ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select></section>" +
         '<section class="sp-bloco"><h4>🔒 Dados preenchidos automaticamente</h4><div class="sp-dois"><div><label class="sp-rot">SKU <small>🔒 do sistema</small></label><div class="sp-select">Gerado pelo sistema</div></div><div><label class="sp-rot">Estoque <small>🔒 do galpão</small></label><div class="sp-select">Enviado automaticamente</div></div></div></section>' +
         // Promoções
         '<section class="sp-bloco"><div class="sp-bloco-cab"><div><h4>Promoções</h4><p>O sistema calcula o preço do anúncio para que, depois dos descontos, ainda sobre o seu lucro.</p></div><button type="button" class="sp-ia" data-sugestao>✦ Sugestão</button></div>' +
@@ -450,7 +461,7 @@
         '<div class="sp-app-foto">' + ftHtml(capa) + '<span class="sp-app-cont">' + (st.capa + 1) + "/" + fts.length + "</span>" +
         (st.promo.relampago ? '<span class="sp-app-relampago">⚡ Oferta relâmpago</span>' : "") + "</div>" +
         '<div class="sp-app-bloco"><div class="sp-app-preco">' + preco + " " + riscado + (st.promo.desconto ? ' <em>-' + PROMO.desconto + "%</em>" : "") + "</div>" +
-        '<div class="sp-app-tit">' + esc(tit) + '</div><div class="sp-app-frete">Frete grátis · ' + c.nome + "</div>" +
+        '<div class="sp-app-tit">' + esc(tit) + '</div>' + (st.canal === "ml" && /^premium/.test(envioAtual()) && r ? '<div class="sp-app-parc">em até 12x de ' + brl(r.paga / 12) + " sem juros</div>" : "") + '<div class="sp-app-frete">' + (st.canal === "ml" && r && r.paga < 79 && !/gratis/.test(envioAtual()) ? "Frete por conta do comprador · Mercado Envios" : st.canal === "tiktok" && envioAtual() === "vendedor" ? "Envio pelo vendedor" : "Frete grátis · " + c.nome) + "</div>" +
         (st.comVar && p.grade ? '<div class="sp-app-var"><small>Escolha a opção</small><div>' + p.grade.filter(function (_, k) { return !st.varOff[k]; }).map(function (g, k) { return '<span class="' + (k === 0 ? "on" : "") + '">' + esc(g[0]) + "</span>"; }).join("") + "</div></div>" : "") + (st.promo.cupom ? '<div class="sp-app-cupom">Cupom de ' + PROMO.cupom + "% OFF</div>" : "") + "</div>" +
         '<div class="sp-app-bloco sp-app-loja"><span class="sp-app-av"></span><strong>Sua loja</strong><button type="button" tabindex="-1">Ver loja</button></div>' +
         '<div class="sp-app-bloco"><h6>Detalhes do produto</h6><dl><dt>Marca</dt><dd>Genérica</dd><dt>Peso</dt><dd>' + num(p.peso) + " kg</dd><dt>Envio</dt><dd>Do galpão, com nota fiscal</dd></dl></div>" +
@@ -596,6 +607,12 @@
     function receberPix() { var antesPix = st.saldo; mov("Pix recebido", st.valorPix); st.ultimoPix = st.valorPix; st.reciboPix = [["Saldo antes", antesPix], ["Pix recebido", st.valorPix]]; st.pix = "pago"; var saldoPix = st.saldo, auto = pagarSozinho(); if (auto) st.reciboPix.push(["Pagamento automático de " + auto + (auto > 1 ? " pedidos" : " pedido"), -(Math.round((saldoPix - st.saldo) * 100) / 100)]); st.reciboPix.push(["Saldo agora", st.saldo, 1]); if (st.tela === "carteira") desenhar(); aviso("Pagamento recebido: " + brl(st.valorPix) + " na carteira." + (auto ? " O pagamento automático já pagou " + auto + (auto > 1 ? " pedidos." : " pedido.") : "")); }
     raiz.addEventListener("change", function (ev) {
       var t = ev.target;
+      if (t.dataset.envio != null) {
+        st.envio = st.envio || {}; st.envio[st.canal] = t.value; desenhar();
+        var r0 = calcular(), msgs = { classico: "Anúncio Clássico: comissão de 13%. Aparece bem na busca e é o mais usado.", premium: "Anúncio Premium: comissão de 18%, mas o cliente parcela sem juros e o anúncio ganha mais destaque.", classico_gratis: "Frete grátis em tudo (Clássico): você paga o frete também abaixo de R$ 79, e o anúncio vende mais.", premium_gratis: "Frete grátis em tudo (Premium): 18% de comissão e frete pago por você em todas as vendas.", vendedor: "Envio pelo vendedor: sem os 6% do programa de frete grátis da TikTok.", programa: "Programa de frete grátis da TikTok: + 6% sobre a venda (até R$ 50), e o anúncio ganha o selo de frete grátis.", cpf450: "Loja CPF com mais de 450 pedidos em 90 dias: a Shopee cobra R$ 3 a mais por item.", cnpj: "Loja CNPJ na Shopee: frete grátis incluído na comissão." };
+        aviso((msgs[t.value] || "Envio trocado.") + (r0 ? " O sistema recalculou o preço: " + brl(r0.paga) + "." : ""));
+        return;
+      }
       if (t.dataset.var) { st.varOff[t.dataset.var] = !t.checked; desenhar(); aviso(t.checked ? "Variação ligada: ela aparece como opção no anúncio." : "Variação desligada: ela não aparece no anúncio."); return; }
       if (t.dataset.sel) { st.selecionados[t.dataset.sel] = t.checked; desenhar(); aviso(t.checked ? "Pedido selecionado para pagar com o saldo da carteira." : "Pedido tirado da seleção."); return; }
       if (t.dataset.selTodos != null) { st.pedidos.forEach(function (p) { if (p.status === "pagar") st.selecionados[p.n] = t.checked; }); desenhar(); aviso(t.checked ? "Todos os pedidos a pagar foram selecionados." : "Seleção limpa."); return; }
