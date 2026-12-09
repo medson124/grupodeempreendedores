@@ -98,7 +98,29 @@
   var CATEGORIAS = ["Todas", "✨ Ligados à Beleza", "Produtos Capilares", "Maquiagem", "Unhas", "🏠 Casa e Cozinha", "Infantil", "Acessórios", "Pet", "Skin Care", "Body Splash", "Produtos Labiais", "Toucas", "Kits"];
   var PCTS = [0, 5, 10, 15, 20, 25, 30];
 
-  document.querySelectorAll("[data-simulador]").forEach(function (sec) { var r = sec.querySelector("[data-app]"); if (r) iniciar(r); });
+  document.querySelectorAll("[data-simulador]").forEach(function (sec) {
+    var r = sec.querySelector("[data-app]"), palco = sec.querySelector("[data-palco]"), entrada = sec.querySelector("[data-entrada]");
+    if (!r) return;
+    var iniciado = false;
+    // "Entrar na simulação" abre o sistema em tela cheia, como no celular do seller; "Sair" volta à página.
+    function entrar() {
+      if (!iniciado) { iniciar(r); iniciado = true; }
+      palco.hidden = false; document.documentElement.classList.add("sp-travado");
+      var b = palco.querySelector(".sp-palco-topo [data-sair]"); if (b) b.focus({ preventScroll: true });
+      try { history.pushState({ simulador: 1 }, ""); } catch (e) {}
+    }
+    function sair(voltouPeloHistorico) {
+      if (palco.hidden) return;
+      palco.hidden = true; document.documentElement.classList.remove("sp-travado");
+      if (!voltouPeloHistorico) { try { if (history.state && history.state.simulador) history.back(); } catch (e) {} }
+      entrada.scrollIntoView({ block: "center" });
+      var e2 = entrada.querySelector("[data-entrar]"); if (e2) e2.focus({ preventScroll: true });
+    }
+    entrada.querySelector("[data-entrar]").addEventListener("click", entrar);
+    palco.querySelectorAll("[data-sair]").forEach(function (b) { b.addEventListener("click", function () { sair(false); }); });
+    window.addEventListener("popstate", function () { sair(true); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !palco.hidden && !r.querySelector(".sp-janela")) sair(false); });
+  });
 
   function iniciar(raiz) {
     var st = { tela: "catalogo", calc: 15, prod: 0, canal: "shopee", margem: 15, precoManual: null, versaoTit: 0, versaoDesc: 0, versaoFoto: 0, capa: 0,
