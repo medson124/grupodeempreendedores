@@ -95,6 +95,7 @@
     pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
     menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     estrela: '<path d="M12 3l2.6 6 6.4.5-4.9 4.2 1.5 6.3L12 16.8 6.4 20l1.5-6.3L3 9.5 9.4 9z"/>',
+    sino: '<path d="M6 9a6 6 0 0 1 12 0c0 5 2 7 2 7H4s2-2 2-7"/><path d="M10 19a2 2 0 0 0 4 0"/>',
     lua: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
     sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
@@ -137,9 +138,9 @@
   function iniciar(raiz) {
     var st = { tela: "catalogo", calc: 15, prod: 0, canal: "shopee", margem: 15, precoManual: null, versaoTit: 0, versaoDesc: 0, versaoFoto: 0, capa: 0,
       promo: { desconto: false, relampago: false, cupom: false }, vista: "celular", menuAberto: false, publicado: false,
-      saldo: 0, valorPix: 200, autoPag: false, varOff: {}, comVar: false, extrato: [], pedidos: null, selecionados: {} };
+      publicados: [], vendasAoVivo: 0, saldo: 0, valorPix: 200, autoPag: false, varOff: {}, comVar: false, extrato: [], pedidos: null, selecionados: {} };
     var N_PEDIDO = 2600417;
-    function novoPedido(i, q, canal) { return { n: "#" + (N_PEDIDO++), i: i, q: q, canal: canal, status: "pagar" }; }
+    function novoPedido(i, q, canal, preco, lucro) { return { n: "#" + (N_PEDIDO++), i: i, q: q, canal: canal, status: "pagar", preco: preco, lucro: lucro }; }
     st.pedidos = [novoPedido(0, 1, "shopee"), novoPedido(2, 2, "ml"), novoPedido(4, 1, "tiktok"), novoPedido(3, 3, "shein")];
     // Toda movimentação da carteira guarda o saldo antes e o saldo depois (extrato).
     function mov(desc, valor) { var antes = st.saldo; st.saldo = Math.round((st.saldo + valor) * 100) / 100; st.extrato.push({ d: desc, v: valor, antes: antes, depois: st.saldo }); }
@@ -151,7 +152,7 @@
       clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, Math.max(3800, txt.length * 55));
     }
 
-    function menuAtivo() { return st.tela === "carteira" ? "carteira" : st.tela === "pedidos" ? "pedidos" : "catalogo"; }
+    function menuAtivo() { return st.tela === "carteira" ? "carteira" : st.tela === "pedidos" ? "pedidos" : st.tela === "painel" ? "painel" : "catalogo"; }
     var INFO_MENU = {
       painel: "Painel: o resumo do dia, com as vendas, os pedidos e os avisos.",
       clark: "Clark: o assistente de IA do sistema, que responde dúvidas e faz tarefas por você.",
@@ -195,14 +196,15 @@
       MENU.forEach(function (m) {
         if (m[0] === "#") { h += '<div class="sp-grupo">' + m[1] + "</div>"; return; }
         var icone = m[0] === "clark" ? '<span class="sp-clark"></span>' : ic(m[0]);
-        var extra = m[0] === "canal" ? '<span class="sp-badge">13</span>' : "";
+        var aPagarN = st.pedidos.filter(function (x) { return x.status === "pagar"; }).length;
+        var extra = m[0] === "canal" ? '<span class="sp-badge">13</span>' : m[0] === "pedidos" && aPagarN ? '<span class="sp-badge">' + aPagarN + "</span>" : "";
         h += '<button type="button" data-menu="' + m[0] + '" class="' + (m[0] === menuAtivo() ? "ativo" : "") + '">' + icone + "<span>" + m[1] + "</span>" + extra + "</button>";
       });
       return h + '</nav><button type="button" class="sp-sair" data-menu="sair">' + ic("sair") + "<span>Sair</span></button></aside>";
     }
     function topo() {
       return '<header class="sp-topo"><button type="button" class="sp-hamb" data-hamb aria-label="Abrir o menu">' + ic("menu") + '</button>' +
-        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-ajuda-btn" data-tour aria-label="Como usar o simulador">?</button><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
+        '<span class="sp-natal">Simulador do Sistema Pró</span><span class="sp-topo-dir"><button type="button" class="sp-sino' + (st.sinoToca ? " tocando" : "") + '" data-sino aria-label="Notificações de vendas">' + ic("sino") + (st.sinoN ? '<span class="sp-sino-n">' + st.sinoN + "</span>" : "") + '</button><button type="button" class="sp-ajuda-btn" data-tour aria-label="Como usar o simulador">?</button><button type="button" class="sp-saldo" data-menu="carteira">Saldo <strong>' + brl(st.saldo) + '</strong></button>' +
         '<span class="sp-bandeira">🇧🇷</span><button type="button" class="sp-tema" data-tema aria-label="' + (st.claro ? "Usar o tema escuro" : "Usar o tema claro") + '">' + ic(st.claro ? "lua" : "sol") + "</button></span></header>";
     }
 
@@ -280,6 +282,7 @@
         '<div class="sp-pedidos">' + st.pedidos.slice().reverse().map(function (pd) {
           var p = P[pd.i], stt = STATUS[pd.status], c = CANAIS[pd.canal];
           return '<article class="sp-ped"><label class="sp-check">' + (pd.status === "pagar" ? '<input type="checkbox" data-sel="' + pd.n + '"' + (st.selecionados[pd.n] ? " checked" : "") + ' aria-label="Selecionar pedido ' + pd.n + '">' : "") + '</label><img src="' + esc(foto(p.fotos[0])) + '" alt="" loading="lazy"><div class="sp-ped-txt"><strong>' + esc(p.nome) + '</strong><small><span class="sp-mk-ic" style="background:' + c.fundo + ";color:" + (pd.canal === "ml" ? "#2d3277" : "#fff") + '">' + c.letra + "</span> " + c.nome + " · pedido " + pd.n + " · " + pd.q + (pd.q > 1 ? " unidades" : " unidade") + "</small>" +
+            (pd.preco ? '<small class="sp-ped-venda">Venda de ' + brl(pd.preco) + " · seu lucro " + brl(pd.lucro) + "</small>" : "") +
             (pd.status === "despachado" ? '<small class="sp-rastreio">🚚 Saiu do galpão · código de rastreio enviado ao comprador</small>' : "") + '</div><div class="sp-ped-dir"><b>' + brl(valorPedido(pd)) + '</b><span class="sp-status ' + stt[1] + '">' + stt[0] + "</span></div></article>";
         }).join("") + "</div>" +
         '<p class="sp-dica">Pedidos de exemplo, sem dados de comprador. Na sua conta, as vendas das suas lojas entram aqui sozinhas.</p>';
@@ -301,6 +304,62 @@
         var val = l[2] === 1 || l[0] === "Saldo antes" ? brl(l[1]) : (l[1] < 0 ? "− " : "+ ") + brl(Math.abs(l[1]));
         return '<div class="' + cls + '"><dt>' + esc(l[0]) + "</dt><dd>" + val + "</dd></div>";
       }).join("") + "</dl>";
+    }
+    // ---------- Painel: vendas de hoje, faturamento e lucro (08/12/2026, dono) ----------
+    function telaPainel() {
+      var vendas = st.pedidos.filter(function (p) { return p.preco; });
+      var fat = vendas.reduce(function (a, p) { return a + p.preco; }, 0), luc = vendas.reduce(function (a, p) { return a + p.lucro; }, 0), un = vendas.reduce(function (a, p) { return a + p.q; }, 0);
+      var aPagar = st.pedidos.filter(function (p) { return p.status === "pagar"; }), aPagarV = aPagar.reduce(function (a, p) { return a + valorPedido(p); }, 0);
+      var porLoja = ORDEM.map(function (k) { var vs = vendas.filter(function (p) { return p.canal === k; }); return [k, vs.length, vs.reduce(function (a, p) { return a + p.preco; }, 0)]; }).filter(function (x) { return x[1]; });
+      var h = '<div class="sp-cab"><span class="sp-cab-ic">' + ic("painel") + '</span><div><h3>Painel</h3><p>O resumo do dia da sua loja</p></div></div>';
+      if (aPagar.length) h += '<div class="sp-aviso-ped"><strong>' + aPagar.length + (aPagar.length > 1 ? " pedidos aguardam" : " pedido aguarda") + " pagamento · " + brl(aPagarV) + '</strong><button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-menu="pedidos">Pagar agora</button></div>';
+      h += '<div class="sp-kpis">' +
+        '<div class="sp-kpi destaque"><small><i class="sp-ao-vivo"></i> Vendas de hoje</small><b>' + vendas.length + "</b><span>pedido" + (vendas.length === 1 ? "" : "s") + " · " + un + " unidade" + (un === 1 ? "" : "s") + "</span></div>" +
+        '<div class="sp-kpi"><small>Faturamento de hoje</small><b>' + brl(fat) + "</b><span>valor das vendas nos marketplaces</span></div>" +
+        '<div class="sp-kpi"><small>Seu lucro de hoje</small><b class="sp-verde">' + brl(luc) + "</b><span>depois das taxas e do custo</span></div>" +
+        '<div class="sp-kpi"><small>Saldo da carteira</small><b>' + brl(st.saldo) + '</b><span><button type="button" class="sp-link" data-menu="carteira">colocar saldo</button></span></div></div>';
+      if (porLoja.length) h += '<section class="sp-bloco"><h4>Vendas por loja</h4><div class="sp-lojas-v">' + porLoja.map(function (x) { var c = CANAIS[x[0]]; return '<div><span class="sp-mk-ic" style="background:' + c.fundo + ";color:" + (x[0] === "ml" ? "#2d3277" : "#fff") + '">' + c.letra + "</span><strong>" + c.nome + "</strong><span>" + x[1] + " ped. · " + brl(x[2]) + "</span></div>"; }).join("") + "</div></section>";
+      h += '<section class="sp-bloco"><h4>Últimos pedidos</h4>' + (vendas.length ? '<div class="sp-ult">' + vendas.slice().reverse().slice(0, 8).map(function (p) {
+        var c = CANAIS[p.canal]; return '<button type="button" class="sp-ult-i" data-menu="pedidos"><img src="' + esc(foto(P[p.i].fotos[0])) + '" alt=""><span><strong>' + esc(P[p.i].nome) + "</strong><small>" + c.nome + " · " + p.q + " un. · " + brl(p.preco) + '</small></span><em class="sp-status ' + STATUS[p.status][1] + '">' + STATUS[p.status][0].split(" ·")[0] + "</em></button>";
+      }).join("") + "</div>" : '<p class="sp-vazio">Nenhuma venda ainda. Publique um anúncio no <strong>Catálogo de produtos</strong> e acompanhe as vendas caindo aqui.</p>') + "</section>";
+      return h;
+    }
+    // ---------- Vendas caindo ao vivo (08/12/2026, dono) ----------
+    // Só depois que a pessoa publica um anúncio: a 1ª venda cai em ~9 s, depois uma a cada 30-50 s
+    // (no máximo 6), com o "plin plin" e o aviso no topo. A 1ª abre as instruções.
+    var MAX_VENDAS = 6, timerVenda = null, audio = null;
+    function plin() {
+      try {
+        audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+        if (audio.state === "suspended") audio.resume();
+        [[1318.5, 0], [1760, 0.12], [1318.5, 0.34], [1760, 0.46]].forEach(function (n) {
+          var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + n[1];
+          o.type = "sine"; o.frequency.value = n[0]; o.connect(g); g.connect(audio.destination);
+          g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+          o.start(t0); o.stop(t0 + 0.34);
+        });
+      } catch (e) { /* sem som neste navegador */ }
+    }
+    function agendarVenda(ms) { if (timerVenda || st.vendasAoVivo >= MAX_VENDAS || !st.publicados.length) return; timerVenda = setTimeout(function () { timerVenda = null; cairVenda(); }, ms); }
+    function cairVenda() {
+      // Simulador fechado ou aba escondida: espera e tenta de novo.
+      if (document.hidden || !raiz.offsetParent) { agendarVenda(5000); return; }
+      var a = st.publicados[Math.floor(Math.random() * st.publicados.length)], q = Math.random() < 0.25 ? 2 : 1;
+      var pd = novoPedido(a.i, q, a.canal, a.preco * q, a.lucro * q);
+      st.pedidos.push(pd); st.vendasAoVivo++;
+      var pagos = pagarSozinho();
+      plin();
+      st.sinoN = (st.sinoN || 0) + 1; st.sinoToca = true; clearTimeout(st.sinoT); st.sinoT = setTimeout(function () { st.sinoToca = false; var sb = raiz.querySelector(".sp-sino"); if (sb) sb.classList.remove("tocando"); }, 2200);
+      st.push = { pd: pd, pago: !!pagos };
+      if (st.vendasAoVivo === 1) { st.vendaInfo = pd; if (!st.janela) st.janela = "venda"; else st.vendaPendente = true; }
+      desenhar();
+      clearTimeout(st.pushT); st.pushT = setTimeout(function () { st.push = null; var b = raiz.querySelector(".sp-push"); if (b) b.remove(); }, 6500);
+      agendarVenda(30000 + Math.random() * 20000);
+    }
+    function pushHtml() {
+      if (!st.push || st.janela === "venda") return "";
+      var pd = st.push.pd, c = CANAIS[pd.canal];
+      return '<button type="button" class="sp-push" data-menu="pedidos"><span class="sp-push-ic">' + ic("caixa") + '</span><span><b>Sistema Pro · agora</b><strong>💰 Nova venda ' + naLoja(pd.canal) + "!</strong><small>" + esc(P[pd.i].nome) + " · " + brl(pd.preco) + (st.push.pago ? " · paga no automático" : " · toque para pagar") + "</small></span></button>";
     }
     function despachar(lista) {
       lista.forEach(function (pd) { pd.status = "pago"; });
@@ -492,7 +551,15 @@
     function janela() {
       if (!st.janela) return "";
       var h = '<div class="sp-veu" data-fechar></div><div class="sp-janela" role="dialog" aria-modal="true">';
-      if (st.janela === "tour") {
+      if (st.janela === "venda") {
+        var vi = st.vendaInfo, vc = CANAIS[vi.canal];
+        h += '<div class="sp-venda-ic">💰</div><h4 class="sp-subindo-t">Você acabou de realizar uma venda!</h4>' +
+          '<p class="sp-venda-res">' + esc(P[vi.i].nome) + " · " + vc.nome + "<br><strong>Venda de " + brl(vi.preco) + "</strong> · seu lucro: <strong class=\"sp-verde\">" + brl(vi.lucro) + "</strong></p>" +
+          '<ol class="sp-venda-passos"><li>A venda caiu em <strong>Pedidos</strong>.</li><li>Pague o custo do produto com o saldo da <strong>Carteira</strong> (ou ligue o <strong>pagamento automático</strong>).</li><li>O galpão separa, embala, emite a nota e despacha para o seu cliente.</li><li>O marketplace libera o dinheiro da venda na sua conta.</li></ol>' +
+          (vi.status === "pagar" ? "" : '<p class="sp-venda-res">Esta já foi paga pelo pagamento automático. ✓</p>') +
+          '<p class="miudo sp-venda-sim">Simulação: na sua loja, as vendas dependem dos marketplaces.</p>' +
+          '<div class="sp-tour-botoes"><button type="button" class="sp-btn-cinza" data-fechar>Depois</button><button type="button" class="sp-btn sp-btn-roxo sp-publicar" data-venda-ir>' + (vi.status === "pagar" ? "Ir para Pedidos e pagar" : "Ver meus pedidos") + "</button></div>";
+      } else if (st.janela === "tour") {
         var pt = TOUR[st.tourPasso];
         h += '<button type="button" class="sp-x" data-tour-fim aria-label="Fechar">×</button><p class="sp-tour-n">Como usar · ' + (st.tourPasso + 1) + " de " + TOUR.length + "</p><h4>" + pt[0] + '</h4><p class="sp-tour-txt">' + pt[1] + "</p>" +
           '<div class="sp-tour-pontos">' + TOUR.map(function (_, k) { return "<i" + (k === st.tourPasso ? ' class="on"' : "") + "></i>"; }).join("") + "</div>" +
@@ -510,7 +577,7 @@
       } else if (st.janela === "subindo") {
         h += '<h4 class="sp-subindo-t">' + (st.subindoFim ? "✓ Anúncio pronto!" : "Subindo seu anúncio" + (st.todos ? " nas 4 lojas" : " " + naLoja(st.canal)) + "…") + '</h4><div class="sp-relogio">' + (st.relogio || "0:00") + '</div><ol class="sp-etapas">' +
           ["Título otimizado pela IA", "Descrição gerada pela IA", "Fotos organizadas (capa primeiro)", "Preço calculado com as taxas da loja", "Promoções prontas (desconto, relâmpago e cupom)", "Estoque e SKU ligados ao galpão", "Anúncio enviado para a loja"].map(function (t, k) { return '<li class="' + (k < (st.etapa || 0) ? "feito" : k === st.etapa ? "agora" : "") + '">' + t + "</li>"; }).join("") + "</ol>" +
-          (st.subindoFim ? '<p class="sp-fim-txt">Em menos de 3 minutos, sem você calcular nada. Isto é uma simulação: na sua loja, o anúncio vai para o ar de verdade.</p><button type="button" class="sp-btn sp-btn-roxo" data-fechar>Testar outro produto</button>' : "");
+          (st.subindoFim ? '<p class="sp-fim-txt">Em menos de 3 minutos, sem você calcular nada. Fique de olho: em instantes cai a primeira venda deste anúncio. (Simulação: na sua loja, o anúncio vai para o ar de verdade.)</p><button type="button" class="sp-btn sp-btn-roxo" data-fechar>Testar outro produto</button>' : "");
       }
       return h + "</div>";
     }
@@ -523,7 +590,7 @@
       var yPagina = window.scrollY;
       var foco = document.activeElement && raiz.contains(document.activeElement) ? document.activeElement.getAttribute("data-preco") != null ? "preco" : document.activeElement.getAttribute("data-outro") != null ? "outro" : document.activeElement.getAttribute("data-busca-u") != null ? "busca-u" : null : null;
       raiz.innerHTML = '<div class="sp-moldura">' + lateral() + '<div class="sp-principal">' + topo() + '<div class="sp-conteudo" data-conteudo>' +
-        (st.tela === "catalogo" ? telaCatalogo() : st.tela === "kits" ? telaKits() : st.tela === "variacoes" ? telaVariacoes() : st.tela === "criar" ? telaCriarKit() : st.tela === "carteira" ? telaCarteira() : st.tela === "pedidos" ? telaPedidos() : telaPublicar()) + "</div></div>" + janela() + '<div class="sp-toast" hidden role="status"></div></div>';
+        (st.tela === "catalogo" ? telaCatalogo() : st.tela === "kits" ? telaKits() : st.tela === "variacoes" ? telaVariacoes() : st.tela === "criar" ? telaCriarKit() : st.tela === "carteira" ? telaCarteira() : st.tela === "painel" ? telaPainel() : st.tela === "pedidos" ? telaPedidos() : telaPublicar()) + "</div></div>" + janela() + pushHtml() + '<div class="sp-toast" hidden role="status"></div></div>';
       if (foco === "preco") { var i = raiz.querySelector("[data-preco]"); i.focus({ preventScroll: true }); i.setSelectionRange(i.value.length, i.value.length); }
       if (foco === "outro") { var o = raiz.querySelector("[data-outro]"); o.focus({ preventScroll: true }); }
       if (foco === "busca-u") { var bu = raiz.querySelector("[data-busca-u]"); bu.focus({ preventScroll: true }); bu.setSelectionRange(bu.value.length, bu.value.length); }
@@ -548,7 +615,7 @@
         seg = Math.min(total, seg + (reduz ? 60 : 6));
         st.relogio = Math.floor(seg / 60) + ":" + String(seg % 60).padStart(2, "0");
         st.etapa = Math.floor(seg / total * 7);
-        if (seg >= total) { clearInterval(timer); st.etapa = 7; st.subindoFim = true; if (st.prod !== "kit") { st.pedidos.push(novoPedido(st.prod, 1, st.todos ? "shopee" : st.canal)); var pg = pagarSozinho(); setTimeout(function () { aviso(pg ? "Vendeu! O pagamento automático já pagou o pedido e o galpão vai despachar." : "Vendeu! Um pedido novo chegou em Pedidos."); }, 1200); } }
+        if (seg >= total) { clearInterval(timer); st.etapa = 7; st.subindoFim = true; if (st.prod !== "kit") { var rp = calcular(); (st.todos ? ORDEM : [st.canal]).forEach(function (k) { var rg = CANAIS[k].regra(P[st.prod].peso), pr = st.todos ? precoParaMargem(rg, custoDe(P[st.prod]), st.calc) : (rp && rp.paga); if (pr) st.publicados.push({ i: st.prod, canal: k, preco: pr, lucro: conta(rg, pr, custoDe(P[st.prod])).lucro }); }); agendarVenda(9000); } }
         var j = raiz.querySelector(".sp-janela");
         if (j) { var tmp = document.createElement("div"); tmp.innerHTML = janela(); var nova = tmp.querySelector(".sp-janela"); j.replaceWith(nova); }
       }, 100);
@@ -557,6 +624,8 @@
     raiz.addEventListener("click", function (ev) {
       var b = ev.target.closest("button, [data-fechar]"); if (!b || !raiz.contains(b)) return;
       var d = b.dataset;
+      if (d.vendaIr != null) { st.janela = null; st.tela = "pedidos"; st.zerar = true; desenhar(); aviso(st.saldo > 0 ? "Selecione o pedido e clique em Pagar." : "Você ainda não tem saldo: coloque saldo na Carteira e depois pague o pedido."); return; }
+      if (d.sino != null) { var nn = st.sinoN || 0; st.sinoN = 0; st.tela = "pedidos"; st.zerar = true; desenhar(); aviso(nn ? (nn > 1 ? nn + " vendas novas" : "1 venda nova") + " em Pedidos. O sininho toca a cada venda." : "O sininho toca e mostra aqui cada venda nova. Publique um anúncio para as vendas começarem."); return; }
       if (d.tour != null) { abrirTour(); return; }
       if (d.tourProx != null) { if (st.tourPasso >= TOUR.length - 1) fecharTour(); else { st.tourPasso++; desenhar(); } return; }
       if (d.tourVoltar != null) { st.tourPasso = Math.max(0, st.tourPasso - 1); desenhar(); return; }
@@ -565,9 +634,10 @@
       if (d.hamb != null) { st.menuAberto = !st.menuAberto; desenhar(); if (st.menuAberto) aviso("Menu: aqui ficam todas as abas do sistema."); return; }
       if (d.menu) {
         st.menuAberto = false;
+        if (d.menu === "painel") { st.tela = "painel"; st.zerar = true; desenhar(); aviso(INFO_MENU.painel); return; }
         if (d.menu === "carteira" || d.menu === "pedidos") { st.tela = d.menu; if (d.menu === "carteira" && st.pix === "pago") st.pix = null; st.zerar = true; desenhar(); aviso(INFO_MENU[d.menu]); return; }
         if (d.menu === "catalogo") { st.tela = "catalogo"; st.zerar = true; desenhar(); aviso(INFO_MENU.catalogo); return; }
-        desenhar(); aviso((INFO_MENU[d.menu] || "Esta aba abre na sua conta.") + " Neste simulador, teste o Catálogo, os Pedidos e a Carteira."); return;
+        desenhar(); aviso((INFO_MENU[d.menu] || "Esta aba abre na sua conta.") + " Neste simulador, teste o Painel, o Catálogo, os Pedidos e a Carteira."); return;
       }
       if (d.ir) { st.tela = d.ir; if (d.ir === "criar" && !st.kitItens) { st.kitItens = []; st.kitMargem = 15; st.kitCanal = "shopee"; } st.zerar = true; desenhar(); aviso(d.ir === "variacoes" ? "Catálogo com variação: produtos com cor, tamanho ou voltagem viram um anúncio só, com todas as opções." : d.ir === "kits" ? "Catálogo de kits: aqui ficam os kits prontos do Sistema Pro e os que você montar. Kit vende mais porque aumenta o valor do pedido." : d.ir === "criar" ? "Criar kit: junte produtos do galpão num anúncio só. O sistema soma o custo e calcula o preço." : "Catálogo de produtos: os produtos do galpão, prontos para virar anúncio na sua loja."); return; }
       if (d.kitAdd) { var ia = +d.kitAdd, ach = kitItens().filter(function (x) { return x.i === ia; })[0]; if (ach) ach.q++; else st.kitItens.push({ i: ia, q: 1 }); st.kitFoto = false; desenhar(); aviso("Unidade adicionada ao kit. O custo do kit foi somado na hora."); return; }
@@ -614,7 +684,12 @@
         st.zerar = true; desenhar(); aviso("Publicar produto " + naLoja(st.canal) + ": o sistema já preencheu título, descrição, fotos e preço. Confira e publique."); return;
       }
       if (d.fechar != null && st.janela === "tour") { fecharTour(); return; }
-      if (d.fechar != null) { clearInterval(timer); st.janela = null; if (st.subindoFim) { st.tela = "catalogo"; st.subindoFim = false; st.zerar = true; desenhar(); } else desenhar(); return; }
+      if (d.fechar != null) {
+        clearInterval(timer); st.janela = null;
+        if (st.vendaPendente) { st.vendaPendente = false; st.janela = "venda"; }
+        if (st.subindoFim) { st.tela = "catalogo"; st.subindoFim = false; st.zerar = true; }
+        desenhar(); return;
+      }
       if (d.voltar != null) { st.tela = st.prod === "kit" ? "criar" : "catalogo"; st.zerar = true; desenhar(); aviso("Voltou sem publicar. Nada foi enviado para a loja."); return; }
       if (d.canal) { st.canal = d.canal; desenhar(); aviso("Loja trocada para " + CANAIS[d.canal].nome + ": o título, o preço e a prévia mudaram para as regras dessa loja."); return; }
       if (d.ia === "titulo") { st.versaoTit++; desenhar(); aviso("A IA reescreveu o título (versão " + (st.versaoTit % 5 + 1) + " de 5)."); return; }
