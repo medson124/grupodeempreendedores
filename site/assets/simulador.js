@@ -501,7 +501,7 @@
       var lat2 = raiz.querySelector(".sp-lateral"); if (lat2) lat2.scrollTop = rolLat;
       var lu = raiz.querySelector(".sp-unidades-lista"); if (lu && !st.zerar) lu.scrollTop = rolU;
       st.zerar = false;
-      if (Math.abs(window.scrollY - yPagina) > 1) window.scrollTo(window.scrollX, yPagina);
+      if (Math.abs(window.scrollY - yPagina) > 1) window.scrollTo({ left: window.scrollX, top: yPagina, behavior: "instant" });
       raiz.querySelectorAll("img").forEach(function (im) { im.addEventListener("error", function () { im.classList.add("sp-sem-foto"); }); });
     }
     // Troca de tela: a tela de dentro volta para o topo; a página do site fica parada.
