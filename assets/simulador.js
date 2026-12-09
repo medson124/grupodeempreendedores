@@ -328,15 +328,22 @@
     // Só depois que a pessoa publica um anúncio: a 1ª venda cai em ~9 s, depois uma a cada 30-50 s
     // (no máximo 6), com o "plin plin" e o aviso no topo. A 1ª abre as instruções.
     var MAX_VENDAS = 6, timerVenda = null, audio = null;
+    // "Cha-ching" de caixa registradora (o mesmo do painel do sistema): chiado curto + sino.
     function plin() {
       try {
         audio = audio || new (window.AudioContext || window.webkitAudioContext)();
         if (audio.state === "suspended") audio.resume();
-        [[1318.5, 0], [1760, 0.12], [1318.5, 0.34], [1760, 0.46]].forEach(function (n) {
-          var o = audio.createOscillator(), g = audio.createGain(), t0 = audio.currentTime + n[1];
-          o.type = "sine"; o.frequency.value = n[0]; o.connect(g); g.connect(audio.destination);
-          g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
-          o.start(t0); o.stop(t0 + 0.34);
+        var a = audio, t = a.currentTime;
+        var tam = Math.floor(a.sampleRate * 0.09), buf = a.createBuffer(1, tam, a.sampleRate), d = buf.getChannelData(0);
+        for (var i = 0; i < tam; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / tam);
+        var ruido = a.createBufferSource(), filtro = a.createBiquadFilter(), gr = a.createGain();
+        ruido.buffer = buf; filtro.type = "highpass"; filtro.frequency.value = 3500; gr.gain.setValueAtTime(0.35, t);
+        ruido.connect(filtro); filtro.connect(gr); gr.connect(a.destination); ruido.start(t);
+        [[2093, 0.22], [2637, 0.16], [4186, 0.06]].forEach(function (n) {
+          var o = a.createOscillator(), g = a.createGain(), t0 = t + 0.07;
+          o.type = "sine"; o.frequency.value = n[0];
+          g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(n[1], t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9);
+          o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + 0.95);
         });
       } catch (e) { /* sem som neste navegador */ }
     }
