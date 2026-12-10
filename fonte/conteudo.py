@@ -95,8 +95,10 @@ CAMINHOS = [
 # origem: o que vai em utm_source quando a pessoa chega sem etiqueta.
 HOMES = [
     {"caminho": "", "origem": "", "plataforma": "atravessadorproadesao30percentdedesconto"},
-    {"caminho": "instagram", "origem": "instagram", "plataforma": "plataforma-pro-instagram-30off"},  # dono, 07/12/2026: bio com 30%
-    {"caminho": "tiktok", "origem": "tiktok", "plataforma": "plataforma-pro-tiktok-30off"},  # dono, 07/12/2026: bio com 30%
+    # 10/12/2026 (dono): fim do desconto. Todas as redes vão para o preço cheio, sempre passando
+    # antes pela página de quem é o Samuel.
+    {"caminho": "instagram", "origem": "instagram", "plataforma": "plataforma-pro-instagram"},
+    {"caminho": "tiktok", "origem": "tiktok", "plataforma": "plataforma-pro-tiktok"},
     {"caminho": "youtube", "origem": "youtube", "plataforma": "plataforma-pro-youtube"},
 ]
 
@@ -129,41 +131,34 @@ PLATAFORMAS = [
     # caminho, oferta, rede (utm_source padrão), formulário do CRM, mudanças
     {"caminho": "plataforma-pro-instagram", "oferta": "cheia", "origem": "instagram",
      "form": "aplicacao-plataforma-pro-3-instagram"},
-    {"caminho": "plataforma-pro-instagram-30off", "oferta": "30off", "origem": "instagram",
-     "form": "aplicacao-plataforma-pro-3-instagram-30o"},  # o CRM cortou o nome em 40 letras
     {"caminho": "plataforma-pro-tiktok", "oferta": "cheia", "origem": "tiktok",
      "form": "aplicacao-plataforma-pro-3-tiktok"},
-    {"caminho": "plataforma-pro-tiktok-30off", "oferta": "30off", "origem": "tiktok",
-     "form": "aplicacao-plataforma-pro-3-tiktok-30off"},
     {"caminho": "plataforma-pro-youtube", "oferta": "cheia", "origem": "youtube",
      "form": "aplicacao-plataforma-pro-3-youtube"},
-    {"caminho": "plataforma-pro-youtube-30off", "oferta": "30off", "origem": "youtube",
-     "form": "aplicacao-plataforma-pro-3-youtube-30off"},
     # Sem rede: a da home principal (mensalidade de R$ 197 no site antigo).
     {"caminho": "atravessadorproadesao30percentdedesconto", "oferta": "cheia", "origem": "",
      "form": "aplicacao-plataforma-pro-3"},
-    {"caminho": "plataformaprodesconto30percent", "oferta": "30off", "origem": "",
-     "form": "aplicacao-plataforma-pro-3-30off", "marca": "PLATAFORMA PRÓ"},
-    # 06/12/2026 (dono): página do lançamento para soltar na live. Já com 30% de desconto e SEM
-    # formulário: os botões vão direto para o checkout (os de 30% da empresa). Não passa pela história.
-    {"caminho": "lancamento", "oferta": "30off", "origem": "live", "form": "", "mensal_de": "197,00",
-     "direto": {
-         "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
-         "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
-         "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
-     }},
+    # 10/12/2026 (dono): acabou o desconto. As páginas com 30% (e a do lançamento) saíram;
+    # os endereços continuam valendo e levam para a página de quem é o Samuel (ver REDIRECIONAR).
 ]
 
 # Endereços antigos que deixam de existir: vão para a página nova mais parecida.
 REDIRECIONAR = {
-    "live": "lancamento",
+    # 10/12/2026 (dono): fim do desconto. Endereços com 30% e o do lançamento vão para a página
+    # inicial da rede, que leva ao preço cheio.
+    "plataforma-pro-instagram-30off": "instagram",
+    "plataforma-pro-tiktok-30off": "tiktok",
+    "plataforma-pro-youtube-30off": "youtube",
+    "plataformaprodesconto30percent": "",
+    "lancamento": "",
+    "live": "",
     "inicio-copy": "", "inicio-copy1": "", "inicio-2026": "", "about": "", "page": "",
     "transforme-sua-vida-e-negcios-com-nosso-hub-oficial": "", "outros-produtos": "",
     "atravessador-pro": "atravessadorproadesao30percentdedesconto",
     "atravessadorpro1": "atravessadorproadesao30percentdedesconto",
-    "atravessador-pro-30percent": "plataformaprodesconto30percent",
+    "atravessador-pro-30percent": "",
     "atravessadorproadesao30percentdedesconto-copy": "atravessadorproadesao30percentdedesconto",
-    "atravessadorproadesao30percentdedescyt": "plataforma-pro-youtube-30off",
+    "atravessadorproadesao30percentdedescyt": "youtube",
     "copy": "atravessadorproadesao30percentdedesconto",
 }
 
