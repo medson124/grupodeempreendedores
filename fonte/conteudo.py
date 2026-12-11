@@ -12,7 +12,7 @@ Para mudar um preço, um texto ou um link, mude aqui e rode `python3 fonte/gerar
 # construtor (assets.zyrosite.com). `deploy/baixar-imagens.sh` baixa todas.
 ZYRO = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1600,fit=crop/YD0BN3eZGVF47jer/"
 IMAGENS = {
-    "samuel": "samuel-hoje.webp",  # foto enviada pelo dono em 11/12/2026 (fica em assets/img)
+    "samuel": "samuel-helicoptero-2.webp",  # foto enviada pelo dono em 06/12/2026 (fica em assets/img)
     "galpao": "samuel-galpao.jpg",  # foto enviada pelo dono em 06/12/2026 (fica em assets/img)
     "capa-plataforma": "imagem-do-chatgpt-30-de-set.-de-2026-04_43_29-UwMaL3qD2NcnXIlP.png",
     "capa-atravessador": "logo-marca-top-bWfP9l1tjpyOW7gw.jpg",
