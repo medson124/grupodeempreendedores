@@ -210,6 +210,16 @@ def home(h: dict) -> str:
   </div>
 </section>
 
+<section class="faixa livro-faixa">
+  <a class="livro-capa" href="{link(LIVRO)}"><img src="{asset('assets/img/livro/capa.jpg')}" alt="Capa do livro Do Zero ao Improvável" width="300" height="480" loading="lazy"></a>
+  <div>
+    <p class="selo">O livro</p>
+    <h2>Do Zero ao Improvável</h2>
+    <p class="lead">A história completa do Samuel, contada por ele: da rodoviária aos galpões, as quedas, os recomeços e as decisões que mudaram tudo.</p>
+    <div class="botoes">{botao("Conhecer o livro", link(LIVRO), classe="contorno", levar_origem=False)}</div>
+  </div>
+</section>
+
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
     <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">
@@ -701,6 +711,7 @@ def plataforma(p: dict) -> str:
 # --- Links só dos simuladores (08/12/2026, dono: "um link de cada parte para mandar ao cliente") ---
 SIMULADOR_SISTEMA = "simulador"
 SIMULADOR_MARGENS = "simulador-de-margens"
+LIVRO = "livro"
 
 
 def topo_simples() -> str:
@@ -742,6 +753,12 @@ def pagina_simulador_margens() -> str:
                   corpo, origem="", imagem_social=social("samuel"))
 
 
+def pagina_livro() -> str:
+    """Página de vendas do livro (fonte/livro.html, feita à parte). Fotos em assets/img/livro."""
+    s = (RAIZ / "fonte" / "livro.html").read_text(encoding="utf-8")
+    return s.replace("{{BASE}}", "" if PREVIA else BASE).replace("{{CHECKOUT}}", C.LIVRO_CHECKOUT)
+
+
 def htaccess() -> str:
     linhas = ["# Gerado por fonte/gerar.py", "Options -Indexes", "DirectoryIndex index.html",
               "RewriteEngine On", "RewriteCond %{HTTPS} off",
@@ -755,7 +772,7 @@ def htaccess() -> str:
     for velho, novo in C.REDIRECIONAR.items():
         linhas.append(f"RewriteRule ^{re.escape(velho)}/?$ /{novo} [NC,R=301,L]")
     caminhos = ([h["caminho"] for h in C.HOMES if h["caminho"]] + [p["caminho"] for p in C.PLATAFORMAS]
-                + [SIMULADOR_SISTEMA, SIMULADOR_MARGENS])
+                + [SIMULADOR_SISTEMA, SIMULADOR_MARGENS, LIVRO])
     for c in caminhos:
         linhas.append(f"RewriteCond %{{REQUEST_URI}} !^/{re.escape(c)}(/.*)?$")
         linhas.append(f"RewriteRule ^{re.escape(c)}(/.*)?$ /{c}/ [NC,R=301,L]")
@@ -800,6 +817,7 @@ def main() -> None:
         escrever(p["caminho"], plataforma(p))
     escrever(SIMULADOR_SISTEMA, pagina_simulador_sistema())
     escrever(SIMULADOR_MARGENS, pagina_simulador_margens())
+    escrever(LIVRO, pagina_livro())
     if TESTE:
         (SAIDA / ".nojekyll").write_text("")
     if not PREVIA and not TESTE:
