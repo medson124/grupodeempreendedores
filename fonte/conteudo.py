@@ -38,6 +38,8 @@ GRUPO = "https://dash.intermediacaologistica.com.br/grupo/entrar-no-grupo.html"
 COMUNIDADE = "https://formulario.intermediacaologistica.com.br/"
 CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
 CHECKOUT = "https://dash.intermediacaologistica.com.br/chekut/c/"
+# 11/12/2026: livro "Do Zero ao Improvável" (página /livro, checkout só no Pix com entrega por e-mail e WhatsApp)
+LIVRO_CHECKOUT = CHECKOUT + "livro"
 
 VIDEOS = {"giro": "NsE_nZK0dbM", "apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4kids4ZXkqw"}
 
