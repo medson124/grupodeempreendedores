@@ -163,13 +163,13 @@ def livro_bloco(h: dict) -> str:
     if h["origem"] == "instagram":
         return f"""<p class="selo">Ainda não é o momento?</p>
     <h2>Comece pela história: Do Zero ao Improvável</h2>
-    <p class="lead">Do menino mais pobre da cidade ao improvável milionário. A história completa do Samuel, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
+    <p class="lead">Do menino mais pobre da cidade ao improvável milionário. A minha história completa, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
     <p class="livro-preco">R$ {C.LIVRO_PRECO}</p>
     <div class="botoes">{botao("Quero o livro", link("livro") + "?utm_source=ig&utm_medium=bio&utm_content=livro", classe="ir-livro", levar_origem=False)}</div>"""
     fonte = h["origem"] or "site"
     return f"""<p class="selo">Ainda não é o momento?</p>
     <h2>Comece pela história: Do Zero ao Improvável</h2>
-    <p class="lead">O livro do Samuel, contado por ele: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
+    <p class="lead">No meu livro eu conto tudo: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram a minha vida e podem mudar a sua.</p>
     <ul class="checks grandes">
       <li>Livro digital em PDF e EPUB (celular, Kindle e computador)</li>
       <li>Chega no seu e-mail logo após o pagamento</li>
@@ -193,7 +193,7 @@ def home(h: dict) -> str:
     if C.REELS_HISTORIA:
         reels_html = (f'<a class="reels" href="https://www.instagram.com/reel/{C.REELS_HISTORIA}/" data-ig="{C.REELS_HISTORIA}" '
                       f'target="_blank" rel="noopener" aria-label="Assistir: como tudo começou"><span class="play" aria-hidden="true"></span>'
-                      f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história</span></a>')
+                      f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>Eu conto a história</span></a>')
     numeros = "".join(f"<li><strong>{e(n)}</strong>{e(t)}</li>" for n, t in C.NUMEROS)
     corpo = f"""
 {topo()}  
@@ -201,7 +201,7 @@ def home(h: dict) -> str:
 <section class="faixa home-hero">
   <div class="home-texto">
     <h1>Venda online mesmo sem nunca ter vendido.</h1>
-    <p class="lead">Sem experiência, sem estoque e sem comprar da fábrica. A nossa equipe faz a operação para você vender.</p>
+    <p class="lead">Sem experiência, sem estoque e sem comprar da fábrica. A minha equipe faz a operação para você vender.</p>
     <p class="nao-curso"><strong>Não é curso, mentoria nem consultoria.</strong></p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
@@ -217,7 +217,7 @@ def home(h: dict) -> str:
 
 <section class="faixa quem-e">
   <div>
-    <p class="selo">Quem é o Samuel</p>
+    <p class="selo">Prazer, eu sou o Samuel</p>
     <h2>Eu esbarrei no mesmo problema que você</h2>
     {reels_html}
   </div>
