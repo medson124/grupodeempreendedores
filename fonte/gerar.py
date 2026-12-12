@@ -202,6 +202,7 @@ def home(h: dict) -> str:
   <div class="home-texto">
     <h1>Venda online mesmo sem nunca ter vendido.</h1>
     <p class="lead">Você não precisa de experiência, estoque nem dinheiro para comprar da fábrica. A gente te guia passo a passo para abrir a sua loja nos marketplaces, coloca os anúncios prontos com produtos a preço de fábrica e cuida do estoque, da embalagem, da nota fiscal e do envio.</p>
+    <p class="nao-curso"><strong>Não é curso, mentoria nem consultoria.</strong> É uma empresa de verdade, com galpão, estoque e equipe, que faz a operação para você vender.</p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
     </div>
@@ -241,6 +242,7 @@ def home(h: dict) -> str:
     <h2>A estrutura por trás de cada venda</h2>
     <p class="lead">Dos nossos galpões em São Paulo saem, todos os dias, os pedidos dos lojistas que vendem com a Plataforma Pró. Compramos direto das fábricas, guardamos o estoque, embalamos, emitimos a nota e enviamos para o cliente final em todo o Brasil.</p>
     <ul class="checks grandes">
+      <li>Não vendemos curso, mentoria ou consultoria: a operação é feita pela nossa equipe</li>
       <li>Produtos direto da fábrica, com preço de fábrica</li>
       <li>Estoque, embalagem, nota fiscal e envio com a nossa equipe</li>
       <li>Lojistas em todo o Brasil e também fora dele</li>
