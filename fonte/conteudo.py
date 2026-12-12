@@ -361,7 +361,7 @@ OBJECOES = [
 # Números ditos pelo dono (06/12/2026): total de todos os sistemas do grupo, não só a plataforma.
 CIDADE = "Galpões em São Paulo"
 NUMEROS = [
-    ("+6.600", "sellers"),
+    ("+6.600", "lojas online"),
     ("+1.300", "produtos no catálogo"),
     ("+18 mil", "pacotes enviados por dia"),
     ("+300 mil", "anúncios ativos nos marketplaces"),
