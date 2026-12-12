@@ -217,7 +217,7 @@ def home(h: dict) -> str:
 <section class="faixa quem-e">
   <div>
     <p class="selo">Quem é o Samuel</p>
-    <h2>Ensinar não era suficiente</h2>
+    <h2>Ele perdeu tudo e foi direto à fábrica</h2>
     {reels_html}
   </div>
   <div>
@@ -226,9 +226,9 @@ def home(h: dict) -> str:
       <summary>Ler a história completa</summary>
       <p>Na pandemia, ele perdeu o único cliente que tinha. Vendeu a caminhonete e a casa para pagar os 20 funcionários e recomeçou do zero, sem fornecedor e sem crédito. Em vez de desistir, foi atrás de quem fabricava.</p>
       <p>Por indicação de um desconhecido, chegou a uma fábrica em São Paulo e aprendeu a comprar direto. Descobriu que um produto vendido por R$ 10 mil custava R$ 2.800 na fábrica, e prometeu que, se aprendesse esse caminho, ensinaria a todos.</p>
-      <p>Começou a contar isso na internet e montou um grupo. Mas viu que, mesmo sabendo o que fazer, as pessoas não conseguiam: as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Ele tinha dois caminhos: desistir de ensinar ou criar uma estrutura para quem quer trabalhar e não consegue. Escolheu a segunda.</p>
+      <p>Começou a mostrar na internet como trabalhava, e muita gente quis fazer o mesmo. Mas as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Em vez de só mostrar o caminho, ele montou a estrutura: galpão, estoque e compra direto da fábrica, para quem quer vender e ainda não tem escala.</p>
     </details>
-    <blockquote class="frase">“Ensinar não bastava: as pessoas precisavam de acesso. Por isso criei a plataforma, para que qualquer pessoa tenha preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
+    <blockquote class="frase">“O problema nunca foi saber o que fazer. Era ter acesso. Então montei a estrutura: galpão, estoque e fábrica, para quem quer vender mesmo começando com uma única unidade.”</blockquote>
   </div>
 </section>
 
