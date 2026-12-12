@@ -217,18 +217,18 @@ def home(h: dict) -> str:
 <section class="faixa quem-e">
   <div>
     <p class="selo">Quem é o Samuel</p>
-    <h2>Ele perdeu tudo e foi direto à fábrica</h2>
+    <h2>Ele esbarrou no mesmo problema que você</h2>
     {reels_html}
   </div>
   <div>
-    <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava tudo direto da fábrica. Em quatro anos, viu essa loja virar uma grande empresa. Na pandemia, perdeu tudo. Foi recomeçando do zero que ele descobriu o caminho que hoje abre para você.</p>
+    <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava tudo direto da fábrica e viu essa loja virar uma grande empresa. Na pandemia, perdeu tudo e foi atrás de quem fabricava. Lá descobriu o que trava quase todo mundo que quer vender: <strong>a fábrica tem o preço, mas só vende em grande volume</strong>, e quem está começando não tem dinheiro para estoque nem estrutura para operar. Se você já quis vender e parou aí, o problema não é você.</p>
     <details class="historia">
       <summary>Ler a história completa</summary>
       <p>Na pandemia, ele perdeu o único cliente que tinha. Vendeu a caminhonete e a casa para pagar os 20 funcionários e recomeçou do zero, sem fornecedor e sem crédito. Em vez de desistir, foi atrás de quem fabricava.</p>
       <p>Por indicação de um desconhecido, chegou a uma fábrica em São Paulo e aprendeu a comprar direto. Descobriu que um produto vendido por R$ 10 mil custava R$ 2.800 na fábrica, e prometeu a si mesmo que, se dominasse esse caminho, abriria a porta para outras pessoas.</p>
       <p>Começou a mostrar na internet como trabalhava, e muita gente quis fazer o mesmo. Mas as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Em vez de só mostrar o caminho, ele montou a estrutura: galpão, estoque e compra direto da fábrica, para quem quer vender e ainda não tem escala.</p>
     </details>
-    <blockquote class="frase">“O problema nunca foi saber o que fazer. Era ter acesso. Então montei a estrutura: galpão, estoque e fábrica, para quem quer vender mesmo começando com uma única unidade.”</blockquote>
+    <blockquote class="frase">“Eu esbarrei no mesmo muro que você: a fábrica tem o preço, mas exige volume. Então montei a estrutura (galpão, estoque e compra direto da fábrica) para você vender com preço de fábrica, mesmo começando com uma única unidade.”</blockquote>
   </div>
 </section>
 
