@@ -210,6 +210,23 @@ def home(h: dict) -> str:
   </div>
 </section>
 
+<section class="faixa livro-home" id="livro">
+  <figure class="livro-capa">
+    <img src="{img('livro')}" alt="Capa do livro Do Zero ao Improvável, de Samuel Araujo" width="640" height="1024" loading="lazy">
+  </figure>
+  <div>
+    <p class="selo">O livro</p>
+    <h2>Do Zero ao Improvável</h2>
+    <p class="lead">A história inteira, contada pelo próprio Samuel: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
+    <ul class="checks grandes">
+      <li>Livro digital em PDF e EPUB (celular, Kindle e computador)</li>
+      <li>Chega no seu e-mail logo após o pagamento</li>
+      <li>Pagamento no Pix</li>
+    </ul>
+    <div class="botoes">{botao(f"Quero o livro por R$ {C.LIVRO_PRECO}", C.LIVRO_CHECKOUT + "?utm_source=" + (h["origem"] or "site") + "&utm_medium=home&utm_content=livro", classe="ir-livro", externo=True)}</div>
+  </div>
+</section>
+
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
     <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">

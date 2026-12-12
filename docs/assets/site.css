@@ -1101,3 +1101,12 @@ select.sp-envio option { color: #111; }
 .sp-plano p { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: var(--sp-texto); }
 .sp-plano-voce { opacity: .75; font-size: 12.5px !important; }
 .sp-plano-top { border-color: rgba(124, 77, 255, .7); background: rgba(124, 77, 255, .08); }
+
+/* Livro na home (12/12/2026) */
+.livro-home { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.livro-capa { margin: 0; display: flex; justify-content: center; }
+.livro-capa img { width: 100%; max-width: 340px; height: auto; border-radius: 6px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+@media (max-width: 960px) {
+  .livro-home { grid-template-columns: minmax(0, 1fr); }
+  .livro-capa img { max-width: 260px; }
+}

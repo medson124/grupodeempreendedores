@@ -14,6 +14,7 @@ ZYRO = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1600,fit=crop/YD
 IMAGENS = {
     "samuel": "samuel-helicoptero-2.webp",  # foto enviada pelo dono em 06/12/2026 (fica em assets/img)
     "galpao": "samuel-galpao.jpg",  # foto enviada pelo dono em 06/12/2026 (fica em assets/img)
+    "livro": "livro-capa.webp",  # capa do livro "Do Zero ao Improvável" (12/12/2026)
     "capa-plataforma": "imagem-do-chatgpt-30-de-set.-de-2026-04_43_29-UwMaL3qD2NcnXIlP.png",
     "capa-atravessador": "logo-marca-top-bWfP9l1tjpyOW7gw.jpg",
     "dropshipping": "img_02_dropshipping-na-pratica-dWxBREZpXVHbOQeG.png",
@@ -502,3 +503,9 @@ SIMULADOR_VITRINE = [
 # 08/12/2026 (dono): o site NÃO mostra o custo real (concorrente copiaria). O simulador usa estes
 # custos ilustrativos, arredondados. O custo real fica só no sistema.
 SIMULADOR_CUSTO_EXEMPLO = {"bateria": 25.00, "po3": 9.00, "garrafa800": 17.00, "garrafaled": 12.00, "kit": 50.00}
+
+
+# --- Livro "Do Zero ao Improvável" (12/12/2026) --------------------------------
+# Checkout próprio, só Pix; o livro chega por e-mail (PDF + EPUB).
+LIVRO_CHECKOUT = "https://dash.intermediacaologistica.com.br/chekut/c/livro-do-zero-ao-improvavel"
+LIVRO_PRECO = "49,99"
