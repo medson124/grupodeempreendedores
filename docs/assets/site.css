@@ -1114,3 +1114,4 @@ select.sp-envio option { color: #111; }
 .livro-home .botoes { align-items: center; }
 .livro-saber { color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; padding: 10px 4px; }
 .livro-saber:hover { opacity: 1; }
+.nao-curso { color: var(--texto); margin: 14px 0 22px; padding: 12px 16px; border-left: 3px solid var(--ciano); background: var(--sup); border-radius: 0 8px 8px 0; font-size: 16px; line-height: 1.5; }
