@@ -1110,3 +1110,7 @@ select.sp-envio option { color: #111; }
   .livro-home { grid-template-columns: minmax(0, 1fr); }
   .livro-capa img { max-width: 260px; }
 }
+.livro-preco { font-size: 28px; font-weight: 800; margin: 4px 0 18px; }
+.livro-home .botoes { align-items: center; }
+.livro-saber { color: inherit; opacity: .8; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; padding: 10px 4px; }
+.livro-saber:hover { opacity: 1; }

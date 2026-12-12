@@ -157,6 +157,28 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 
 # --- Home ------------------------------------------------------------------
 
+def livro_bloco(h: dict) -> str:
+    """Seção do livro na home (12/12/2026). Na /instagram (link da bio) leva para a página de vendas
+    /livro; nas outras compra direto e tem o link "Conhecer o livro"."""
+    if h["origem"] == "instagram":
+        return f"""<p class="selo">O livro</p>
+    <h2>Do Zero ao Improvável</h2>
+    <p class="lead">Do menino mais pobre da cidade ao improvável milionário. A história completa do Samuel, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
+    <p class="livro-preco">R$ {C.LIVRO_PRECO}</p>
+    <div class="botoes">{botao("Quero o livro", link("livro") + "?utm_source=ig&utm_medium=bio&utm_content=livro", classe="ir-livro", levar_origem=False)}</div>"""
+    fonte = h["origem"] or "site"
+    return f"""<p class="selo">O livro</p>
+    <h2>Do Zero ao Improvável</h2>
+    <p class="lead">A história inteira, contada pelo próprio Samuel: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
+    <ul class="checks grandes">
+      <li>Livro digital em PDF e EPUB (celular, Kindle e computador)</li>
+      <li>Chega no seu e-mail logo após o pagamento</li>
+      <li>Pagamento no Pix</li>
+    </ul>
+    <div class="botoes">{botao(f"Quero o livro por R$ {C.LIVRO_PRECO}", C.LIVRO_CHECKOUT + "?utm_source=" + fonte + "&utm_medium=home&utm_content=livro", classe="ir-livro", externo=True)}
+      <a class="livro-saber" href="{link("livro")}?utm_source={fonte}&amp;utm_medium=home&amp;utm_content=conhecer-livro">Conhecer o livro</a></div>"""
+
+
 def home(h: dict) -> str:
     plataforma = link(h["plataforma"])
     # Outros serviços (Comunidade, Network) voltam quando existirem: "ativo" em C.CAMINHOS.
@@ -215,15 +237,7 @@ def home(h: dict) -> str:
     <img src="{img('livro')}" alt="Capa do livro Do Zero ao Improvável, de Samuel Araujo" width="640" height="1024" loading="lazy">
   </figure>
   <div>
-    <p class="selo">O livro</p>
-    <h2>Do Zero ao Improvável</h2>
-    <p class="lead">A história inteira, contada pelo próprio Samuel: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
-    <ul class="checks grandes">
-      <li>Livro digital em PDF e EPUB (celular, Kindle e computador)</li>
-      <li>Chega no seu e-mail logo após o pagamento</li>
-      <li>Pagamento no Pix</li>
-    </ul>
-    <div class="botoes">{botao(f"Quero o livro por R$ {C.LIVRO_PRECO}", C.LIVRO_CHECKOUT + "?utm_source=" + (h["origem"] or "site") + "&utm_medium=home&utm_content=livro", classe="ir-livro", externo=True)}</div>
+{livro_bloco(h)}
   </div>
 </section>
 
@@ -817,6 +831,8 @@ def main() -> None:
         escrever(p["caminho"], plataforma(p))
     escrever(SIMULADOR_SISTEMA, pagina_simulador_sistema())
     escrever(SIMULADOR_MARGENS, pagina_simulador_margens())
+    # Página de vendas do livro (12/12/2026): o HTML do Samuel, completo em si (sem topo/rodapé do site)
+    escrever("livro", (RAIZ / "fonte" / "livro.html").read_text(encoding="utf-8"))
     if TESTE:
         (SAIDA / ".nojekyll").write_text("")
     if not PREVIA and not TESTE:
