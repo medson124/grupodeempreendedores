@@ -161,15 +161,15 @@ def livro_bloco(h: dict) -> str:
     """Seção do livro na home (12/12/2026). Na /instagram (link da bio) leva para a página de vendas
     /livro; nas outras compra direto e tem o link "Conhecer o livro"."""
     if h["origem"] == "instagram":
-        return f"""<p class="selo">O livro</p>
-    <h2>Do Zero ao Improvável</h2>
+        return f"""<p class="selo">Ainda não é o momento?</p>
+    <h2>Comece pela história: Do Zero ao Improvável</h2>
     <p class="lead">Do menino mais pobre da cidade ao improvável milionário. A história completa do Samuel, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
     <p class="livro-preco">R$ {C.LIVRO_PRECO}</p>
     <div class="botoes">{botao("Quero o livro", link("livro") + "?utm_source=ig&utm_medium=bio&utm_content=livro", classe="ir-livro", levar_origem=False)}</div>"""
     fonte = h["origem"] or "site"
-    return f"""<p class="selo">O livro</p>
-    <h2>Do Zero ao Improvável</h2>
-    <p class="lead">A história inteira, contada pelo próprio Samuel: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
+    return f"""<p class="selo">Ainda não é o momento?</p>
+    <h2>Comece pela história: Do Zero ao Improvável</h2>
+    <p class="lead">O livro do Samuel, contado por ele: da rodoviária aos 14 anos às fábricas de São Paulo, com as decisões que mudaram tudo e podem mudar a sua vida.</p>
     <ul class="checks grandes">
       <li>Livro digital em PDF e EPUB (celular, Kindle e computador)</li>
       <li>Chega no seu e-mail logo após o pagamento</li>
@@ -200,8 +200,8 @@ def home(h: dict) -> str:
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
-    <h1>Empresário aprende vendo empresário trabalhar.</h1>
-    <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online e vender para todo o Brasil, com estoque, embalagem, nota fiscal e envio dos produtos por nossa conta.</p>
+    <h1>Venda online com preço de fábrica.</h1>
+    <p class="lead">Você tem a sua loja nos marketplaces e vende para todo o Brasil. O estoque, a embalagem, a nota fiscal e o envio ficam com a gente, direto dos nossos galpões.</p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
     </div>
@@ -232,15 +232,6 @@ def home(h: dict) -> str:
   </div>
 </section>
 
-<section class="faixa livro-home" id="livro">
-  <figure class="livro-capa">
-    <img src="{img('livro')}" alt="Capa do livro Do Zero ao Improvável, de Samuel Araujo" width="640" height="1024" loading="lazy">
-  </figure>
-  <div>
-{livro_bloco(h)}
-  </div>
-</section>
-
 <section class="faixa galpao-real">
   <figure class="galpao-foto">
     <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">
@@ -265,9 +256,18 @@ def home(h: dict) -> str:
   </div>
   <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}</div>
 </div></section>
+<section class="faixa livro-home" id="livro">
+  <figure class="livro-capa">
+    <img src="{img('livro')}" alt="Capa do livro Do Zero ao Improvável, de Samuel Araujo" width="640" height="1024" loading="lazy">
+  </figure>
+  <div>
+{livro_bloco(h)}
+  </div>
+</section>
+
 <section class="faixa grupo-aberto">
   <div>
-    <h2>Ainda não é o momento?</h2>
+    <h2>Quer acompanhar de perto?</h2>
     <p>Entre no grupo e seja o primeiro a saber quando abrirem novas vagas, antes de todo mundo.</p>
   </div>
   {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
