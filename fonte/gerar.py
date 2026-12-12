@@ -160,9 +160,9 @@ def pagina(titulo: str, descricao: str, corpo: str, *, origem: str, imagem_socia
 def livro_bloco(h: dict) -> str:
     """Seção do livro na home (12/12/2026), com o texto do Samuel. Na /instagram (link da bio) o botão
     leva para a página de vendas /livro; nas outras compra direto e tem o link "Conhecer o livro"."""
-    texto = f"""<p class="selo">Ainda não é o momento?</p>
-    <h2>Comece conhecendo a minha história</h2>
-    <p class="lead">No livro <strong>Do Zero ao Improvável</strong> eu conto tudo: do menino mais pobre da cidade até aqui, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
+    texto = f"""<p class="selo">O livro</p>
+    <h2>Do Zero ao Improvável</h2>
+    <p class="lead">Do menino mais pobre da cidade ao improvável milionário. A história completa do Samuel, com as decisões que podem mudar a sua vida. Livro digital + audiolivro narrado.</p>
     <p class="livro-preco">R$ {C.LIVRO_PRECO}</p>"""
     if h["origem"] == "instagram":
         return texto + f"""
@@ -187,16 +187,16 @@ def home(h: dict) -> str:
     if C.REELS_HISTORIA:
         reels_html = (f'<a class="reels" href="https://www.instagram.com/reel/{C.REELS_HISTORIA}/" data-ig="{C.REELS_HISTORIA}" '
                       f'target="_blank" rel="noopener" aria-label="Assistir: como tudo começou"><span class="play" aria-hidden="true"></span>'
-                      f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>Eu conto a história</span></a>')
+                      f'<span class="reels-texto"><strong>Assista: como tudo começou</strong>O Samuel conta a história</span></a>')
     numeros = "".join(f"<li><strong>{e(n)}</strong>{e(t)}</li>" for n, t in C.NUMEROS)
     corpo = f"""
 {topo()}  
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
-    <h1>Venda online mesmo sem nunca ter vendido.</h1>
-    <p class="lead">Eu monto a estrutura, você vende. O estoque, os anúncios, a nota fiscal e o envio ficam com a minha equipe.</p>
-    <p class="nao-curso"><strong>Não é curso, mentoria nem consultoria.</strong></p>
+    <h1>Sua loja online com preço de fábrica.</h1>
+    <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online, mesmo sem nunca ter vendido. Estoque, embalagem, nota fiscal e envio dos produtos ficam por nossa conta.</p>
+    <p class="nao-curso">Não é curso nem mentoria: é uma estrutura de verdade, com galpão, estoque e equipe.</p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
     </div>
@@ -211,18 +211,19 @@ def home(h: dict) -> str:
 
 <section class="faixa quem-e">
   <div>
-    <p class="selo">Por que eu criei isso</p>
-    <h2>Eu esbarrei no mesmo problema que você</h2>
+    <p class="selo">Quem é o Samuel</p>
+    <h2>Do zero à fábrica</h2>
     {reels_html}
   </div>
   <div>
-    <p class="lead">Em 2020, na pandemia, eu perdi tudo e fui atrás de quem fabricava. Lá descobri o que trava quase todo mundo: <strong>a fábrica tem o preço, mas só vende em grande volume</strong>. E quem está começando não tem dinheiro para estoque nem sabe por onde começar. Então eu resolvi isso por você.</p>
+    <p class="lead">Em 2016, o Samuel prestava serviços para uma loja que comprava direto da fábrica e viu essa loja virar uma grande empresa. Em 2020, na pandemia, perdeu tudo e foi atrás de quem fabricava. Foi aí que entendeu o que trava a maioria das pessoas: a fábrica tem o preço, mas só vende em grande volume.</p>
     <details class="historia">
       <summary>Ler a história completa</summary>
-      <p>Em 2016, eu prestava serviços para uma loja que comprava tudo direto da fábrica e vi essa loja virar uma grande empresa. Em 2020, na pandemia, perdi o único cliente que eu tinha. Vendi a caminhonete e a casa para pagar os 20 funcionários e recomecei do zero, sem fornecedor e sem crédito.</p>
-      <p>Por indicação de um desconhecido, cheguei a uma fábrica em São Paulo e aprendi a comprar direto. Descobri que um produto vendido por R$ 10 mil custava R$ 2.800 na fábrica, e prometi a mim mesmo que, se dominasse esse caminho, abriria a porta para outras pessoas.</p>
-      <p>Comecei a mostrar na internet como eu trabalhava, e muita gente quis fazer o mesmo. Mas as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Então montei a estrutura: galpão, estoque, compra direto da fábrica e uma equipe que faz a operação, para quem quer vender e ainda não tem escala.</p>
+      <p>Em 2020, na pandemia, ele perdeu o único cliente que tinha. Vendeu a caminhonete e a casa para pagar os 20 funcionários e recomeçou do zero, sem fornecedor e sem crédito. Em vez de desistir, foi atrás de quem fabricava.</p>
+      <p>Por indicação de um desconhecido, chegou a uma fábrica em São Paulo e aprendeu a comprar direto. Descobriu que um produto vendido por R$ 10 mil custava R$ 2.800 na fábrica, e prometeu a si mesmo que, se dominasse esse caminho, abriria a porta para outras pessoas.</p>
+      <p>Começou a mostrar na internet como trabalhava, e muita gente quis fazer o mesmo. Mas as fábricas só vendem em grande volume, e ter estoque e operação própria está fora do alcance de quem está começando. Então ele montou a estrutura: galpão, estoque, compra direto da fábrica e uma equipe que faz a operação.</p>
     </details>
+    <blockquote class="frase">“Quem está começando não precisa de mais conteúdo, precisa de acesso. Por isso criei a plataforma: para que qualquer pessoa tenha preço de fábrica, mesmo vendendo uma única unidade.”</blockquote>
   </div>
 </section>
 
@@ -231,13 +232,13 @@ def home(h: dict) -> str:
     <img src="{img('galpao')}" alt="Samuel no mezanino de um dos galpões, com o estoque ao fundo" width="960" height="1280" loading="lazy">
   </figure>
   <div>
-    <p class="selo">O que eu montei</p>
-    <h2>Uma estrutura inteira trabalhando para a sua loja</h2>
-    <p class="lead">Nos meus galpões em São Paulo, a minha equipe compra direto das fábricas, guarda o estoque, embala, emite a nota e envia para o seu cliente em todo o Brasil. Você só precisa vender.</p>
+    <p class="selo">Quem somos</p>
+    <h2>A estrutura por trás de cada venda</h2>
+    <p class="lead">Dos nossos galpões em São Paulo saem, todos os dias, os pedidos dos lojistas que vendem com a Plataforma Pró. Compramos direto das fábricas, guardamos o estoque, embalamos, emitimos a nota e enviamos para o cliente final em todo o Brasil.</p>
     <ul class="checks grandes">
-      <li>Produtos com preço de fábrica, mesmo vendendo uma única unidade</li>
-      <li>Estoque, embalagem, nota fiscal e envio com a minha equipe</li>
-      <li>Mais de 6.600 pessoas já vendem com essa estrutura</li>
+      <li>Produtos direto da fábrica, com preço de fábrica</li>
+      <li>Estoque, embalagem, nota fiscal e envio com a nossa equipe</li>
+      <li>Lojistas em todo o Brasil e também fora dele</li>
       <li>Quem é usuário pode visitar os galpões</li>
     </ul>
   </div>
@@ -245,8 +246,8 @@ def home(h: dict) -> str:
 
 <section class="faixa-clara"><div class="faixa final">
   <div>
-    <h2>Pronto para fazer a sua primeira venda?</h2>
-    <p>Na Plataforma Pró, você vende e a minha equipe faz o resto.</p>
+    <h2>Quer vender online com preço de fábrica?</h2>
+    <p>Conheça a Plataforma Pró: você vende, e o nosso time faz o resto.</p>
   </div>
   <div class="botoes">{botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}</div>
 </div></section>
@@ -261,7 +262,7 @@ def home(h: dict) -> str:
 
 <section class="faixa grupo-aberto">
   <div>
-    <h2>Quer acompanhar de perto?</h2>
+    <h2>Ainda não é o momento?</h2>
     <p>Entre no grupo e seja o primeiro a saber quando abrirem novas vagas, antes de todo mundo.</p>
   </div>
   {botao("Entrar no grupo", C.GRUPO, classe="contorno", externo=True)}
