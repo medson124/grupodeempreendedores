@@ -155,12 +155,12 @@ REDIRECIONAR = {
     "live": "",
     "inicio-copy": "", "inicio-copy1": "", "inicio-2026": "", "about": "", "page": "",
     "transforme-sua-vida-e-negcios-com-nosso-hub-oficial": "", "outros-produtos": "",
-    "atravessador-pro": "atravessadorproadesao30percentdedesconto",
-    "atravessadorpro1": "atravessadorproadesao30percentdedesconto",
+    "atravessador-pro": "",  # 12/12/2026: endereço antigo passa antes pela página do Samuel
+    "atravessadorpro1": "",  # 12/12/2026: endereço antigo passa antes pela página do Samuel
     "atravessador-pro-30percent": "",
-    "atravessadorproadesao30percentdedesconto-copy": "atravessadorproadesao30percentdedesconto",
+    "atravessadorproadesao30percentdedesconto-copy": "",  # 12/12/2026: endereço antigo passa antes pela página do Samuel
     "atravessadorproadesao30percentdedescyt": "youtube",
-    "copy": "atravessadorproadesao30percentdedesconto",
+    "copy": "",  # 12/12/2026: endereço antigo passa antes pela página do Samuel
 }
 
 

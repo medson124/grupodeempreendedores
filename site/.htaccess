@@ -18,12 +18,12 @@ RedirectMatch 301 ^/about/?$ /
 RedirectMatch 301 ^/page/?$ /
 RedirectMatch 301 ^/transforme-sua-vida-e-negcios-com-nosso-hub-oficial/?$ /
 RedirectMatch 301 ^/outros-produtos/?$ /
-RedirectMatch 301 ^/atravessador-pro/?$ /atravessadorproadesao30percentdedesconto
-RedirectMatch 301 ^/atravessadorpro1/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/atravessador-pro/?$ /
+RedirectMatch 301 ^/atravessadorpro1/?$ /
 RedirectMatch 301 ^/atravessador-pro-30percent/?$ /
-RedirectMatch 301 ^/atravessadorproadesao30percentdedesconto-copy/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/atravessadorproadesao30percentdedesconto-copy/?$ /
 RedirectMatch 301 ^/atravessadorproadesao30percentdedescyt/?$ /youtube
-RedirectMatch 301 ^/copy/?$ /atravessadorproadesao30percentdedesconto
+RedirectMatch 301 ^/copy/?$ /
 # Maiúsculas e minúsculas: /TikTok, /Instagram... vão para o endereço certo
 RewriteRule ^plataforma\-pro\-instagram\-30off/?$ /instagram [NC,R=301,L]
 RewriteRule ^plataforma\-pro\-tiktok\-30off/?$ /tiktok [NC,R=301,L]
@@ -38,12 +38,12 @@ RewriteRule ^about/?$ / [NC,R=301,L]
 RewriteRule ^page/?$ / [NC,R=301,L]
 RewriteRule ^transforme\-sua\-vida\-e\-negcios\-com\-nosso\-hub\-oficial/?$ / [NC,R=301,L]
 RewriteRule ^outros\-produtos/?$ / [NC,R=301,L]
-RewriteRule ^atravessador\-pro/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
-RewriteRule ^atravessadorpro1/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^atravessador\-pro/?$ / [NC,R=301,L]
+RewriteRule ^atravessadorpro1/?$ / [NC,R=301,L]
 RewriteRule ^atravessador\-pro\-30percent/?$ / [NC,R=301,L]
-RewriteRule ^atravessadorproadesao30percentdedesconto\-copy/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^atravessadorproadesao30percentdedesconto\-copy/?$ / [NC,R=301,L]
 RewriteRule ^atravessadorproadesao30percentdedescyt/?$ /youtube [NC,R=301,L]
-RewriteRule ^copy/?$ /atravessadorproadesao30percentdedesconto [NC,R=301,L]
+RewriteRule ^copy/?$ / [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/instagram(/.*)?$
 RewriteRule ^instagram(/.*)?$ /instagram/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/tiktok(/.*)?$
