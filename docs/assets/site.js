@@ -241,19 +241,51 @@
     a.setAttribute("data-tocando", "1");
     var id = a.getAttribute("data-yt");
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3&fs=1" + (mudo ? "&mute=1" : "");
+    /* Player sem os controles do YouTube (12/12/2026, dono): nada nele leva para o YouTube.
+       O iframe fica mais alto que a caixa (as faixas de cima e de baixo, onde o YouTube põe
+       título, canal e logo, ficam cortadas) e por cima vai uma camada com os nossos controles. */
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&controls=0&disablekb=1&fs=0&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3&cc_load_policy=0" + (mudo ? "&mute=1" : "");
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.title = a.getAttribute("aria-label") || "Vídeo";
     a.innerHTML = "";
     a.appendChild(f);
     a.removeAttribute("href");
-    /* O vídeo fica só no site (12/12/2026, dono): tampas por cima do título e do logo do YouTube
-       (que levam para o YouTube) e, quando pausa ou termina, uma capa nossa no lugar das sugestões. */
-    ["yt-tampa-topo", "yt-tampa-logo"].forEach(function (c) {
-      var d = document.createElement("span"); d.className = c; d.setAttribute("aria-hidden", "true");
-      d.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); });
-      a.appendChild(d);
+    var camada = document.createElement("span");
+    camada.className = "yt-camada";
+    camada.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (a.querySelector(".som")) { ligarSom(a); return; }
+      if (a.getAttribute("data-estado") === "1") comando(a, "pauseVideo"); else comando(a, "playVideo");
     });
+    a.appendChild(camada);
+    var barra = document.createElement("span");
+    barra.className = "yt-barra";
+    barra.innerHTML = '<button type="button" class="yt-b yt-play" aria-label="Pausar">❚❚</button>'
+      + '<span class="yt-tempo"><span class="yt-tempo-cheio"></span></span>'
+      + '<span class="yt-hora">0:00</span>'
+      + '<button type="button" class="yt-b yt-som" aria-label="Som">🔊</button>'
+      + '<button type="button" class="yt-b yt-tela" aria-label="Tela cheia">⛶</button>';
+    barra.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+    barra.querySelector(".yt-play").addEventListener("click", function () {
+      if (a.getAttribute("data-estado") === "1") comando(a, "pauseVideo"); else { comando(a, "playVideo"); if (a.querySelector(".som")) ligarSom(a); }
+    });
+    barra.querySelector(".yt-som").addEventListener("click", function () {
+      if (a.querySelector(".som") || a.getAttribute("data-mudo")) { ligarSom(a); a.removeAttribute("data-mudo"); this.textContent = "🔊"; }
+      else { comando(a, "mute"); a.setAttribute("data-mudo", "1"); this.textContent = "🔇"; }
+    });
+    barra.querySelector(".yt-tela").addEventListener("click", function () {
+      var el = a, fs = document.fullscreenElement || document.webkitFullscreenElement;
+      try {
+        if (fs) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        else (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+      } catch (e) { /* sem tela cheia */ }
+    });
+    barra.querySelector(".yt-tempo").addEventListener("click", function (ev) {
+      var dur = parseFloat(a.getAttribute("data-dur") || "0"); if (!dur) return;
+      var r = this.getBoundingClientRect();
+      comando(a, "seekTo", [Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * dur, true]);
+    });
+    a.appendChild(barra);
     var capa = document.createElement("button");
     capa.type = "button"; capa.className = "yt-capa"; capa.hidden = true;
     capa.innerHTML = '<span class="yt-capa-play" aria-hidden="true"></span><span class="yt-capa-txt">Continuar assistindo</span>';
@@ -278,12 +310,23 @@
     if (!/youtube(-nocookie)?\.com$/.test((ev.origin || "").replace(/^https?:\/\//, "").replace(/^www\./, ""))) return;
     var d; try { d = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data; } catch (e) { return; }
     if (!d) return;
-    var st = d.event === "onStateChange" ? d.info : (d.info && typeof d.info.playerState === "number" ? d.info.playerState : null);
-    if (st === null || st === undefined) return;
+    var info = d.info || {};
+    var st = d.event === "onStateChange" ? d.info : (typeof info.playerState === "number" ? info.playerState : null);
     for (var i = 0; i < videoDoIframe.length; i++) {
       var par = videoDoIframe[i];
       if (par[0].contentWindow !== ev.source) continue;
       var a = par[1], capa = par[2];
+      if (typeof info.duration === "number" && info.duration > 0) a.setAttribute("data-dur", info.duration);
+      if (typeof info.currentTime === "number") {
+        var dur = parseFloat(a.getAttribute("data-dur") || "0");
+        var cheio = a.querySelector(".yt-tempo-cheio"), hora = a.querySelector(".yt-hora");
+        if (cheio && dur) cheio.style.width = Math.min(100, info.currentTime / dur * 100) + "%";
+        if (hora) { var t = Math.floor(info.currentTime); hora.textContent = Math.floor(t / 60) + ":" + ("0" + (t % 60)).slice(-2); }
+      }
+      if (st === null || st === undefined) continue;
+      a.setAttribute("data-estado", String(st));
+      var bp = a.querySelector(".yt-play");
+      if (bp) { bp.textContent = st === 1 ? "❚❚" : "▶"; bp.setAttribute("aria-label", st === 1 ? "Pausar" : "Tocar"); }
       if (st === 1) { capa.hidden = true; a.removeAttribute("data-terminou"); }
       else if (st === 2 && !a.querySelector(".som")) { capa.hidden = false; capa.querySelector(".yt-capa-txt").textContent = "Continuar assistindo"; }
       else if (st === 0) { a.setAttribute("data-terminou", "1"); capa.hidden = false; capa.querySelector(".yt-capa-txt").textContent = "Assistir de novo"; }
