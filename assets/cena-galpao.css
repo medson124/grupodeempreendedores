@@ -200,3 +200,16 @@ html.reduz .cg-par { transform: none !important; }
 .bl-shein { fill: #ffffff; }
 .bl-txt { font: 800 10px/1 "Inter", system-ui, sans-serif; }
 .bl-txt-ml { fill: #2d3277; } .bl-txt-shopee { fill: #fff; } .bl-txt-tiktok { fill: #25f4ee; } .bl-txt-shein { fill: #111; }
+
+/* As etapas na cena (13/12/2026, pedido do dono): do "vende na internet" ao
+   caminhao saindo, numeradas e acendendo uma por vez. */
+.cg-passo-fundo{fill:#fff;stroke:#7c3aed;stroke-width:1.5;filter:drop-shadow(0 4px 8px rgba(15,23,42,.35))}
+.cg-passo-num{fill:#7c3aed}
+.cg-passo-n{fill:#fff;font:800 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.cg-passo-txt{fill:#1e1b4b;font:700 11.5px/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.cg-passo{animation:cg-passo-acende 10s infinite;transform-box:fill-box}
+.cg-passo-1{animation-delay:0s}.cg-passo-2{animation-delay:2s}.cg-passo-3{animation-delay:4s}.cg-passo-4{animation-delay:6s}.cg-passo-5{animation-delay:8s}
+@keyframes cg-passo-acende{0%,100%{opacity:.82}5%,18%{opacity:1}}
+.cg-passo .cg-passo-fundo{transition:fill .3s}
+.cg-parado .cg-passo{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.cg-passo{animation:none;opacity:1}}

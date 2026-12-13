@@ -519,6 +519,13 @@ def plataforma(p: dict) -> str:
     </ul>
   </div>
   {cena_galpao()}
+  <ol class="plat-passos" aria-label="Como funciona">
+    <li><b>1</b>Você vende na internet</li>
+    <li><b>2</b>Paga só o que vendeu</li>
+    <li><b>3</b>Separamos no galpão</li>
+    <li><b>4</b>Embalamos + nota fiscal</li>
+    <li><b>5</b>Sai para o seu cliente</li>
+  </ol>
 </section>
 
 <section class="oferta">
