@@ -194,8 +194,8 @@ def home(h: dict) -> str:
 <main>
 <section class="faixa home-hero">
   <div class="home-texto">
-    <h1>Sua loja online com preço de fábrica.</h1>
-    <p class="lead">Um ecossistema que conecta fábricas a quem quer ter a própria loja online, mesmo sem nunca ter vendido. Estoque, embalagem, nota fiscal e envio dos produtos ficam por nossa conta.</p>
+    <h1>Você vende. Nós fazemos o resto.</h1>
+    <p class="lead"><strong>Sua loja online com preço de fábrica</strong>, mesmo sem nunca ter vendido. Estoque, embalagem, nota fiscal e envio dos produtos ficam por nossa conta.</p>
     <p class="nao-curso">Não é curso nem mentoria: é uma estrutura de verdade, com galpão, estoque e equipe.</p>
     <div class="botoes">
       {botao("Conhecer a Plataforma Pró", plataforma, classe="ir-plataforma")}
@@ -414,6 +414,15 @@ def fmt_rs(v: float) -> str:
     return "R$ " + f"{v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
+def cena_galpao() -> str:
+    """Desenho animado do galpão (12/12/2026): estantes com caixas coloridas, esteira com a NF-e e o
+    caminhão saindo para os marketplaces. Vem do Sistema Pró (landing), em versão colorida."""
+    svg = (RAIZ / "fonte" / "cena_galpao.svg").read_text(encoding="utf-8")
+    return (f'<link rel="stylesheet" href="{versionado("assets/cena-galpao.css")}">'
+            f'<div class="cg cg-cena-fundo plat-cena" data-cena-galpao><div class="cg-palco" aria-hidden="true">{svg}</div></div>'
+            f'<script src="{versionado("assets/cena-galpao.js")}" defer></script>')
+
+
 def plataforma(p: dict) -> str:
     o = {**C.OFERTAS[p["oferta"]], **{k: v for k, v in p.items() if k in ("mensal", "marca", "mensal_de")}}
     direto = p.get("direto") or {}
@@ -509,7 +518,7 @@ def plataforma(p: dict) -> str:
       <li><strong>Zero trabalho braçal</strong>Nosso time embala, emite a nota e envia</li>
     </ul>
   </div>
-  <img class="plat-capa" src="{img(o['capa'])}" alt="Galpão da {e(nome)}" width="1200" height="640">
+  {cena_galpao()}
 </section>
 
 <section class="oferta">

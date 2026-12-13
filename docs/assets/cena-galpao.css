@@ -1,0 +1,202 @@
+/* A cena da primeira tela (templates/landing/_cena_galpao.html): galpao em
+ * corte, esteira com as caixas ganhando a NF-e, caminhao saindo pela doca.
+ *
+ * - preto e branco; o roxo so' por var(--marca-roxo) (definida em landing.css);
+ * - so' transform/opacity animam (nada de layout/filtro por quadro);
+ * - esteira: 4 caixas num ciclo de 8 s (uma a cada 2 s); a etiqueta "NF-e"
+ *   aparece quando a caixa passa pelo portico (~46% do caminho);
+ * - caminhao: 12 s -- parado na doca com os destinos em baloes, sai, volta de re';
+ * - paralaxe: cena-galpao.js poe --cg-px/--cg-py (-1..1) e cada camada anda
+ *   um pouco (fundo menos, caminhao mais);
+ * - `.cg-parado` (fora da tela ou aba oculta, pelo JS) congela tudo;
+ * - movimento reduzido (media query ou html.reduz): a cena fica parada e
+ *   montada -- o estado base de cada peca e' o "retrato" da cena.
+ * Celular: menor, acima do titulo (no fluxo). Desktop: a direita, solta. */
+
+.cg {
+  --cg-tinta: var(--tinta, #0a0a0a);
+  --cg-branco: var(--branco, #ffffff);
+  position: relative; z-index: 0;
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 580 / 560;
+  pointer-events: none;
+  color: var(--cg-tinta);
+}
+.cg-palco, .cg-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cg-svg { overflow: hidden; }
+
+/* ----------------------------------------------------------- tinta e faces */
+.cg-svg path, .cg-svg circle { stroke: var(--cg-tinta); stroke-width: 1; stroke-linejoin: round; }
+.cg-t { fill: var(--cg-branco); }
+.cg-f { fill: #f1f1f3; }
+.cg-l { fill: #dcdce0; }
+.cg-parede { fill: #fafafa; }
+.cg-parede-esq { fill: #f2f2f4; }
+.cg-parede-dir { fill: #e9e9ec; }
+.cg-piso { fill: #f6f6f7; }
+.cg-linha { fill: none; stroke-opacity: .18 !important; }
+.cg-faixa { fill: none; stroke-dasharray: 6 6; stroke-opacity: .35 !important; }
+.cg-janela { fill: var(--cg-branco); stroke-opacity: .5 !important; }
+.cg-montante .cg-t, .cg-montante .cg-f, .cg-montante .cg-l { fill: var(--cg-tinta); }
+.cg-verga .cg-t { fill: #3a3a3a; }
+.cg-verga .cg-f, .cg-verga .cg-l { fill: var(--cg-tinta); }
+.cg-prateleira .cg-t { fill: #d0d0d4; }
+.cg-prateleira .cg-f, .cg-prateleira .cg-l { fill: var(--cg-tinta); }
+.cg-esteira .cg-t { fill: #2a2a2a; }
+.cg-esteira .cg-f { fill: #8a8a8f; }
+.cg-esteira .cg-l { fill: #5f5f5f; }
+.cg-rolo { fill: none; stroke: var(--cg-branco) !important; stroke-opacity: .35; }
+.cg-pe .cg-t, .cg-pe .cg-f, .cg-pe .cg-l { fill: #5f5f5f; }
+.cg-pallet .cg-t { fill: #e4e4e8; }
+.cg-pallet .cg-f, .cg-pallet .cg-l { fill: #bdbdc2; }
+.cg-roxo { fill: var(--marca-roxo); stroke: none !important; }
+.cg-feixe { fill: var(--marca-roxo); stroke: none !important; opacity: .14; }
+.cg-sombra { fill: var(--cg-tinta); stroke: none !important; opacity: .08; }
+.cg-bau .cg-t { fill: var(--cg-branco); }
+.cg-bau .cg-f { fill: var(--cg-branco); }
+.cg-bau .cg-l { fill: #e6e6ea; }
+.cg-cabine .cg-t { fill: #3a3a3a; }
+.cg-cabine .cg-f, .cg-cabine .cg-l { fill: var(--cg-tinta); }
+.cg-vidro { fill: #cfd0d6; stroke: none !important; }
+.cg-roda { fill: var(--cg-tinta); }
+.cg-cubo { fill: var(--cg-branco); stroke: none !important; }
+.cg-texto {
+  font: 700 7.5px/1 "Inter", system-ui, sans-serif; letter-spacing: .06em;
+  fill: var(--cg-tinta);
+}
+.cg-nfe-fundo { fill: var(--cg-tinta); stroke: none !important; }
+.cg-nfe-texto { font: 700 9.5px/1 "Inter", system-ui, sans-serif; fill: var(--cg-branco); }
+.cg-nfe-ok { fill: none; stroke: var(--cg-branco) !important; stroke-width: 1.6 !important; stroke-linecap: round; }
+.cg-balao-fundo { fill: var(--cg-branco); stroke-width: 1.2 !important; }
+
+/* ----------------------------------------------------------- paralaxe */
+.cg-par { transition: transform .8s var(--curva, cubic-bezier(0.16, 1, 0.3, 1)); }
+.cg-par-1 { transform: translate(calc(var(--cg-px, 0) * 3px), calc(var(--cg-py, 0) * 2px)); }
+.cg-par-2 { transform: translate(calc(var(--cg-px, 0) * 6px), calc(var(--cg-py, 0) * 4px)); }
+.cg-par-3 { transform: translate(calc(var(--cg-px, 0) * 10px), calc(var(--cg-py, 0) * 6px)); }
+
+/* ----------------------------------------------------------- a esteira
+ * Caminho da caixa: 256 unidades no eixo x do isometrico = (221.7, 128).
+ * Estado base (parado/movimento reduzido): as 4 caixas espalhadas, etiqueta
+ * so' nas que ja' passaram do portico. */
+.cg-anda-0 { transform: translate(0, 0); }
+.cg-anda-1 { transform: translate(55.4px, 32px); }
+.cg-anda-2 { transform: translate(110.9px, 64px); }
+.cg-anda-3 { transform: translate(166.3px, 96px); }
+.cg-nfe { transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+.cg-anda-2 .cg-nfe, .cg-anda-3 .cg-nfe { opacity: 1; }
+
+.cg-anda { animation: cg-anda 8s linear infinite; }
+.cg-anda .cg-nfe { animation: cg-nfe 8s linear infinite; }
+.cg-anda-1, .cg-anda-1 .cg-nfe { animation-delay: -2s; }
+.cg-anda-2, .cg-anda-2 .cg-nfe { animation-delay: -4s; }
+.cg-anda-3, .cg-anda-3 .cg-nfe { animation-delay: -6s; }
+@keyframes cg-anda {
+  0% { transform: translate(0, 0); opacity: 0; }
+  5% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: translate(221.7px, 128px); opacity: 0; }
+}
+@keyframes cg-nfe {
+  0%, 45% { opacity: 0; transform: translateY(6px) scale(.6); }
+  50% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  54% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* o feixe do portico acende quando cada caixa passa (a cada 2 s) */
+.cg-feixe { animation: cg-feixe 2s linear infinite; animation-delay: -.15s; }
+@keyframes cg-feixe {
+  0%, 80% { opacity: .1; }
+  88% { opacity: .5; }
+  100% { opacity: .1; }
+}
+
+/* ----------------------------------------------------------- o caminhao (12 s)
+ * 0-50% na doca (os baloes aparecem um a um); 50-70% sai pela estrada;
+ * 70-78% fora; 78-96% volta de re' para a doca. Estrada = +170 no eixo x. */
+.cg-cam { animation: cg-cam 12s cubic-bezier(.45, 0, .55, 1) infinite; }
+@keyframes cg-cam {
+  0%, 50% { transform: translate(0, 0); opacity: 1; }
+  66% { opacity: 1; }
+  70% { transform: translate(147.2px, 85px); opacity: 0; }
+  78% { transform: translate(147.2px, 85px); opacity: 0; }
+  84% { opacity: 1; }
+  96%, 100% { transform: translate(0, 0); opacity: 1; }
+}
+.cg-balao { transform-box: fill-box; transform-origin: 50% 50%; }
+.cg-cam .cg-balao { animation: cg-balao 12s linear infinite backwards; }
+.cg-balao-1 { animation-delay: .6s !important; }
+.cg-balao-2 { animation-delay: 1.2s !important; }
+.cg-balao-3 { animation-delay: 1.8s !important; }
+@keyframes cg-balao {
+  0%, 4% { opacity: 0; transform: translateY(6px) scale(.5); }
+  8% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  11%, 48% { opacity: 1; transform: translateY(0) scale(1); }
+  53%, 100% { opacity: 0; transform: translateY(-8px) scale(.9); }
+}
+
+/* ----------------------------------------------------------- com a foto real
+ * A foto de fundo; por cima so' o caminhao (o resto do desenho nem e' gerado). */
+.cg-foto {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; border-radius: 24px; display: block;
+}
+.cg-com-foto .cg-par-3 { transform: translate(calc(var(--cg-px, 0) * 10px - 40px), calc(var(--cg-py, 0) * 6px + 10px)); }
+
+/* ----------------------------------------------------------- pausa e movimento reduzido */
+.cg.cg-parado * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cg *, .cg *::before, .cg *::after { animation: none !important; transition: none !important; }
+  .cg-par { transform: none !important; }
+}
+html.reduz .cg *, html.reduz .cg *::before, html.reduz .cg *::after { animation: none !important; transition: none !important; }
+html.reduz .cg-par { transform: none !important; }
+
+
+/* ===== Versão colorida para o site (12/12/2026) ===== */
+.cg { --marca-roxo: #7c3aed; --cg-tinta: #1e293b; }
+.cg-cena-fundo { border-radius: 24px; background: radial-gradient(120% 90% at 30% 20%, #1b2a3a 0%, #0f1720 70%); }
+.cg-parede { fill: #f8fafc; }
+.cg-parede-esq { fill: #e9eef6; }
+.cg-piso { fill: #eef2f7; }
+.cg-janela { fill: #bfe7ff; }
+.cg-montante .cg-t, .cg-montante .cg-f, .cg-montante .cg-l { fill: #1e3a8a; }
+.cg-verga .cg-t { fill: #2563eb; }
+.cg-verga .cg-f, .cg-verga .cg-l { fill: #1e3a8a; }
+.cg-prateleira .cg-t { fill: #fbbf24; }
+.cg-prateleira .cg-f, .cg-prateleira .cg-l { fill: #d97706; }
+.cg-esteira .cg-t { fill: #334155; }
+.cg-esteira .cg-f { fill: #22d3ee; }
+.cg-esteira .cg-l { fill: #0891b2; }
+.cg-pe .cg-t, .cg-pe .cg-f, .cg-pe .cg-l { fill: #475569; }
+.cg-pallet .cg-t { fill: #fcd9a8; }
+.cg-pallet .cg-f, .cg-pallet .cg-l { fill: #c08a4a; }
+/* caixas: cada uma com uma cor (a caixa lê as variáveis do <use>) */
+.cx-t { fill: var(--cx-t, #fff); } .cx-f { fill: var(--cx-f, #f1f1f3); } .cx-l { fill: var(--cx-l, #dcdce0); }
+.cx-kraft   { --cx-t: #f6d3a1; --cx-f: #e5ad66; --cx-l: #c98b3d; }
+.cx-rosa    { --cx-t: #ffc2d4; --cx-f: #f58fb0; --cx-l: #db628c; }
+.cx-azul    { --cx-t: #b7e3ff; --cx-f: #6cbcf3; --cx-l: #3b8fd1; }
+.cx-verde   { --cx-t: #c4f2d2; --cx-f: #7fd8a0; --cx-l: #45b06f; }
+.cx-amarelo { --cx-t: #ffe9a0; --cx-f: #f7cb4d; --cx-l: #d8a21f; }
+.cx-lilas   { --cx-t: #e0d2ff; --cx-f: #b9a1f7; --cx-l: #8f72e0; }
+/* caminhão */
+.cg-bau .cg-t { fill: #ffffff; }
+.cg-bau .cg-f { fill: #f1f5f9; }
+.cg-bau .cg-l { fill: #dbe4ee; }
+.cg-cabine .cg-t { fill: #5eead4; }
+.cg-cabine .cg-f, .cg-cabine .cg-l { fill: #0d9488; }
+.cg-vidro { fill: #bae6fd; }
+.cg-roda { fill: #111827; }
+.cg-roxo { fill: url(#cg-faixa-cor); }
+.cg-texto { fill: #0f172a; }
+/* etiqueta NF-e */
+.cg-nfe-fundo { fill: #16a34a; }
+/* balões com as marcas */
+.bl-ml { fill: #ffe600; }
+.bl-shopee { fill: #ee4d2d; }
+.bl-tiktok { fill: #111111; }
+.bl-shein { fill: #ffffff; }
+.bl-txt { font: 800 10px/1 "Inter", system-ui, sans-serif; }
+.bl-txt-ml { fill: #2d3277; } .bl-txt-shopee { fill: #fff; } .bl-txt-tiktok { fill: #25f4ee; } .bl-txt-shein { fill: #111; }
