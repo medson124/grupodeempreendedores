@@ -241,18 +241,54 @@
     a.setAttribute("data-tocando", "1");
     var id = a.getAttribute("data-yt");
     var f = document.createElement("iframe");
-    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1" + (mudo ? "&mute=1" : "");
+    f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1&enablejsapi=1&modestbranding=1&iv_load_policy=3&fs=1" + (mudo ? "&mute=1" : "");
     f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
     f.title = a.getAttribute("aria-label") || "Vídeo";
     a.innerHTML = "";
     a.appendChild(f);
     a.removeAttribute("href");
+    /* O vídeo fica só no site (12/12/2026, dono): tampas por cima do título e do logo do YouTube
+       (que levam para o YouTube) e, quando pausa ou termina, uma capa nossa no lugar das sugestões. */
+    ["yt-tampa-topo", "yt-tampa-logo"].forEach(function (c) {
+      var d = document.createElement("span"); d.className = c; d.setAttribute("aria-hidden", "true");
+      d.addEventListener("click", function (ev) { ev.preventDefault(); ev.stopPropagation(); });
+      a.appendChild(d);
+    });
+    var capa = document.createElement("button");
+    capa.type = "button"; capa.className = "yt-capa"; capa.hidden = true;
+    capa.innerHTML = '<span class="yt-capa-play" aria-hidden="true"></span><span class="yt-capa-txt">Continuar assistindo</span>';
+    capa.addEventListener("click", function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      if (a.getAttribute("data-terminou")) comando(a, "seekTo", [0, true]);
+      comando(a, "playVideo");
+      ligarSom(a);
+      capa.hidden = true;
+    });
+    a.appendChild(capa);
+    videoDoIframe.push([f, a, capa]);
     f.addEventListener("load", function () {
       try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: id }), "*"); } catch (e) { /* nada */ }
     });
     /* Os navegadores só deixam o vídeo começar sozinho sem som: o botão liga o som e volta ao início. */
     if (mudo) botaoSom(a);
   }
+  /* Estado do player (tocando/pausado/terminou) vem por mensagem do YouTube. */
+  var videoDoIframe = [];
+  window.addEventListener("message", function (ev) {
+    if (!/youtube(-nocookie)?\.com$/.test((ev.origin || "").replace(/^https?:\/\//, "").replace(/^www\./, ""))) return;
+    var d; try { d = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data; } catch (e) { return; }
+    if (!d) return;
+    var st = d.event === "onStateChange" ? d.info : (d.info && typeof d.info.playerState === "number" ? d.info.playerState : null);
+    if (st === null || st === undefined) return;
+    for (var i = 0; i < videoDoIframe.length; i++) {
+      var par = videoDoIframe[i];
+      if (par[0].contentWindow !== ev.source) continue;
+      var a = par[1], capa = par[2];
+      if (st === 1) { capa.hidden = true; a.removeAttribute("data-terminou"); }
+      else if (st === 2 && !a.querySelector(".som")) { capa.hidden = false; capa.querySelector(".yt-capa-txt").textContent = "Continuar assistindo"; }
+      else if (st === 0) { a.setAttribute("data-terminou", "1"); capa.hidden = false; capa.querySelector(".yt-capa-txt").textContent = "Assistir de novo"; }
+    }
+  });
   var videos = document.querySelectorAll("a.video[data-yt]");
   for (var j = 0; j < videos.length; j++) {
     videos[j].addEventListener("click", function (ev) {
