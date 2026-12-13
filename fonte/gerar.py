@@ -62,8 +62,8 @@ def social(chave: str) -> str:
 def video(chave: str, titulo: str, auto: bool = False) -> str:
     vid = C.VIDEOS[chave]
     auto_attr = ' data-auto="1"' if auto else ""
-    return (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}"{auto_attr} '
-            f'aria-label="Assistir: {e(titulo)}" target="_blank" rel="noopener">'
+    return (f'<a class="video" href="#" role="button" data-yt="{vid}"{auto_attr} '
+            f'aria-label="Assistir: {e(titulo)}">'
             f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
             f'<span class="play" aria-hidden="true"></span></a>')
 
@@ -485,8 +485,8 @@ def plataforma(p: dict) -> str:
             extra += botao(acao[0], acao[1], classe="contorno pequeno", externo=acao[1].startswith("http"),
                            levar_origem=acao[1].startswith(C.CRM_FORM))
         if vid:
-            extra += (f'<a class="video" href="https://www.youtube.com/watch?v={vid}" data-yt="{vid}" '
-                     f'aria-label="Assistir: {e(q)}" target="_blank" rel="noopener">'
+            extra += (f'<a class="video" href="#" role="button" data-yt="{vid}" '
+                     f'aria-label="Assistir: {e(q)}">'
                      f'<img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" alt="" loading="lazy">'
                      f'<span class="play" aria-hidden="true"></span></a>')
         selo = '<span class="tem-video">vídeo</span>' if vid else ""
