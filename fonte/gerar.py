@@ -520,7 +520,7 @@ def plataforma(p: dict) -> str:
   </div>
   {cena_galpao()}
   <ol class="plat-passos" aria-label="Como funciona">
-    <li><b>1</b>Você vende na internet</li>
+    <li><b>1</b>Você vende pelo celular</li>
     <li><b>2</b>Paga só o que vendeu</li>
     <li><b>3</b>Separamos no galpão</li>
     <li><b>4</b>Embalamos + nota fiscal</li>

@@ -213,3 +213,29 @@ html.reduz .cg-par { transform: none !important; }
 .cg-passo .cg-passo-fundo{transition:fill .3s}
 .cg-parado .cg-passo{animation-play-state:paused}
 @media (prefers-reduced-motion: reduce){.cg-passo{animation:none;opacity:1}}
+
+/* O vendedor vendendo pelo celular (13/12/2026, dono: "cade o cliente no celular vendendo"). */
+.cg-vend-sombra{fill:rgba(15,23,42,.35);stroke:none!important}
+.cg-vend-calca{fill:#1e3a8a}
+.cg-vend-sapato{fill:#0f172a}
+.cg-vend-camisa{fill:#7c3aed}
+.cg-vend-braco{fill:#f2c29b}
+.cg-vend-pele{fill:#f2c29b}
+.cg-vend-cabelo{fill:#3b2414}
+.cg-cel-corpo{fill:#111827}
+.cg-cel-tela{fill:#f8fafc;stroke:none!important}
+.cg-cel-ok{fill:#16a34a;stroke:none!important}
+.cg-cel-txt{fill:#fff;font:800 6px/1 system-ui,sans-serif}
+.cg-cel-valor{fill:#1e1b4b;font:800 9.5px/1 system-ui,sans-serif}
+.cg-cel-linha{fill:#cbd5e1;stroke:none!important}
+.cg-notif-fundo{fill:#fff;stroke:#16a34a;stroke-width:1.5;filter:drop-shadow(0 4px 8px rgba(15,23,42,.35))}
+.cg-notif-bola{fill:#16a34a}
+.cg-notif-sino{fill:#fff;font:800 10px/1 system-ui,sans-serif}
+.cg-notif-txt{fill:#14532d;font:800 10.5px/1 system-ui,sans-serif}
+.cg-notif-sub{fill:#334155;font:600 8.5px/1 system-ui,sans-serif}
+.cg-notif{animation:cg-notif 5s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
+@keyframes cg-notif{0%,8%{opacity:0;transform:translateY(8px) scale(.9)}16%,80%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-4px)}}
+.cg-celular{animation:cg-cel 5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes cg-cel{0%,10%,100%{transform:none}13%{transform:rotate(-6deg)}16%{transform:rotate(5deg)}19%{transform:none}}
+.cg-parado .cg-notif,.cg-parado .cg-celular{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.cg-notif,.cg-celular{animation:none;opacity:1}}
