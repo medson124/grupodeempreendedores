@@ -137,8 +137,15 @@ PLATAFORMAS = [
     {"caminho": "plataforma-pro-youtube", "oferta": "cheia", "origem": "youtube",
      "form": "aplicacao-plataforma-pro-3-youtube"},
     # Sem rede: a da home principal (mensalidade de R$ 197 no site antigo).
-    {"caminho": "atravessadorproadesao30percentdedesconto", "oferta": "cheia", "origem": "",
-     "form": "aplicacao-plataforma-pro-3"},
+    # 15/12/2026 (dono, lançamento da live): página principal (link dos grupos) volta com 30% de
+    # desconto e SEM formulário: os botões vão direto para o checkout de 30% (PIX/cartão).
+    {"caminho": "atravessadorproadesao30percentdedesconto", "oferta": "30off", "origem": "",
+     "form": "aplicacao-plataforma-pro-3", "mensal_de": "197,00",
+     "direto": {
+         "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
+         "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
+         "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
+     }},
     # 10/12/2026 (dono): acabou o desconto. As páginas com 30% (e a do lançamento) saíram;
     # os endereços continuam valendo e levam para a página de quem é o Samuel (ver REDIRECIONAR).
 ]
