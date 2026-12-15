@@ -734,6 +734,8 @@ def plataforma(p: dict) -> str:
     # 07/12/2026 (dono): as páginas com 30% abrem direto, sem passar pela inicial.
     # 06/12/2026 (dono): todo mundo vê a história primeiro. Quem abre a plataforma sem ter passado pela
     # página inicial da rede é levado para ela (assets/site.js), e o botão devolve para esta página.
+    if p.get("ir_planos"):  # 15/12/2026: o link já abre na parte dos planos
+        corpo += '<script>if(!location.hash)location.replace("#planos");</script>'
     casa = next((h for h in C.HOMES if h["origem"] == p["origem"]), C.HOMES[0])
     return pagina(f"{nome} | Samuel Importador",
                   "Venda nos marketplaces com produtos de fábrica: nós cuidamos de estoque, embalagem, nota fiscal e envio.",

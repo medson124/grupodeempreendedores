@@ -44,14 +44,14 @@ RewriteRule ^atravessadorproadesao30percentdedescyt/?$ /youtube [NC,R=301,L]
 RewriteRule ^copy/?$ / [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/instagram(/.*)?$
 RewriteRule ^instagram(/.*)?$ /instagram/ [NC,R=301,L]
-RewriteCond %{REQUEST_URI} !^/tiktok(/.*)?$
-RewriteRule ^tiktok(/.*)?$ /tiktok/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/youtube(/.*)?$
 RewriteRule ^youtube(/.*)?$ /youtube/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-instagram(/.*)?$
 RewriteRule ^plataforma\-pro\-instagram(/.*)?$ /plataforma-pro-instagram/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-tiktok(/.*)?$
 RewriteRule ^plataforma\-pro\-tiktok(/.*)?$ /plataforma-pro-tiktok/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/tiktok(/.*)?$
+RewriteRule ^tiktok(/.*)?$ /tiktok/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-youtube(/.*)?$
 RewriteRule ^plataforma\-pro\-youtube(/.*)?$ /plataforma-pro-youtube/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/atravessadorproadesao30percentdedesconto(/.*)?$

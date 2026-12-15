@@ -99,7 +99,8 @@ HOMES = [
     # 10/12/2026 (dono): fim do desconto. Todas as redes vão para o preço cheio, sempre passando
     # antes pela página de quem é o Samuel.
     {"caminho": "instagram", "origem": "instagram", "plataforma": "plataforma-pro-instagram"},
-    {"caminho": "tiktok", "origem": "tiktok", "plataforma": "plataforma-pro-tiktok"},
+    # 15/12/2026 (dono): /tiktok deixa de ser a página da história; abre direto nos planos com 30%
+    # (ver PLATAFORMAS).
     {"caminho": "youtube", "origem": "youtube", "plataforma": "plataforma-pro-youtube"},
 ]
 
@@ -128,12 +129,22 @@ OFERTAS = {
     },
 }
 
+# Checkouts de 30% da empresa (sem formulário).
+DIRETO_30 = {
+    "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
+    "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
+    "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
+}
+
 PLATAFORMAS = [
     # caminho, oferta, rede (utm_source padrão), formulário do CRM, mudanças
     {"caminho": "plataforma-pro-instagram", "oferta": "cheia", "origem": "instagram",
      "form": "aplicacao-plataforma-pro-3-instagram"},
-    {"caminho": "plataforma-pro-tiktok", "oferta": "cheia", "origem": "tiktok",
-     "form": "aplicacao-plataforma-pro-3-tiktok"},
+    # 15/12/2026 (dono): TikTok com 30% e direto no checkout, sem formulário; /tiktok abre já nos planos.
+    {"caminho": "plataforma-pro-tiktok", "oferta": "30off", "origem": "tiktok",
+     "form": "aplicacao-plataforma-pro-3-tiktok", "mensal_de": "197,00", "direto": DIRETO_30},
+    {"caminho": "tiktok", "oferta": "30off", "origem": "tiktok", "ir_planos": True,
+     "form": "aplicacao-plataforma-pro-3-tiktok", "mensal_de": "197,00", "direto": DIRETO_30},
     {"caminho": "plataforma-pro-youtube", "oferta": "cheia", "origem": "youtube",
      "form": "aplicacao-plataforma-pro-3-youtube"},
     # Sem rede: a da home principal (mensalidade de R$ 197 no site antigo).
