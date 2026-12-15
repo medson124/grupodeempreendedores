@@ -81,7 +81,7 @@
     var ORDEM = ["basico", "intermediario", "premium"];
     var info = function (k) {
       var t = quiz.querySelector('template[data-plano-info="' + k + '"]');
-      return t ? { nome: t.dataset.nome, total: t.dataset.total, preco: t.dataset.preco, giro: t.dataset.giro, lojas: t.dataset.lojas } : null;
+      return t ? { nome: t.dataset.nome, total: t.dataset.total, preco: t.dataset.preco, giro: t.dataset.giro, lojas: t.dataset.lojas, link: t.dataset.link || "" } : null;
     };
     quiz.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -102,7 +102,7 @@
       if (precisa > dinheiro) {
         notas.push("Pelo seu tempo e pelas lojas que quer, o ideal seria o " + info(ORDEM[precisa]).nome + ". Dá para começar no " + i.nome + " e subir de plano quando as vendas crescerem.");
       }
-      var destino = new URL(quiz.dataset.form, location.href);
+      var destino = new URL(i.link || quiz.dataset.form, location.href);
       try {
         var o = JSON.parse(sessionStorage.getItem("origem") || "{}") || {};
         Object.keys(o).forEach(function (k) { destino.searchParams.set(k, o[k]); });

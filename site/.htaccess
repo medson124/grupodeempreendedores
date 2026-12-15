@@ -9,8 +9,7 @@ RedirectMatch 301 ^/plataforma-pro-instagram-30off/?$ /instagram
 RedirectMatch 301 ^/plataforma-pro-tiktok-30off/?$ /tiktok
 RedirectMatch 301 ^/plataforma-pro-youtube-30off/?$ /youtube
 RedirectMatch 301 ^/plataformaprodesconto30percent/?$ /
-RedirectMatch 301 ^/lancamento/?$ /
-RedirectMatch 301 ^/live/?$ /
+RedirectMatch 301 ^/live/?$ /lancamento
 RedirectMatch 301 ^/inicio-copy/?$ /
 RedirectMatch 301 ^/inicio-copy1/?$ /
 RedirectMatch 301 ^/inicio-2026/?$ /
@@ -29,8 +28,7 @@ RewriteRule ^plataforma\-pro\-instagram\-30off/?$ /instagram [NC,R=301,L]
 RewriteRule ^plataforma\-pro\-tiktok\-30off/?$ /tiktok [NC,R=301,L]
 RewriteRule ^plataforma\-pro\-youtube\-30off/?$ /youtube [NC,R=301,L]
 RewriteRule ^plataformaprodesconto30percent/?$ / [NC,R=301,L]
-RewriteRule ^lancamento/?$ / [NC,R=301,L]
-RewriteRule ^live/?$ / [NC,R=301,L]
+RewriteRule ^live/?$ /lancamento [NC,R=301,L]
 RewriteRule ^inicio\-copy/?$ / [NC,R=301,L]
 RewriteRule ^inicio\-copy1/?$ / [NC,R=301,L]
 RewriteRule ^inicio\-2026/?$ / [NC,R=301,L]
@@ -58,6 +56,8 @@ RewriteCond %{REQUEST_URI} !^/plataforma\-pro\-youtube(/.*)?$
 RewriteRule ^plataforma\-pro\-youtube(/.*)?$ /plataforma-pro-youtube/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/atravessadorproadesao30percentdedesconto(/.*)?$
 RewriteRule ^atravessadorproadesao30percentdedesconto(/.*)?$ /atravessadorproadesao30percentdedesconto/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/lancamento(/.*)?$
+RewriteRule ^lancamento(/.*)?$ /lancamento/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/simulador(/.*)?$
 RewriteRule ^simulador(/.*)?$ /simulador/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/simulador\-de\-margens(/.*)?$

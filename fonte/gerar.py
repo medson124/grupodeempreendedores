@@ -286,12 +286,13 @@ def fmt(valor: int) -> str:
     return f"R$ {valor:,.0f}".replace(",", ".")
 
 
-def quiz(o: dict, form: str) -> str:
+def quiz(o: dict, form: str, links: dict | None = None) -> str:
+    links = links or {}
     total = {k: reais(o[k]) + C.GIRO[k] for k in ("basico", "intermediario", "premium")}
     nomes = {"basico": "Básico", "intermediario": "Intermediário", "premium": "Premium"}
     planos = "".join(
         f'<template data-plano-info="{k}" data-nome="{nomes[k]}" data-total="{fmt(total[k])}" '
-        f'data-preco="R$ {o[k]}" data-giro="{fmt(C.GIRO[k])}" data-lojas="{C.LOJAS[k]}"></template>'
+        f'data-preco="R$ {o[k]}" data-giro="{fmt(C.GIRO[k])}" data-lojas="{C.LOJAS[k]}" data-link="{e(links.get(k, ""))}"></template>'
         for k in total)
     return f"""
   <form class="quiz" data-form="{e(form)}">
@@ -468,7 +469,7 @@ def plataforma(p: dict) -> str:
 
     chips = (esteira(principais, f'<button type="button" data-mk="outros">+ {len(outros)} marketplaces</button>', "mk-principais", False)
              + esteira(outros, '<button type="button" data-mk="principais">Ver os principais</button>', "mk-outros", True))
-    quiz_html = quiz(o, form)
+    quiz_html = quiz(o, form, direto)
 
     def duvida(d: tuple) -> str:
         q, r, *resto = d

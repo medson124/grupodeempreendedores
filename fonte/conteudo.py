@@ -146,6 +146,15 @@ PLATAFORMAS = [
          "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
          "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
      }},
+    # 15/12/2026 (dono): página do lançamento volta (link mandado na live/grupos): 30% e SEM
+    # formulário, botões direto no checkout de 30%.
+    {"caminho": "lancamento", "oferta": "30off", "origem": "live", "form": "aplicacao-plataforma-pro-3",
+     "mensal_de": "197,00",
+     "direto": {
+         "basico": CHECKOUT + "plano-pro-basico-30-de-desconto-586f",
+         "intermediario": CHECKOUT + "plano-intermediario-pro-com-desconto-de-30-3baa",
+         "premium": CHECKOUT + "plano-pro-elite-bef3-78c2",
+     }},
     # 10/12/2026 (dono): acabou o desconto. As páginas com 30% (e a do lançamento) saíram;
     # os endereços continuam valendo e levam para a página de quem é o Samuel (ver REDIRECIONAR).
 ]
@@ -158,8 +167,7 @@ REDIRECIONAR = {
     "plataforma-pro-tiktok-30off": "tiktok",
     "plataforma-pro-youtube-30off": "youtube",
     "plataformaprodesconto30percent": "",
-    "lancamento": "",
-    "live": "",
+    "live": "lancamento",
     "inicio-copy": "", "inicio-copy1": "", "inicio-2026": "", "about": "", "page": "",
     "transforme-sua-vida-e-negcios-com-nosso-hub-oficial": "", "outros-produtos": "",
     "atravessador-pro": "",  # 12/12/2026: endereço antigo passa antes pela página do Samuel
