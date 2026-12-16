@@ -792,6 +792,10 @@ def htaccess() -> str:
               "RewriteEngine On", "RewriteCond %{HTTPS} off",
               "RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]"]
     linhas.append("ErrorDocument 404 /404.html")
+    # 15/12/2026: o navegador do TikTok/Instagram guardava a página velha. HTML sempre conferido de novo
+    # (os .css/.js já têm ?v= no nome, então podem ficar guardados).
+    linhas += ['<IfModule mod_headers.c>', '<FilesMatch "\\.html$">',
+               'Header set Cache-Control "no-cache, must-revalidate"', '</FilesMatch>', '</IfModule>']
     for velho, novo in C.REDIRECIONAR.items():
         linhas.append(f"RedirectMatch 301 ^/{velho}/?$ /{novo}")
     # 06/12/2026: o celular escreve "/TikTok" com maiúscula e o servidor diferencia. Qualquer forma

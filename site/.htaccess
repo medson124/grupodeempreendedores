@@ -5,6 +5,11 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ErrorDocument 404 /404.html
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
+</IfModule>
 RedirectMatch 301 ^/plataforma-pro-instagram-30off/?$ /instagram
 RedirectMatch 301 ^/plataforma-pro-tiktok-30off/?$ /tiktok
 RedirectMatch 301 ^/plataforma-pro-youtube-30off/?$ /youtube
