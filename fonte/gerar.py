@@ -787,6 +787,13 @@ def pagina_simulador_margens() -> str:
                   corpo, origem="", imagem_social=social("samuel"))
 
 
+def pagina_grupo() -> str:
+    """Grupo de Empreendedores (19/12/2026): página completa em si, como a do livro. Textos em fonte/grupo.html."""
+    html = (RAIZ / "fonte" / "grupo.html").read_text(encoding="utf-8")
+    html = re.sub(r"%%IMG%%([\w.-]+)", lambda m: asset(f"assets/img/{m[1]}"), html)
+    return html.replace("%%FORM%%", C.CRM_FORM + C.FORM_GRUPO).replace("%%SOCIAL%%", social("samuel"))
+
+
 def htaccess() -> str:
     linhas = ["# Gerado por fonte/gerar.py", "Options -Indexes", "DirectoryIndex index.html",
               "RewriteEngine On", "RewriteCond %{HTTPS} off",
@@ -804,7 +811,7 @@ def htaccess() -> str:
     for velho, novo in C.REDIRECIONAR.items():
         linhas.append(f"RewriteRule ^{re.escape(velho)}/?$ /{novo} [NC,R=301,L]")
     caminhos = ([h["caminho"] for h in C.HOMES if h["caminho"]] + [p["caminho"] for p in C.PLATAFORMAS]
-                + [SIMULADOR_SISTEMA, SIMULADOR_MARGENS])
+                + [SIMULADOR_SISTEMA, SIMULADOR_MARGENS, "grupo"])
     for c in caminhos:
         linhas.append(f"RewriteCond %{{REQUEST_URI}} !^/{re.escape(c)}(/.*)?$")
         linhas.append(f"RewriteRule ^{re.escape(c)}(/.*)?$ /{c}/ [NC,R=301,L]")
@@ -851,6 +858,7 @@ def main() -> None:
     escrever(SIMULADOR_MARGENS, pagina_simulador_margens())
     # Página de vendas do livro (12/12/2026): o HTML do Samuel, completo em si (sem topo/rodapé do site)
     escrever("livro", (RAIZ / "fonte" / "livro.html").read_text(encoding="utf-8"))
+    escrever("grupo", pagina_grupo())
     if TESTE:
         (SAIDA / ".nojekyll").write_text("")
     if not PREVIA and not TESTE:
