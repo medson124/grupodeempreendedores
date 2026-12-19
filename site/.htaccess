@@ -67,3 +67,5 @@ RewriteCond %{REQUEST_URI} !^/simulador(/.*)?$
 RewriteRule ^simulador(/.*)?$ /simulador/ [NC,R=301,L]
 RewriteCond %{REQUEST_URI} !^/simulador\-de\-margens(/.*)?$
 RewriteRule ^simulador\-de\-margens(/.*)?$ /simulador-de-margens/ [NC,R=301,L]
+RewriteCond %{REQUEST_URI} !^/grupo(/.*)?$
+RewriteRule ^grupo(/.*)?$ /grupo/ [NC,R=301,L]

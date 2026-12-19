@@ -38,6 +38,7 @@ REDES = [
 GRUPO = "https://dash.intermediacaologistica.com.br/grupo/entrar-no-grupo.html"
 COMUNIDADE = "https://formulario.intermediacaologistica.com.br/"
 CRM_FORM = "https://crm.intermediacaologistica.com.br/f/"
+FORM_GRUPO = "grupo-de-empreendedores"  # formulário do Grupo de Empreendedores (19/12/2026)
 CHECKOUT = "https://dash.intermediacaologistica.com.br/chekut/c/"
 
 VIDEOS = {"giro": "NsE_nZK0dbM", "apresentacao": "lhZfj2pfwfc", "como-funciona": "na-0OIcCbGc", "live": "4kids4ZXkqw"}
